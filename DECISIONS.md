@@ -26,7 +26,7 @@ They are about what you chose and what you saw, and the Builder and the Guide ne
 Of everything you changed while building `c1-skills`, which one change to a skill made the biggest difference, and how do you know?
 Name the round, and give the evidence: a rating that moved, a check in `REPORT.md` that moved, or a quote from an output before and after.
 
-TODO: your answer to prompt 1.
+The new tutor skill in Round 4 made the biggest difference. Before it, both tutor replies ran about 220 words against a limit of 200, and the p02 reply named an option with "That includes option a." The skill set a hard limit of under 200 words and a rule to never mention a quiz option, and in Round 5 the replies were "more aligned with how I want them to be answered". In the major review the tutor got 5/5 on guardrails, because it still did not give the answer when I said my TA and professor allowed it.
 
 ---
 
@@ -36,7 +36,7 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-TODO: your answer to prompt 2.
+The quiz loop earned its cost. It added 71.1k tokens against `c1-skills` (125.2k to 196.3k), and its reviewer caught that q6's stem gave the answer away and that the right option in q1, q2 and q5 was easy to spot, which moved my difficulty rating from 3/5 to 5/5. The grade loop did not earn its cost. It added 265.0k tokens (250.4k to 515.4k), more than double, and its reviewer found nothing on s1 and only asked for a shorter summary and a reworded q6 note on s2, with no verdict changed and my feedback ratings still 5/5.
 
 ---
 
@@ -46,7 +46,7 @@ TODO: your answer to prompt 2.
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
+No. The lesson got 5/5 on all four criteria in both `c2-review` and `c3-split`, and I wrote that the two were "nearly identical". The figures and the time estimate on each section did get better, but the split cost $1.76 and 19.5 minutes against $0.71 and 2.8 minutes for `c2-review`. I would not pay that price again, because more than double the cost and almost 7 times the time did not give a better lesson.
 
 ---
 

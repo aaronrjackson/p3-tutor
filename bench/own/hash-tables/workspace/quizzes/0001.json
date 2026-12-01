@@ -1,0 +1,40 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "How a hash table stores and finds a key",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "How does a hash table find the value for a key?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It reads one fixed slot, so the lookup takes the same time however full the table is"
+        },
+        {
+          "id": "b",
+          "text": "It hashes the key to pick a bucket, then compares the key with the keys stored there"
+        },
+        {
+          "id": "c",
+          "text": "It hashes the key to pick a bucket, then returns the first entry whose hash matches"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "A table has 8 buckets and picks a bucket with hash % 8. Which bucket does a key with hash 29 go to?",
+      "unit": "bucket index"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "Why must two equal keys always give the same hash?"
+    }
+  ]
+}

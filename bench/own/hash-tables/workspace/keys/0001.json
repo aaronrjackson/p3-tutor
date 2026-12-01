@@ -1,0 +1,28 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The hash only picks the bucket, so the table must still compare the key itself, because different keys can share a hash.",
+      "distractors": {
+        "a": "M1",
+        "c": "M2"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 5,
+      "tolerance": 0.5,
+      "rationale": "29 % 8 is 5, because 29 = 3 * 8 + 5."
+    },
+    {
+      "id": "q3",
+      "answer": "Otherwise a lookup could hash to a different bucket than the one the key was stored in, and miss the key.",
+      "accepted": [
+        "So the lookup goes to the same bucket where the insert put the key."
+      ],
+      "rationale": "A right answer says that the lookup must reach the same bucket as the insert, or the stored key cannot be found."
+    }
+  ]
+}

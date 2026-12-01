@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "Sam picked a, which says the lookup takes the same time however full the table is. That is M1, and it skips that the table must compare the key in its bucket."
+      },
+      {
+        "id": "q2",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "Sam gave 5, and 29 % 8 is 5."
+      },
+      {
+        "id": "q3",
+        "verdict": "partial",
+        "misconception": null,
+        "why": "Sam knows the hash picks the bucket, but does not say why it must stay the same: the lookup has to reach the bucket where the insert put the key."
+      }
+    ]
+  }
+}

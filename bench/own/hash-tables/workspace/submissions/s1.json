@@ -1,0 +1,18 @@
+{
+  "quiz": "0001",
+  "learner": "Sam",
+  "answers": [
+    {
+      "id": "q1",
+      "response": "a"
+    },
+    {
+      "id": "q2",
+      "response": "5"
+    },
+    {
+      "id": "q3",
+      "response": "because the hash is what decides which bucket the key goes in, so it has to be the same every time"
+    }
+  ]
+}

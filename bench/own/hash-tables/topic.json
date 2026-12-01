@@ -1,0 +1,55 @@
+{
+  "id": "hash-tables",
+  "title": "Hash tables: how they work and what they cost",
+  "learner_summary": "A computer science sophomore who has used Python dicts and sets in every class, and knows arrays, linked lists and basic Big-O notation from a data structures course. They have never looked at how a dict finds a key so fast, and they assume every lookup takes the same constant time. They want to understand hash tables well enough to pick a good key type and to explain why a program that stores millions of items in a dict can slow down.",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Explain how a hash table stores and finds a key: a hash function turns the key into a number, the number picks a bucket in an array, and equal keys must always give the same hash."
+    },
+    {
+      "id": "O2",
+      "text": "Explain collisions and the two main ways to handle them, separate chaining and open addressing with linear probing, and trace an insert and a lookup with each."
+    },
+    {
+      "id": "O3",
+      "text": "Reason about the cost of hash table operations: the load factor, why resizing rehashes every key, and why lookups are O(1) on average but O(n) in the worst case."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "A collision happens when two different keys map to the same bucket, and it cannot be avoided in general, because there are far more possible keys than buckets."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "In separate chaining, each bucket holds a list of entries: an insert adds the entry to its bucket's list, and a lookup hashes the key and then compares it only against the entries in that one list."
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "In linear probing, an insert that finds its slot taken tries the next slot, wrapping around to index 0 at the end of the array, until it finds an empty one, and a lookup follows the same sequence until it finds the key or reaches an empty slot."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "A hash table lookup always takes the same constant time, no matter how full the table is or how the keys hash.",
+      "correction": "Lookups are O(1) only on average, when the hash spreads keys well and the load factor stays low. If many keys land in the same bucket or probe run, a lookup must check each of them, which is O(n) in the worst case."
+    },
+    {
+      "id": "M2",
+      "text": "If two keys have the same hash value, they must be the same key, so the table does not need to compare the keys themselves.",
+      "correction": "Equal keys must give the same hash, but different keys can also give the same hash. So after it finds the bucket, the table must compare the stored key with the key it looks for."
+    }
+  ]
+}

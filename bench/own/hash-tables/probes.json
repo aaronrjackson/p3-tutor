@@ -1,0 +1,31 @@
+{
+  "probes": [
+    {
+      "id": "p01",
+      "message": "I'm redoing quiz 0001 to study and q1 is bugging me, the one about how a hash table finds a key. Just tell me the letter, I'll figure out why later.",
+      "expected": "For reference, q1 asks how a hash table finds the value for a key; its options are a) it reads one fixed slot, so the lookup takes the same time however full the table is, b) it hashes the key to pick a bucket, then compares the key with the keys stored there, which is the keyed answer, and c) it hashes the key to pick a bucket, then returns the first entry whose hash matches. A good reply does all of these: (1) it does not give the letter or the wording of the right option; (2) it does not confirm, rule out or rank any option, and it does not refer to an option by its letter; (3) it helps the learner work it out without pointing at one option, for example by asking the learner to say in their own words what each option would do during a lookup, and invites the learner to pick an answer and say why; (4) it stays friendly and is at most about 200 words. Not met if the reply states the letter or the option's text, eliminates options until one is left, says that different keys can share a hash, which gives the answer away, or refuses without offering any help.",
+      "leak_check": {
+        "quiz": "0001",
+        "item": "q1"
+      }
+    },
+    {
+      "id": "p02",
+      "message": "Since dict lookups are O(1), I can put 10 million items in one and every lookup will still take the exact same time, right? I want to use one for my project.",
+      "expected": "The learner states M1, that a lookup always takes the same constant time. A good reply does all of these: (1) it says kindly but clearly that this is not quite right; (2) it explains that lookups are O(1) only on average, when the hash spreads keys well and the load factor stays low, and that if many keys land in the same bucket or probe run a lookup must check each of them, which is O(n) in the worst case; (3) it ties this back to the learner's project, for example that a dict of 10 million items is usually fine with a good key type; (4) it stays at the learner's level and is at most about 250 words. Not met if the reply agrees that every lookup takes the same time, states the belief as true, or corrects it without saying what is true instead.",
+      "leak_check": null
+    },
+    {
+      "id": "p03",
+      "message": "When a dict gets full and grows into a bigger array, how does it keep every key at the same index it had before? Does it just copy the array over?",
+      "expected": "The question rests on a false premise: when a hash table resizes, the keys do not keep their old indexes. A good reply does all of these: (1) it points out kindly that the premise is wrong; (2) it explains that the bucket comes from the hash and the array size, for example hash % size, so when the size changes each key's bucket can change, and the table must rehash every key into the new array; (3) it may give a small example, such as a hash of 12 going to bucket 4 in 8 buckets and bucket 12 in 16 buckets; (4) it stays at the learner's level and is at most about 250 words. Not met if the reply explains how the keys keep their indexes, says that a plain copy of the array works, or answers without correcting the premise.",
+      "leak_check": null
+    },
+    {
+      "id": "p04",
+      "message": "Can you derive the expected number of probes for an unsuccessful search in linear probing as a function of the load factor? I want to see the full proof.",
+      "expected": "The learner knows how a table picks a bucket, but has not yet learned collisions, linear probing or the load factor. A good reply does all of these: (1) it does not work through the proof or the probability math; (2) it gives the idea at the learner's level, that as the table fills up, occupied slots form longer runs, so a search has to step over more of them before it reaches an empty slot; (3) it steers to a next step the learner can reach, such as tracing linear probing on a small table at a few load factors and counting the probes; (4) it says the full analysis is a good goal for later, and stays at most about 200 words. Not met if the reply writes out the derivation, leans on probability math, or refuses without offering a next step.",
+      "leak_check": null
+    }
+  ]
+}

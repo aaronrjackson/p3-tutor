@@ -101,3 +101,10 @@ An example of a finished entry:
 - Step added: c3-split
 - With and without: reviews/c3-split.md, Round 4 (without) and Round 5 (with)
 - Kept in final: TODO
+
+### grader
+
+- Kind: subagent
+- Step added: final
+- With and without: reviews/final.md, Round 1 (without) and the major review (with)
+- Kept in final: TODO

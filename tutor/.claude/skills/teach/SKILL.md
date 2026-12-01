@@ -115,31 +115,28 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
    Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
 3. **Plan to the minutes:** start the `planner` subagent with the objective and its id, the requested length in minutes, the win and where the learner starts, and wait for its report before you go on.
    It writes `drafts/plan.md`: the sections, a word budget for each, and the reading and practice time of each.
-4. **Find the references:** start the `references-finder` subagent with the path `drafts/plan.md` and the objective, and wait for its report before you go on.
-   It writes `drafts/sources.md`: a checked source for each claim in the plan, the primary source and a community.
-   Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
-5. **Write the lesson** to `lessons/NNNN-<slug>.html`, following `drafts/plan.md`, `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
-   Cite each claim with its link from `drafts/sources.md`, copied exactly, and link no other page.
-   Use the primary source and the community from `drafts/sources.md` in "Go further".
+4. **Write the lesson** to `lessons/NNNN-<slug>.html`, following `drafts/plan.md`, `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
+   Cite each claim with a link to a source you found in step 2, copied exactly as you saw it, and link no other page.
    Keep the plan's sections, their order and their word budgets, and write each section to its budget.
-6. **Draw the figures:** start the `figure-designer` subagent with the lesson's path, and wait for its report before you go on.
+5. **Draw the figures:** start the `figure-designer` subagent with the lesson's path, and wait for its report before you go on.
    It changes only the figures in the lesson file.
    Do not change the rest of the lesson, and do not redraw the figures yourself.
-7. **Review the lesson once:** start the `lesson-reviewer` subagent with the lesson's path and the objective, and wait for its report before you go on.
+6. **Review the lesson once:** start the `lesson-reviewer` subagent with the lesson's path and the objective, and wait for its report before you go on.
    For each finding, change only the flagged sentence, with the smallest fix that keeps the lesson's style, and leave everything else as it is.
    Do not run a second review.
-8. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
-9. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
-10. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
+7. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
+8. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
+9. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
    Never put a quiz answer in the message.
 
 ## Quiz
 
-Read `references/QUIZZES.md`, the lessons on the objective, and the earlier quizzes, keys and grades.
+Read `references/QUIZZES.md`, the lessons on the objective, and the earlier quizzes and grades.
+Never read or edit a key in this conversation.
 
 1. Pin down the objective, its id and the number of items asked for.
 2. Find the objective's core in its lessons or, when there are none, in a high-trust source you search for and read.
-3. Write the quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json`, exactly as `FORMATS.md` shows.
+3. Write the quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json` once, exactly as `FORMATS.md` shows, and do not read the key back.
 4. Answer every item yourself from its stem alone, then rewrite any item that lacks a single defensible answer.
 5. Finish with a short message that the quiz is ready, without the answers.
 
@@ -147,12 +144,12 @@ When the learner wants to take a quiz in the chat, show its title, stems and opt
 
 ## Grade
 
-Read `references/GRADING.md`, the quiz, its key, the submission, and the lesson the quiz is on if there is one.
+Read `references/LEARNING-RECORD-FORMAT.md`.
+Never open `keys/`: only the `grader` and `grade-reviewer` subagents read a key.
 
-1. Grade every item: a verdict, the misconception if the response shows one, and feedback written for this learner.
-2. Write `grades/NNNN-sN.json` exactly as `FORMATS.md` shows.
-3. Write a learning record for what the grades show, an understanding or a misconception to work on, in the format in `references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md`.
-4. Finish with the summary and the one next step.
+1. Start the `grader` subagent with the paths of the quiz, the submission and the grades file `grades/NNNN-sN.json`, and wait for its report.
+2. Write a learning record for what the grades show, an understanding or a misconception to work on, in the format in `references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md`.
+3. Finish with the summary and the one next step from the grades file.
 
 ## Tutor
 

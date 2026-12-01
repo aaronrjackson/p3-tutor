@@ -14,17 +14,31 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1 (optional)
 
-**Run:** TODO
+**Run:** `bench/runs/c3-split/20261124-204102-agent-architecture-m30-r1`
 
 **My thoughts:**
 
-TODO
+The new guard blocks the main conversation from reading `keys/`, but the grade skill still reads the key there itself, so grading would break in the next run. Grading needs to move into its own grader subagent that the guard allows to read the key, and the grade skill should only start it and pass on the result.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/grader.md, tutor/.claude/skills/grade/SKILL.md, tutor/.claude/hooks/keys_guard.py, tests/test_guard.py, tutor/.claude/skills/quiz/SKILL.md, tutor/.claude/agents/quiz-reviewer.md, tutor/.claude/skills/teach/SKILL.md, tutor/.claude/skills/teach/references/QUIZZES.md, tutor/.claude/skills/teach/references/LESSONS.md
+- Why: Your thoughts said grading must leave the main conversation now that the guard closes keys/, so a grader subagent now grades and reads the key, the grade skill only starts it, the guard allows it, and the quiz skill writes the key once without reading or editing it.
+
+### Round 2 (optional)
+
+**Run:** `bench/runs/c3-split/20261124-204102-agent-architecture-m30-r1`
+
+**My thoughts:**
+
+I want to drop the references finder and keep the planner and the figure designer. My rule is that a component stays only if one of my reviews names a gain it caused. The figures got much better with the figure designer, and the planner gave the pacing and the time estimate on each header that I liked most, but I never noticed anything from the references, and the lesson was nearly identical after I added it. Keeping the planner also keeps the teach job split across agents, which my PREREG hypothesis depends on.
+
+**What changed:**
+
+- Kind: other
+- Files: tutor/.claude/agents/references-finder.md (removed), tutor/.claude/skills/teach/SKILL.md
+- Why: Your thoughts said you never noticed a gain from the references finder, so it is removed from tutor/ and from the teach skill, and the planner and the figure designer stay.
 
 ## Major review
 

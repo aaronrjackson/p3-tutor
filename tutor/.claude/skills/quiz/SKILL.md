@@ -19,22 +19,29 @@ If the request above is empty, the request is the learner's latest message.
 
 1. Read `FORMATS.md`, `MISSION.md`, `PREFERENCES.md`, `NOTES.md` and every file in `learning-records/`.
 2. Read `.claude/skills/teach/references/QUIZZES.md` and follow it.
-3. Read the lessons on the objective, and the earlier quizzes, keys and grades.
+3. Read the lessons on the objective, and the earlier quizzes and grades.
+4. Do not open `keys/`.
+   Never read or edit a key in this conversation.
 
 ## Steps
 
 1. Pin down the objective, its id and the number of items asked for.
 2. Find the objective's core in its lessons.
    When there are no lessons, find it in a high-trust source that you search for and read.
-3. Write the quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json`, exactly as `FORMATS.md` shows.
-4. Answer every item yourself from its stem alone.
-   Rewrite any item that lacks a single defensible answer.
-5. Cut every item to its shortest form, as the next section says.
-6. Review the quiz once: start the `quiz-reviewer` subagent with the paths of the quiz and its key, and wait for its report before you go on.
-   For each finding, change only the flagged item, in the quiz and in the key, with the smallest fix that keeps the style and the length limits below.
+3. Draft the items and, for each one, its answer, its rationale and the misconception behind each wrong option.
+   Keep the answers in your notes for now.
+4. Write the quiz to `quizzes/NNNN.json` exactly as `FORMATS.md` shows.
+   Write no key yet.
+5. Answer every item yourself from its stem alone.
+   Rewrite any item that lacks a single defensible answer, and keep your notes in step.
+6. Cut every item to its shortest form, as the next section says.
+7. Review the quiz once: start the `quiz-reviewer` subagent with the path of the quiz and, for each item, its answer and the misconception behind each wrong option, and wait for its report before you go on.
+   For each finding, change only the flagged item in the quiz and in your notes, with the smallest fix that keeps the style and the length limits below.
    Leave every other item as it is.
    Do not run a second review.
-7. Finish with a short message that the quiz is ready.
+8. Write the key to `keys/NNNN.json` once, from your notes, exactly as `FORMATS.md` shows.
+   Do not read it back and do not edit it.
+9. Finish with a short message that the quiz is ready.
    Never put an answer in the message.
 
 ## Keep every item short

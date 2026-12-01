@@ -9,7 +9,7 @@ Each item tests one thing that matters for the objective, at the learner's level
 - Pin down the objective, its id, and how many items were asked for; after a lesson, write four or five.
 - Find the objective's core: the handful of ideas a learner must get right to have met it, from the lesson or from a high-trust source you found.
   Cover the core first, and skip trivia and phrasing the lesson happened to use.
-- Read `NOTES.md`, the learning records and the earlier keys' distractors for the misconceptions this learner has or is likely to have, and their ids.
+- Read `NOTES.md`, the learning records and the earlier grades' misconception ids for the misconceptions this learner has or is likely to have, and their ids.
 - Take the next number in `quizzes/`; the key gets the same number in `keys/`.
 - Every item serves the requested objective and carries its id.
 

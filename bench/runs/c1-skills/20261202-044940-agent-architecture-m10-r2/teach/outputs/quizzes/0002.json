@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant needs 4 model calls to answer one request. After call 1, a tool returns 2,000 tokens that go into the context. About how many input tokens does that result add across the whole request?",
+      "options": [
+        {"id": "a", "text": "2,000 tokens, because it arrived one time"},
+        {"id": "b", "text": "6,000 tokens, because it is re-sent on calls 2 to 4"},
+        {"id": "c", "text": "8,000 tokens, because it is re-sent on all four calls"},
+        {"id": "d", "text": "0 tokens, because tool results are not input"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student books a 3D printer on Monday. On Wednesday they open a new chat session and ask, \"Which machine did I book?\" In one sentence, what must the program have done on Monday for the assistant to answer?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate says: \"Our model has a window big enough for all manuals, so we can skip search and load every manual into each call.\" Which reply is the best one?",
+      "options": [
+        {"id": "a", "text": "Agreed, because a model reads all of its window equally well"},
+        {"id": "b", "text": "Agreed, because tokens in the window cost nothing after call 1"},
+        {"id": "c", "text": "No, because the model cannot read more than one manual"},
+        {"id": "d", "text": "No, because you pay for all tokens on every call"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request takes 3 model calls. The prompt and tools are 1,500 tokens. A search tool adds 2,500 tokens of manual pages after call 1. Assume the question and replies are too small to count. How many input tokens are sent in total across the 3 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Give one reason why saving every detail of every student chat as notes is a bad design for your assistant."
+    }
+  ]
+}

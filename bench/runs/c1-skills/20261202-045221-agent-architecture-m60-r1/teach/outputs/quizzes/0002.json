@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant is making its fifth model call for one student request. Where does the model get its knowledge of the first four steps?",
+      "options": [
+        {"id": "a", "text": "The program resends the saved history as part of the input"},
+        {"id": "b", "text": "The model keeps a private copy of each earlier call"},
+        {"id": "c", "text": "The model learned this request's steps during its training"},
+        {"id": "d", "text": "The context window stores text between separate model calls"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your assistant's system prompt and tool descriptions take 2,000 tokens, and the student's question takes 50 tokens. The model asks for three tools, one per call, and each tool request plus its result adds 500 tokens to the history. After the third tool result, the model is called a fourth time and writes the answer. The program resends the whole history at every call. What is the total number of input tokens over all four calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which one of these facts is best kept as a saved note that the program loads at the start of each session with a student?",
+      "options": [
+        {"id": "a", "text": "Whether the band saw is booked at 2 pm today"},
+        {"id": "b", "text": "The text of page 14 of the band saw manual"},
+        {"id": "c", "text": "The student has passed the band saw safety class"},
+        {"id": "d", "text": "The question the student typed five minutes ago"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The team must answer from 12 manuals, about 300 pages in total, on a small model budget. Which design is the best fit?",
+      "options": [
+        {"id": "a", "text": "Put all 300 pages in the system prompt of every call"},
+        {"id": "b", "text": "Ask the model to recall the manual pages from training"},
+        {"id": "c", "text": "Save every manual as a note loaded at each session start"},
+        {"id": "d", "text": "Split the manuals into chunks and return only the best few"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "One request takes 8 model calls instead of 4. Is the total input cost about double, less than double, or more than double? Answer in one sentence and give the reason."
+    }
+  ]
+}

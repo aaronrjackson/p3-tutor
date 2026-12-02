@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg:#fffdf8; --text:#1f1d1a; --muted:#6b665e; --rule:#e4dfd4; --accent:#9a4517; --code-bg:#f3efe6; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --muted:#a49e93; --rule:#36332e; --accent:#eaa77a; --code-bg:#23211e; } }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Charter,Georgia,serif; line-height:1.5; }
+    main { max-width:44rem; margin:0 auto; padding:2rem 1.25rem; }
+    h1 { font-size:1.7rem; } h2 { font-size:1.1rem; margin-top:1.8rem; color:var(--accent); }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+    th, td { text-align:left; vertical-align:top; padding:0.35rem 0.5rem; border-bottom:1px solid var(--rule); }
+    code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.85em; background:var(--code-bg); padding:0.1em 0.3em; border-radius:4px; }
+    .src { color:var(--muted); font-size:0.85rem; }
+    a { color:var(--accent); }
+    @media print { main { max-width:none; padding:0; } body { font-size:10.5pt; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p class="src">From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>. Main source: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, Effective context engineering for AI agents</a>.</p>
+
+  <h2>Terms</h2>
+  <table>
+    <tr><td><strong>Context</strong></td><td>All the text the model gets in one call: system prompt, tool descriptions, history, newest result.</td></tr>
+    <tr><td><strong>Context window</strong></td><td>The most text (in tokens) the model can take in one call.</td></tr>
+    <tr><td><strong>Token</strong></td><td>A small piece of text. About 3/4 of a word in English (estimate). You pay per input and output token.</td></tr>
+    <tr><td><strong>Message history</strong></td><td>The list the program keeps and resends at every call. The model keeps nothing between calls.</td></tr>
+    <tr><td><strong>Context rot</strong></td><td>Recall gets worse as the context gets longer.</td></tr>
+    <tr><td><strong>Memory</strong></td><td>Information saved outside the context and loaded back when needed. Your program writes, stores and reads it.</td></tr>
+    <tr><td><strong>Retrieval</strong></td><td>Finding the few chunks of a large store that matter now and putting only those in the context.</td></tr>
+  </table>
+
+  <h2>Cost rule</h2>
+  <p>Total input tokens = the sum of the input of every call. Call n includes all earlier steps, so cost grows faster than the number of steps.<br>
+  Example: 1,500 rules + 30 question; steps add 240 and 1,840. Calls: 1,530 + 1,770 + 3,610 = 6,910.</p>
+
+  <h2>Three places for information</h2>
+  <table>
+    <tr><th>Place</th><th>Lifetime</th><th>Put here</th></tr>
+    <tr><td>Context</td><td>One request or chat</td><td>Today's question, tool results in use</td></tr>
+    <tr><td>Saved notes</td><td>Across sessions</td><td>Short, stable facts needed most visits (training status)</td></tr>
+    <tr><td>Searchable store</td><td>Across sessions</td><td>Long text needed for some questions (manuals)</td></tr>
+    <tr><td>Live tool</td><td>None: fetched fresh</td><td>Facts that change by the hour (bookings)</td></tr>
+  </table>
+
+  <h2>Keep the context small</h2>
+  <p><strong>Fetch on demand</strong> (retrieval) · <strong>Clear old tool results</strong> · <strong>Compaction</strong> (summarize, keep the facts and open questions) · <strong>Sub-agent</strong> (own clean context, short summary back).</p>
+
+  <h2>Retrieval steps</h2>
+  <p>Split into chunks (keep manual name and page) → index → search (keywords match words; embeddings match meaning) → return the top few chunks with page numbers.</p>
+
+  <h2>Checks before the design review</h2>
+  <p>Does each fact live in the right place? Is any note stale? Can the search find the page for a real student question? Does the model say "no answer" when the chunks lack one? Is student data kept to the minimum?</p>
+</main>
+</body>
+</html>

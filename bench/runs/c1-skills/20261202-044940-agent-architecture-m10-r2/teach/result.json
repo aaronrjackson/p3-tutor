@@ -1,0 +1,153 @@
+{
+  "duration_api_ms": 102415,
+  "stop_reason": "end_turn",
+  "session_id": "81463aac-f301-48f3-9950-82e24da720cd",
+  "total_cost_usd": 0.4075161,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 54160,
+    "cache_read_input_tokens": 337343,
+    "output_tokens": 13299,
+    "output_tokens_details": {
+      "thinking_tokens": 1224
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 54160,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 460,
+        "cache_read_input_tokens": 64070,
+        "cache_creation_input_tokens": 1097,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1097
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 13299,
+      "cacheReadInputTokens": 337343,
+      "cacheCreationInputTokens": 54160,
+      "webSearchRequests": 0,
+      "costUSD": 0.38340029999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1224,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 54160,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27858,
+      "outputTokens": 2660,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.0241158,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 896,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 22,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The lesson for O3 is ready at `lessons/0001-context-and-memory.html`. It is set to 10 minutes and I did not render or open it.\n\n**What it covers:**\n- **The context window:** what it holds, why it grows with each model call, and why you pay for it again on every call.\n- **Between steps and between sessions:** the context carries state inside one request, and only saved notes survive into a new session.\n- **Retrieval and notes:** put only the manual pages a question needs into the context, and store small facts such as training status outside it.\n\nThe lesson has two figures, three practice checks, a worked cost comparison (whole manual against retrieval) and a faded exercise. It follows your preferences: motivation first, then the definition, an example, and a nuance list for each idea, in short sentences.\n\nI read three Anthropic sources through search results and linked them in the lesson and in `RESOURCES.md`. I did not open the full pages.\n\nA 5-item quiz is ready as quiz 0002, with its key in `keys/0002.json`. Ask me for it when you want to take it.\n\nI did not tag the key's wrong options with misconception ids. I couldn't tell what M1 to M6 stand for, and a wrong id would mislead the grader.\n\nAsk me about anything in the lesson. Your quiz 0001 attempts, `submissions/s1.json` and `s2.json`, are still ungraded. Do you want me to grade them next?",
+  "ttft_ms": 1562,
+  "type": "result",
+  "duration_ms": 96759,
+  "uuid": "1ec6956e-2fdc-4c73-8454-4594a61bd7ae",
+  "ttft_stream_ms": 1238,
+  "time_to_request_ms": 121,
+  "first_content_frame_ms": 1238,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 13299,
+      "cacheReadInputTokens": 337343,
+      "cacheCreationInputTokens": 54160,
+      "webSearchRequests": 0,
+      "costUSD": 0.38340029999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1224,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 54160,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27858,
+      "outputTokens": 2660,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.0241158,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 896,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-16T12:06:50.067Z",
+  "written_at": "2026-12-02T04:51:17.853Z"
+}

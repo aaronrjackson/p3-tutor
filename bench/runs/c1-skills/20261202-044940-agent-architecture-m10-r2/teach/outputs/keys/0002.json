@@ -1,0 +1,33 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The result is in the context for calls 2, 3 and 4, so 3 x 2,000 = 6,000 tokens. Answer a counts it once; answer c counts call 1, which came before the result existed."
+    },
+    {
+      "id": "q2",
+      "answer": "It saved the booking outside the context (in a file or database) and loaded it into the new session.",
+      "accepted": ["saved the booking", "saved it to notes or a database", "stored the booking and loaded it later", "wrote a note and loaded it in the new session"],
+      "rationale": "A new session starts with empty context, so only saved data that the program loads can bring Monday back. An answer that says the model remembers shows the idea that the model stores past chats."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "The context is re-sent and paid for on every call, and accuracy can fall as it grows. Retrieval adds only the needed pages."
+    },
+    {
+      "id": "q4",
+      "answer": 9500,
+      "tolerance": 1,
+      "rationale": "Call 1: 1,500. Calls 2 and 3: 1,500 + 2,500 = 4,000 each. Total 1,500 + 4,000 + 4,000 = 9,500. Check: 1,500 x 3 = 4,500 plus 2,500 x 2 = 5,000 gives 9,500."
+    },
+    {
+      "id": "q5",
+      "answer": "Every loaded note costs tokens on every call and adds noise, so the context gets costly and less accurate.",
+      "accepted": ["it costs too many tokens", "notes cost tokens on every call", "too much context lowers accuracy", "it is personal data and a privacy risk", "notes go stale"],
+      "rationale": "Valid reasons: token cost on every call, context rot, stale notes, or privacy of personal data. Any one is enough."
+    }
+  ]
+}

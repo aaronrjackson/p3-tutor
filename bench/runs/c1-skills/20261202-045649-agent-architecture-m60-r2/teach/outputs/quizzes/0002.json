@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chats with your makerspace assistant on Monday and says they prefer metric units. On Thursday they open a new chat. Nothing was saved by the program. What does the model know about the Monday chat?",
+      "options": [
+        {"id": "a", "text": "Everything, because the context window holds all past chats"},
+        {"id": "b", "text": "A summary, which the model writes itself between the two chats"},
+        {"id": "c", "text": "Nothing, because each new chat starts with an empty context"},
+        {"id": "d", "text": "Only the preferences, because models keep short facts for longer"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "One request takes three model calls. The input of call 1 is 900 tokens. The model writes a 100-token tool request, and the tool returns 500 tokens. The input of call 2 is everything so far. The model writes another 100-token tool request, and the tool returns 200 tokens. The input of call 3 is everything so far. How many input tokens are sent in total across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant has 300 pages of manuals, and each question needs about two pages. Your sponsor pays per token sent. Which design keeps the cost per request lowest while still answering from the manuals?",
+      "options": [
+        {"id": "a", "text": "Search the manuals, and add only the top matching chunks to the context"},
+        {"id": "b", "text": "Add all 300 pages to the context once, at the start of each chat"},
+        {"id": "c", "text": "Add a one-line summary of each manual and let the model guess"},
+        {"id": "d", "text": "Use a larger context window so that the pages fit more easily"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant must remember each student's training status between visits. In one or two sentences, say where you would keep it and why the model's context window is not that place."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one or two sentences, explain why an agent's cost per request rises faster than the number of steps when every tool result stays in the history."
+    }
+  ]
+}

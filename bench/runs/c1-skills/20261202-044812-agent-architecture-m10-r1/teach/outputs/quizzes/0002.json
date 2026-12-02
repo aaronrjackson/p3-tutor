@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant answers a student's question, and the session ends. Next week the same student starts a new session. What does the model know about last week's session?",
+      "options": [
+        {"id": "a", "text": "Everything, because the model keeps all past sessions in its memory"},
+        {"id": "b", "text": "Only the key facts, which the model stores by itself between sessions"},
+        {"id": "c", "text": "Nothing, unless the program saved facts and puts them in the context"},
+        {"id": "d", "text": "Nothing, because a model can never use facts saved from earlier sessions"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "An agent makes 5 model calls in one session. The context holds the system prompt, the question and each tool result so far. How does the text sent to the model change from call to call?",
+      "options": [
+        {"id": "a", "text": "It stays the same size, because only the newest result is sent"},
+        {"id": "b", "text": "It grows, because the program sends the earlier items again with the new ones"},
+        {"id": "c", "text": "It shrinks, because the model deletes items that it has already read"},
+        {"id": "d", "text": "It grows only on the first call, then stays fixed for the other calls"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your makerspace has 40 machine manuals, about 3,000 pages in total. Budget is small. Which design is best for answering a question about one machine?",
+      "options": [
+        {"id": "a", "text": "Search an index of manual chunks, and send only the best few chunks"},
+        {"id": "b", "text": "Put all 40 manuals in the system prompt, so every call has all facts"},
+        {"id": "c", "text": "Send one full manual per call, picked at random, and hope it fits"},
+        {"id": "d", "text": "Ask the model to recall the manuals from its training, with no text sent"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Name one reason why putting more text into the context window can make an agent worse or more costly, even when the text fits in the window."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one or two sentences: a long task fills the context. How can the agent keep important facts without keeping them in the context window?"
+    }
+  ]
+}

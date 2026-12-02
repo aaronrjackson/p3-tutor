@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "The model keeps nothing between calls. The program stores the message history and sends it again in the input of every call. Believing the model keeps its own copy (b) or that the window stores text between calls (d) shows the idea that memory is automatic; the model also did not learn this request in training (c).",
+      "distractors": {"b": "M3", "d": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": 11200,
+      "tolerance": 0,
+      "rationale": "Call 1 is 2,000 + 50 = 2,050. Call 2 adds 500: 2,550. Call 3: 3,050. Call 4: 3,550. Total 2,050 + 2,550 + 3,050 + 3,550 = 11,200. An answer of 3,550 counts only the last call and forgets that every call is paid for. An answer of 4,050 or similar adds the steps without resending the history."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "A passed class is short, stable, and needed on most visits, so the program should save it (from the official record) and load it at session start. A booking changes by the hour, so it needs a live tool call (a). Manual text is long and needed only for some questions, so it belongs in a searchable store (b). The earlier question belongs to the context only (d).",
+      "distractors": {"a": "M9", "b": "M9", "d": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Retrieval returns only the few chunks that matter, so each call stays small and cheap, and the model can cite pages. Putting all pages in every call (a) costs the whole manual on every call and can lower recall. The model cannot reliably recall your manuals from training (b). Loading every manual as a note (c) is the same as (a), only through another door.",
+      "distractors": {"a": "M7", "b": "M8", "c": "M9"}
+    },
+    {
+      "id": "q5",
+      "answer": "More than double, because every call resends the whole history, which grows at each step.",
+      "accepted": [
+        "More than double, because each call resends the whole growing history.",
+        "More than double, since later calls include all earlier steps in their input.",
+        "More than double, because the context gets longer with each call and is sent again every time."
+      ],
+      "rationale": "Full credit needs 'more than double' and the reason: the input of each call includes all earlier steps, so later calls are larger than earlier ones. For example, with 2,000 tokens of rules and 500 added per step, 4 calls cost 11,200 and 8 calls cost 30,400, which is about 2.7 times more. Answering 'double' treats each call as the same size and shows the idea that cost is linear in the number of steps. 'More than double' without a reason is partial."
+    }
+  ]
+}

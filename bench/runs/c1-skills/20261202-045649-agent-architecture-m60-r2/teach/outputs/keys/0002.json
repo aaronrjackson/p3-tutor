@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between calls, and a context is lost when a session ends. Only what the program saves and loads reaches a new chat. The window is the size limit of one call, not a store of past chats (a, M7). The model does not write summaries between chats unless the program makes it do so and saves them (b, M3). Models do not keep short facts for longer (d, M3).",
+      "distractors": {"a": "M7", "b": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 4200,
+      "tolerance": 0,
+      "rationale": "Call 1 input is 900. Call 2 input is 900 + 100 + 500 = 1,500. Call 3 input is 1,500 + 100 + 200 = 1,800. Total input = 900 + 1,500 + 1,800 = 4,200 tokens. An answer of 1,800 counts only the last call; it shows the belief that earlier text is not paid for again."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Retrieval puts only the few best chunks in the context, so each call pays for about two pages. Loading all 300 pages (b) pays for them in every call, and a bigger window (d) only allows that; it does not make it cheaper (M7). A one-line summary (c) drops the detail, and the model would guess.",
+      "distractors": {"b": "M8", "d": "M7"}
+    },
+    {
+      "id": "q4",
+      "answer": "In a record outside the model, such as a database, that the program writes and loads into the context at session start; the context window is lost when the session ends and the model keeps nothing between calls.",
+      "accepted": [
+        "In a database or file that the program saves and loads, because the context is empty at the start of each new session.",
+        "In external storage that the program loads into each new session, because the context window does not persist between sessions."
+      ],
+      "rationale": "Full credit needs both parts: an external store that the program saves to and loads from, and the reason that context does not persist across sessions. Naming a store without the reason, or the reason without a store, is partial. Answering that the context window or the model keeps it is wrong (M3, M7)."
+    },
+    {
+      "id": "q5",
+      "answer": "Each call resends the whole history, so every earlier result is paid for again in each later call; the later calls are larger, so the total grows faster than the step count.",
+      "accepted": [
+        "Every step sends all previous text again, so early results are paid for many times and each call is bigger than the one before.",
+        "The history grows, and the model is given all of it at each step, so the total input is the sum of ever larger calls."
+      ],
+      "rationale": "Full credit needs both: the whole history is resent at every call, and so the calls grow and their sum rises faster than the number of steps. Saying only that more steps cost more is partial. Saying the model remembers earlier steps, so only new text is paid for, is wrong."
+    }
+  ]
+}

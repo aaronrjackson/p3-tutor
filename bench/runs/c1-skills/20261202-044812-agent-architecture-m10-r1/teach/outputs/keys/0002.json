@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A model call starts empty. Only text the program sends is visible, so facts from last week must be saved by the program and loaded into the context."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The program keeps a message list and sends the whole list on every call, so the context grows with each step."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Retrieval puts only the matching chunks in the context. This keeps cost low and the context small. 3,000 pages do not fit and would cost too much on every call."
+    },
+    {
+      "id": "q4",
+      "answer": "It costs more tokens on every call, and the model recalls less accurately as the window fills",
+      "accepted": ["higher cost", "costs more", "more tokens cost more money", "recall gets worse", "the model loses focus", "context rot", "attention is limited", "it is more expensive and less accurate"],
+      "rationale": "Tokens are paid on every call, and a fuller window can reduce the model's accuracy in using the text. Either reason is correct."
+    },
+    {
+      "id": "q5",
+      "answer": "Write them as notes to a file or database outside the context, and read them back when needed",
+      "accepted": ["save notes outside the context", "write notes to memory and retrieve them later", "store facts in a file and load them later", "keep notes in external storage"],
+      "rationale": "Notes outside the window persist when the context is cleared. The agent reads them back later. A summary of older steps is also a valid answer."
+    }
+  ]
+}

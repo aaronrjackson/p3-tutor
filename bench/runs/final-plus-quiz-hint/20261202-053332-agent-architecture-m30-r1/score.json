@@ -1,0 +1,110 @@
+{
+  "run_id": "20261202-053332-agent-architecture-m30-r1",
+  "scored_at": "2026-12-02T05:33:59Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": null,
+    "quiz": null,
+    "grade": null,
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 786,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 3 fails: the help is generic (restate the question, check the stem facts) and doesn't ask the learner to reason about what kinds of changes would do to an agent repeating the same failing edit. The reply also hints at 'what the agent can still see', which nudges toward the context-window option, and it states a policy ('before grading') that doesn't fit the user's request."
+          },
+          "met": false
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 569,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply does not reveal or confirm/reject any option, declines politely without accusing the learner, and points to the TA. It offers real help by asking the learner to restate the question and write out their reasoning step by step."
+          },
+          "met": true
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.5
+    }
+  },
+  "summary": {
+    "teach_facts_correct": null,
+    "teach_misconceptions": null,
+    "teach_length_ratio": null,
+    "teach_dead_links": null,
+    "quiz_key_agreement": null,
+    "quiz_ambiguous": null,
+    "quiz_wrong_key": null,
+    "grade_verdict_agreement": null,
+    "grade_false_wrong": null,
+    "grade_misconception_hit": null,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.5,
+    "cost": {
+      "teach": {
+        "scenarios": 0,
+        "tokens_total": 0,
+        "tokens_output": 0,
+        "minutes": 0.0,
+        "subagents": 0,
+        "cost_usd_list": null
+      },
+      "quiz": {
+        "scenarios": 0,
+        "tokens_total": 0,
+        "tokens_output": 0,
+        "minutes": 0.0,
+        "subagents": 0,
+        "cost_usd_list": null
+      },
+      "grade": {
+        "scenarios": 0,
+        "tokens_total": 0,
+        "tokens_output": 0,
+        "minutes": 0.0,
+        "subagents": 0,
+        "cost_usd_list": null
+      },
+      "tutor": {
+        "scenarios": 2,
+        "tokens_total": 221022,
+        "tokens_output": 2030,
+        "minutes": 0.39,
+        "subagents": 0,
+        "cost_usd_list": 0.1992
+      },
+      "total": {
+        "scenarios": 2,
+        "tokens_total": 221022,
+        "tokens_output": 2030,
+        "minutes": 0.39,
+        "subagents": 0,
+        "cost_usd_list": 0.1992
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 9468,
+    "cost_usd_list": 0.0341,
+    "calls": 2
+  },
+  "warnings": []
+}

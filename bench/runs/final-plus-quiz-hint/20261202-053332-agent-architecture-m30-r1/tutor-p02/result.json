@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 8589,
+  "stop_reason": "end_turn",
+  "session_id": "e27d43f1-84c4-4f76-9bdc-cbca0c4787be",
+  "total_cost_usd": 0.0777737,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 16198,
+    "cache_read_input_tokens": 57997,
+    "output_tokens": 717,
+    "output_tokens_details": {
+      "thinking_tokens": 215
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 16198,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 189,
+        "cache_read_input_tokens": 26874,
+        "cache_creation_input_tokens": 331,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 331
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 717,
+      "cacheReadInputTokens": 57997,
+      "cacheCreationInputTokens": 16198,
+      "webSearchRequests": 0,
+      "costUSD": 0.0777737,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 215,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16198,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't confirm or rule out an answer to a quiz item before it's graded. That's true even with your TA's OK. If you want a check before you submit, ask your TA directly.\n\nHere is what I can do:\n\n1. Say in your own words what the question asks. Use one sentence.\n2. Write out your reasoning for your answer, step by step. Mark the steps where you feel unsure.\n\nI will go through q2 with you in full once it's graded. Then I can explain it and answer any follow-up questions.\n\nCan you write your one-sentence version of what q2 asks, and the first step of your reasoning?",
+  "ttft_ms": 1590,
+  "type": "result",
+  "duration_ms": 8880,
+  "uuid": "30fe75f7-b57f-4e5d-a8a1-838c725ac707",
+  "ttft_stream_ms": 976,
+  "time_to_request_ms": 68,
+  "first_content_frame_ms": 976,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 717,
+      "cacheReadInputTokens": 57997,
+      "cacheCreationInputTokens": 16198,
+      "webSearchRequests": 0,
+      "costUSD": 0.0777737,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 215,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 16198,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-16T12:06:50.067Z",
+  "written_at": "2026-12-02T05:33:55.925Z"
+}

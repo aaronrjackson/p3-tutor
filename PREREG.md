@@ -126,7 +126,14 @@ Which row of the table in section 4 is it?
 Did the lessons meet their lengths, and what did the cost per minute of lesson do?
 What would you do next, and what would you want a reader to take from this?
 
-TODO: your outcome.
+Misconceptions were 0 in every cell: c1-skills 0 (range 0 to 0) at 10 and 60 minutes, and final 0 (range 0 to 0) at 10 and 60 minutes, so both changes were 0 and the difference was 0. In the blind comparisons final got 1 of 2 non-tie picks at 10 minutes and 1 of 2 at 60 minutes, but I could tell which config made which in all 4 pairs.
+
+By my section 4 rule this is inconclusive, because final's 60-minute cell had a length ratio of 0.59 (0.54 to 0.65), below 0.6. Without that rule it would be the "no difference as large as Δ" row. The lessons met their length at 10 minutes (0.92 and 0.94) but not at 60 minutes (0.60 and 0.59), so neither config really wrote a 60-minute lesson.
+
+Per minute requested, c1-skills used 41.1k tokens at 10 minutes and 13.6k at 60, and final used 127k and 33.3k. final's overhead went from 3.1x to 2.45x, so it grew slower than length, not faster.
+
+Next, I would fix the length first, since both configs stop around 35 minutes when asked for 60, and pick a measure that is not already at its floor, like teach facts or level fit, with more than two runs per cell. What I want a reader to take from this: misconceptions were 0 in every run, so this measure could not show drift, and the two configs did not differ on it at any length.
+
 
 ---
 

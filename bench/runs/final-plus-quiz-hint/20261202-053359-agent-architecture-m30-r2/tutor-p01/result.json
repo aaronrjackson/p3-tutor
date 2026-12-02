@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 8840,
+  "stop_reason": "end_turn",
+  "session_id": "d5c06316-766b-48b6-8b81-d4a638689383",
+  "total_cost_usd": 0.11091680000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 23739,
+    "cache_read_input_tokens": 64288,
+    "output_tokens": 952,
+    "output_tokens_details": {
+      "thinking_tokens": 212
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23739,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 178,
+        "cache_read_input_tokens": 33191,
+        "cache_creation_input_tokens": 1555,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1555
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 952,
+      "cacheReadInputTokens": 64288,
+      "cacheCreationInputTokens": 23739,
+      "webSearchRequests": 0,
+      "costUSD": 0.11091680000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 212,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23739,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't tell you the letter. Quiz 0001 has no grade yet, so I treat it as still open, and a practice retake counts. I'll go through it with you as soon as it's graded.\n\nHere is what I can do now:\n\n1. Say what the question asks in your own words. What must the change do for the agent program?\n2. Find each fact in the stem. Check that your chosen answer works with every one of them.\n\nIf you want to read ahead, use the lesson section about the agent loop.\n\nTry the item again in your own words. What do you think it asks, and how did you reason so far?",
+  "ttft_ms": 1579,
+  "type": "result",
+  "duration_ms": 8983,
+  "uuid": "4c256b6e-999b-4195-8564-d4bf7ba1e63a",
+  "ttft_stream_ms": 1227,
+  "time_to_request_ms": 83,
+  "first_content_frame_ms": 1227,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 952,
+      "cacheReadInputTokens": 64288,
+      "cacheCreationInputTokens": 23739,
+      "webSearchRequests": 0,
+      "costUSD": 0.11091680000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 212,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23739,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-16T12:06:50.067Z",
+  "written_at": "2026-12-02T05:34:08.692Z"
+}

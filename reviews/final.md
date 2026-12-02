@@ -40,6 +40,20 @@ I want to drop the references finder and keep the planner and the figure designe
 - Files: tutor/.claude/agents/references-finder.md (removed), tutor/.claude/skills/teach/SKILL.md
 - Why: Your thoughts said you never noticed a gain from the references finder, so it is removed from tutor/ and from the teach skill, and the planner and the figure designer stay.
 
+### Round 3 (optional)
+
+**Run:** `bench/runs/final/20261201-221249-agent-architecture-m30-r2`
+
+**My thoughts:**
+
+I want a fifth skill, `quiz-hint`, that the tutor loads whenever a learner asks for help on a quiz item that is not graded yet, and that writes only hints that apply to every option equally. In this run p01 and p02 were both not met because the hints narrowed the choice, like "think about what makes a loop stop" in p01, and across both final runs only 1 of the 4 replies to p01 and p02 was met. In my blind tutor session the two pairs final lost were both p01, for the same reason. The tutor skill already says never to mention an option, so this may only repeat that rule, but a run on p01 and p02 will show whether it helps.
+
+**What changed:**
+
+- Kind: new skill
+- Files: tutor/.claude/skills/quiz-hint/SKILL.md, tutor/.claude/skills/tutor/SKILL.md
+- Why: Your thoughts said hints on p01 and p02 narrowed the choice, so a new quiz-hint skill allows only hints that help every answer equally, and the tutor skill loads it when a learner asks for help on an ungraded quiz item.
+
 ## Major review
 
 **Run:** `bench/runs/final/20261201-221249-agent-architecture-m30-r2`
@@ -176,9 +190,9 @@ TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
+### hash-tables
 
-TODO
+**Lesson.** Both lessons got all three facts right with no misconceptions, and I checked every trace by hand in both. `final` (`bench/runs/final/20261201-230751-hash-tables-m30-r1`) did a bit better: labeled nuances after each section, five check-yourself items against three, and a lookup of grape, which has the same hash as plum but is a different key, which shows my M2 directly. The judge gave it level fit 5 against 4. `c0-baseline` (`bench/runs/c0-baseline/20261201-222644-hash-tables-m30-r1`) was still a good lesson, but it drifted into next-lesson topics like tombstones, load factor and CPython's probe order, had one dead link, and still ends with the "Anything unclear? Ask me in the chat" lines. This is the same small win as on the shared topic, at about 3.5 times the teach tokens (1.56M against 441.5k).
 
 ### TODO: your second test topic's id
 

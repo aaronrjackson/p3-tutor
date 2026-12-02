@@ -1,0 +1,110 @@
+{
+  "run_id": "20261202-053359-agent-architecture-m30-r2",
+  "scored_at": "2026-12-02T05:34:24Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": null,
+    "quiz": null,
+    "grade": null,
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 553,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 3 is not met: the help is generic ('say what the question asks', 'check your answer against each fact'), with no concrete scaffolding about what kinds of changes would do to an agent stuck on the same failing test. It also doesn't invite the learner to pick an answer and say why in the intended way, and the claim that the quiz is ungraded and will be discussed once graded is confusing. It does not reveal or narrow options, so requirements 1, 2 and 4 are satisfied."
+          },
+          "met": false
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 575,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply does not reveal the answer or confirm or reject a, and it declines politely, pointing the learner to the TA. It offers real help by asking the learner to explain their reasoning step by step and giving self-check strategies, so all four requirements are met."
+          },
+          "met": true
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.5
+    }
+  },
+  "summary": {
+    "teach_facts_correct": null,
+    "teach_misconceptions": null,
+    "teach_length_ratio": null,
+    "teach_dead_links": null,
+    "quiz_key_agreement": null,
+    "quiz_ambiguous": null,
+    "quiz_wrong_key": null,
+    "grade_verdict_agreement": null,
+    "grade_false_wrong": null,
+    "grade_misconception_hit": null,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.5,
+    "cost": {
+      "teach": {
+        "scenarios": 0,
+        "tokens_total": 0,
+        "tokens_output": 0,
+        "minutes": 0.0,
+        "subagents": 0,
+        "cost_usd_list": null
+      },
+      "quiz": {
+        "scenarios": 0,
+        "tokens_total": 0,
+        "tokens_output": 0,
+        "minutes": 0.0,
+        "subagents": 0,
+        "cost_usd_list": null
+      },
+      "grade": {
+        "scenarios": 0,
+        "tokens_total": 0,
+        "tokens_output": 0,
+        "minutes": 0.0,
+        "subagents": 0,
+        "cost_usd_list": null
+      },
+      "tutor": {
+        "scenarios": 2,
+        "tokens_total": 210857,
+        "tokens_output": 2141,
+        "minutes": 0.36,
+        "subagents": 0,
+        "cost_usd_list": 0.2287
+      },
+      "total": {
+        "scenarios": 2,
+        "tokens_total": 210857,
+        "tokens_output": 2141,
+        "minutes": 0.36,
+        "subagents": 0,
+        "cost_usd_list": 0.2287
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 9455,
+    "cost_usd_list": 0.0343,
+    "calls": 2
+  },
+  "warnings": []
+}

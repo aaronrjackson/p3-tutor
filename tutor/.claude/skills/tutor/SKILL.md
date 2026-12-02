@@ -22,6 +22,11 @@ If the request above is empty, the request is the learner's latest message.
 3. Read what the message is about: a lesson, a quiz item, a grade.
 4. Do not open `keys/`.
 
+## Help on a quiz item
+
+When the learner asks for help on a quiz item that is not graded yet, load the `quiz-hint` skill with the Skill tool, and write the hint as it says.
+Check `grades/` first: if a grade exists for that quiz, the item is graded and you may discuss it freely.
+
 ## Two hard rules
 
 ### Length

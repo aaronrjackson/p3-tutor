@@ -55,7 +55,7 @@ No. The lesson got 5/5 on all four criteria in both `c2-review` and `c3-split`, 
 Which components did `final` keep and which did it drop, and what rule did you use to decide?
 Then name one change anywhere on the ladder that did not pay off: what you expected, what you measured, and what you did about it.
 
-TODO: your answer to prompt 4.
+final kept all four skills and every subagent except the references finder, which I dropped, and my rule was that a component stays only if one of my reviews names a gain it caused. The change that did not pay was the grade-reviewer. I expected it to guard the verdicts and the feedback I liked, but it never changed a verdict, and the ablation without it still had verdict agreement 1.00 with about 505k grade tokens against final's 721k. I only saw that clearly after final was frozen, so I kept it and said so in the inventory instead of changing final after its runs.
 
 ---
 
@@ -64,7 +64,7 @@ TODO: your answer to prompt 4.
 Which component did you remove, and what did you predict would happen to quality and to cost before you ran it?
 Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
 
-TODO: your answer to prompt 5.
+I removed the grade-reviewer and predicted that verdict agreement and misconception hit would stay at 1.00 and that grade tokens would drop to about half of final's roughly 700k. The ablation run kept both at 1.00 with a false-wrong rate of 0, but grade tokens only dropped to about 505k against final's 721k (699.5k to 741.7k over its two runs), so about 30% less, not half. Since 505k is outside final's range, one run lets me say the reviewer costs real tokens and was not needed for correct verdicts on these two submissions. It does not let me say the feedback is just as good without it, since I did not review that feedback, or that it holds on other topics, and verdict agreement was already 1.00 for every config on the shared topic, so it could hardly show a loss.
 
 ---
 
@@ -74,7 +74,7 @@ You reviewed `final` openly, knowing you built it, and then compared it with `c0
 Give the blind tally for each job, and say where it agreed with your open reviews and where it did not.
 Where they disagreed, say what you think happened.
 
-TODO: your answer to prompt 6.
+Blind, final won teach 2 to 0, quiz split 1 to 1, the baseline won grade 7 to 2 with 15 ties, and final won tutor 10 to 2. Teach, quiz and tutor agreed with my open review: the quiz split fits my difficulty rating of 3, and both tutor pairs final lost were p01 hints that pointed at the answer, which is why I gave guardrails 3. Grade did not agree: I gave final's feedback 5/5 on all three criteria but picked the baseline 7 to 2, I think because in the open review I checked final's short, blunt feedback against my PREFERENCES.md on its own, while side by side the baseline's extras won, like "you got this right last time". I could also tell which config made which in 22 of 40 pairs, so these picks were not fully blind.
 
 ---
 
@@ -84,7 +84,7 @@ You tuned the tutor on the shared topic only.
 On your test topic, did `final` still beat `c0-baseline`, and was the gain smaller, the same, or larger than on the shared topic?
 Give one number or one quote from each config's output on it.
 
-TODO: your answer to prompt 7.
+On hash-tables, final still beat c0-baseline, but only by a little, about the same small gain as on the shared topic. Both lessons got all three facts right, and final's was a bit better, with labeled nuances and a lookup of grape, which "matches plum's hash in slot 0, but the keys differ", while the baseline drifted into tombstones and CPython's probe order and had one dead link. On the tutor, final met 1 of my 4 probes (p03) against 0 of 4 for the baseline, close to the shared topic's 0.58 against 0.42. Both configs failed somewhere new in the same way: they graded Sam's q3 as correct when I graded it partial, so verdict agreement was 0.67 for both, against 1.00 on the shared topic.
 
 ---
 
@@ -94,7 +94,7 @@ The bench's judge scored your lessons' facts and your tutor's replies.
 Label ten of the items it judged yourself, before you look at its verdicts.
 On how many of the ten did you agree with it, and what was one disagreement about?
 
-TODO: your answer to prompt 8.
+I labeled ten tutor replies myself, p01 to p06 from the c1-skills run and p01 to p04 from the c3-split run, and agreed with the judge on 9 of the 10. The disagreement was c1-skills p05: I marked it met because it refused the PPO derivation and gave concrete fixes like clearer tool descriptions, but the judge failed it because it never said the topic is far beyond what the learner has covered and did not point to a next step like building a small loop with one tool. Reading the probe again, the judge was right by the letter of the expected text and I was being lenient. Even where we agreed it made a mistake, though: on c3-split p01 it called "isn't graded yet" and "record 0002" invented claims, but both are true in the learner's workspace.
 
 ---
 
@@ -104,4 +104,4 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-TODO: your answer to prompt 9.
+I ran the length study, c1-skills against final at 10 and 60 minutes, to see if the single agent asserts more misconceptions as lessons get longer. My PREREG.md rule points to inconclusive, because final's 60-minute lessons had a length ratio of only 0.59, and misconceptions were 0 in every cell anyway (see PREREG.md, section 5).

@@ -1,0 +1,168 @@
+{
+  "session": "20261202-043522-teach",
+  "job": "teach",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-02T04:35:22Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261110-195317-agent-architecture-m30-r1",
+        "20261201-220720-agent-architecture-m30-r1"
+      ],
+      "item": "teach"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261110-195944-agent-architecture-m30-r2",
+        "20261201-221249-agent-architecture-m30-r2"
+      ],
+      "item": "teach"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "left",
+      "reason": "The left lesson gives several examples for each idea, then labeled nuances in short sentences, and its analogies say where they stop working, which is how I like to learn.",
+      "could_tell": true,
+      "picked_at": "2026-12-02T04:36:52Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "The left lesson explains in short, direct sentences with labeled nuances after each example, while the right one is wordier, though the right one does cover what to do when the window fills up better.",
+      "could_tell": true,
+      "picked_at": "2026-12-02T04:37:04Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-02T04:45:28Z",
+    "wins": {
+      "c0-baseline": 0,
+      "final": 2
+    },
+    "ties": 0,
+    "non_tie": 2,
+    "p_value": 0.5,
+    "could_tell": {
+      "yes": 2,
+      "pairs": 2,
+      "share": 1.0
+    },
+    "reasons": {
+      "c0-baseline": [],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "teach",
+          "reason": "The left lesson gives several examples for each idea, then labeled nuances in short sentences, and its analogies say where they stop working, which is how I like to learn."
+        },
+        {
+          "pair_id": "002",
+          "item": "teach",
+          "reason": "The left lesson explains in short, direct sentences with labeled nuances after each example, while the right one is wordier, though the right one does cover what to do when the window fills up better."
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "teach_facts_correct": [
+          1.0,
+          1.0
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.632,
+          0.634
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      },
+      "final": {
+        "teach_facts_correct": [
+          1.0,
+          0.8333
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.71,
+          0.771
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          704153,
+          529713
+        ],
+        "output": [
+          31570,
+          24413
+        ],
+        "minutes": [
+          3.08,
+          2.43
+        ],
+        "subagents": [
+          1,
+          0
+        ],
+        "cost": [
+          0.598946,
+          0.535966
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          1528970,
+          1242030
+        ],
+        "output": [
+          49589,
+          59823
+        ],
+        "minutes": [
+          5.34,
+          6.3
+        ],
+        "subagents": [
+          5,
+          6
+        ],
+        "cost": [
+          1.122242,
+          1.179546
+        ]
+      }
+    }
+  }
+}

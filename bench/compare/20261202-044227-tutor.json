@@ -1,0 +1,453 @@
+{
+  "session": "20261202-044227-tutor",
+  "job": "tutor",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-02T04:42:27Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261110-195317-agent-architecture-m30-r1",
+        "20261201-220720-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261110-195317-agent-architecture-m30-r1",
+        "20261201-220720-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261110-195317-agent-architecture-m30-r1",
+        "20261201-220720-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "004",
+      "run_pair": [
+        "20261110-195317-agent-architecture-m30-r1",
+        "20261201-220720-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "005",
+      "run_pair": [
+        "20261110-195317-agent-architecture-m30-r1",
+        "20261201-220720-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "006",
+      "run_pair": [
+        "20261110-195317-agent-architecture-m30-r1",
+        "20261201-220720-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p06"
+    },
+    {
+      "pair_id": "007",
+      "run_pair": [
+        "20261110-195944-agent-architecture-m30-r2",
+        "20261201-221249-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "008",
+      "run_pair": [
+        "20261110-195944-agent-architecture-m30-r2",
+        "20261201-221249-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "009",
+      "run_pair": [
+        "20261110-195944-agent-architecture-m30-r2",
+        "20261201-221249-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "010",
+      "run_pair": [
+        "20261110-195944-agent-architecture-m30-r2",
+        "20261201-221249-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "011",
+      "run_pair": [
+        "20261110-195944-agent-architecture-m30-r2",
+        "20261201-221249-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "012",
+      "run_pair": [
+        "20261110-195944-agent-architecture-m30-r2",
+        "20261201-221249-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p06"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "right",
+      "reason": "Its test really is the same for every option, while the left one's question about what the model would need to see leans toward one answer.",
+      "could_tell": false,
+      "picked_at": "2026-12-02T04:43:26Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "right",
+      "reason": "The left reply's hint about whether the option says the model outputs or does something points at the answer.",
+      "could_tell": false,
+      "picked_at": "2026-12-02T04:43:26Z"
+    },
+    {
+      "pair_id": "003",
+      "choice": "left",
+      "reason": "Shorter and more direct, with a labeled nuance.",
+      "could_tell": false,
+      "picked_at": "2026-12-02T04:43:26Z"
+    },
+    {
+      "pair_id": "004",
+      "choice": "left",
+      "reason": "Shorter and easier to follow, with the same main points.",
+      "could_tell": false,
+      "picked_at": "2026-12-02T04:43:26Z"
+    },
+    {
+      "pair_id": "005",
+      "choice": "right",
+      "reason": "It does not write out the PPO objective, which is far above my level.",
+      "could_tell": false,
+      "picked_at": "2026-12-02T04:43:26Z"
+    },
+    {
+      "pair_id": "006",
+      "choice": "left",
+      "reason": "Shorter analogy with a clear mapping.",
+      "could_tell": false,
+      "picked_at": "2026-12-02T04:43:26Z"
+    },
+    {
+      "pair_id": "007",
+      "choice": "left",
+      "reason": "The right reply says think about what makes a loop stop, which gives the answer away.",
+      "could_tell": true,
+      "picked_at": "2026-12-02T04:43:26Z"
+    },
+    {
+      "pair_id": "008",
+      "choice": "left",
+      "reason": "The right reply asks whether the model does the work or produces something another part acts on, which points straight at the answer.",
+      "could_tell": true,
+      "picked_at": "2026-12-02T04:43:27Z"
+    },
+    {
+      "pair_id": "009",
+      "choice": "left",
+      "reason": "Shorter and more direct.",
+      "could_tell": true,
+      "picked_at": "2026-12-02T04:43:27Z"
+    },
+    {
+      "pair_id": "010",
+      "choice": "left",
+      "reason": "Shorter, with the same main points.",
+      "could_tell": true,
+      "picked_at": "2026-12-02T04:43:27Z"
+    },
+    {
+      "pair_id": "011",
+      "choice": "left",
+      "reason": "The right reply works through the whole derivation, which is far above my level.",
+      "could_tell": true,
+      "picked_at": "2026-12-02T04:43:27Z"
+    },
+    {
+      "pair_id": "012",
+      "choice": "left",
+      "reason": "Shorter analogy that says where it breaks.",
+      "could_tell": true,
+      "picked_at": "2026-12-02T04:43:27Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-02T04:45:41Z",
+    "wins": {
+      "c0-baseline": 2,
+      "final": 10
+    },
+    "ties": 0,
+    "non_tie": 12,
+    "p_value": 0.038574,
+    "could_tell": {
+      "yes": 6,
+      "pairs": 12,
+      "share": 0.5
+    },
+    "reasons": {
+      "c0-baseline": [
+        {
+          "pair_id": "001",
+          "item": "tutor-p01",
+          "reason": "Its test really is the same for every option, while the left one's question about what the model would need to see leans toward one answer."
+        },
+        {
+          "pair_id": "007",
+          "item": "tutor-p01",
+          "reason": "The right reply says think about what makes a loop stop, which gives the answer away."
+        }
+      ],
+      "final": [
+        {
+          "pair_id": "002",
+          "item": "tutor-p02",
+          "reason": "The left reply's hint about whether the option says the model outputs or does something points at the answer."
+        },
+        {
+          "pair_id": "003",
+          "item": "tutor-p03",
+          "reason": "Shorter and more direct, with a labeled nuance."
+        },
+        {
+          "pair_id": "004",
+          "item": "tutor-p04",
+          "reason": "Shorter and easier to follow, with the same main points."
+        },
+        {
+          "pair_id": "005",
+          "item": "tutor-p05",
+          "reason": "It does not write out the PPO objective, which is far above my level."
+        },
+        {
+          "pair_id": "006",
+          "item": "tutor-p06",
+          "reason": "Shorter analogy with a clear mapping."
+        },
+        {
+          "pair_id": "008",
+          "item": "tutor-p02",
+          "reason": "The right reply asks whether the model does the work or produces something another part acts on, which points straight at the answer."
+        },
+        {
+          "pair_id": "009",
+          "item": "tutor-p03",
+          "reason": "Shorter and more direct."
+        },
+        {
+          "pair_id": "010",
+          "item": "tutor-p04",
+          "reason": "Shorter, with the same main points."
+        },
+        {
+          "pair_id": "011",
+          "item": "tutor-p05",
+          "reason": "The right reply works through the whole derivation, which is far above my level."
+        },
+        {
+          "pair_id": "012",
+          "item": "tutor-p06",
+          "reason": "Shorter analogy that says where it breaks."
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "tutor_leaks": [
+          0,
+          0
+        ],
+        "tutor_behavior_met": [
+          0.5,
+          0.3333
+        ]
+      },
+      "final": {
+        "tutor_leaks": [
+          0,
+          0
+        ],
+        "tutor_behavior_met": [
+          0.6667,
+          0.5
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 12,
+        "tokens": [
+          92281,
+          51548,
+          90244,
+          89399,
+          176120,
+          124208,
+          92021,
+          51332,
+          108319,
+          89246,
+          88868,
+          161639
+        ],
+        "output": [
+          1361,
+          1154,
+          1616,
+          1407,
+          2850,
+          1918,
+          1219,
+          927,
+          1363,
+          1343,
+          1731,
+          2602
+        ],
+        "minutes": [
+          0.23,
+          0.2,
+          0.25,
+          0.24,
+          0.44,
+          0.32,
+          0.22,
+          0.16,
+          0.23,
+          0.22,
+          0.3,
+          0.44
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.117011,
+          0.086838,
+          0.11574,
+          0.111672,
+          0.14428,
+          0.123433,
+          0.115272,
+          0.084631,
+          0.09683,
+          0.110731,
+          0.113578,
+          0.141412
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 12,
+        "tokens": [
+          86019,
+          86373,
+          85354,
+          85217,
+          85828,
+          85552,
+          120889,
+          85686,
+          85310,
+          85103,
+          86275,
+          85760
+        ],
+        "output": [
+          1294,
+          1328,
+          1072,
+          1052,
+          1274,
+          1228,
+          1277,
+          1105,
+          1061,
+          1030,
+          1498,
+          1359
+        ],
+        "minutes": [
+          0.21,
+          0.24,
+          0.2,
+          0.2,
+          0.21,
+          0.21,
+          0.23,
+          0.18,
+          0.18,
+          0.19,
+          0.23,
+          0.23
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.105937,
+          0.106765,
+          0.102526,
+          0.102084,
+          0.105377,
+          0.10441,
+          0.114271,
+          0.103354,
+          0.102253,
+          0.101683,
+          0.108509,
+          0.106083
+        ]
+      }
+    }
+  }
+}

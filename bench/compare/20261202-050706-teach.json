@@ -1,0 +1,169 @@
+{
+  "session": "20261202-050706-teach",
+  "job": "teach",
+  "topic": "agent-architecture",
+  "configs": [
+    "c1-skills",
+    "final"
+  ],
+  "created_at": "2026-12-02T05:07:06Z",
+  "minutes": 10,
+  "quick": false,
+  "teach_only": true,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261202-044812-agent-architecture-m10-r1",
+        "20261201-231634-agent-architecture-m10-r1"
+      ],
+      "item": "teach"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261202-044940-agent-architecture-m10-r2",
+        "20261201-232013-agent-architecture-m10-r2"
+      ],
+      "item": "teach"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "right",
+      "reason": "The right lesson has more examples, each analogy says where it stops, and the token arithmetic makes the cost concrete, while the left one is thinner and ends with chat lines that do not belong on a page.",
+      "could_tell": true,
+      "picked_at": "2026-12-02T05:08:18Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "The left lesson's worked example and practice compare whole-manual and retrieval cost with real numbers and it has more check-yourself items, though it still ends with the chat lines.",
+      "could_tell": true,
+      "picked_at": "2026-12-02T05:08:18Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-02T05:13:27Z",
+    "wins": {
+      "c1-skills": 1,
+      "final": 1
+    },
+    "ties": 0,
+    "non_tie": 2,
+    "p_value": 1.0,
+    "could_tell": {
+      "yes": 2,
+      "pairs": 2,
+      "share": 1.0
+    },
+    "reasons": {
+      "c1-skills": [
+        {
+          "pair_id": "002",
+          "item": "teach",
+          "reason": "The left lesson's worked example and practice compare whole-manual and retrieval cost with real numbers and it has more check-yourself items, though it still ends with the chat lines."
+        }
+      ],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "teach",
+          "reason": "The right lesson has more examples, each analogy says where it stops, and the token arithmetic makes the cost concrete, while the left one is thinner and ends with chat lines that do not belong on a page."
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c1-skills": {
+        "teach_facts_correct": [
+          1.0,
+          1.0
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.85,
+          0.986
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      },
+      "final": {
+        "teach_facts_correct": [
+          0.8333,
+          0.8333
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.928,
+          0.949
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c1-skills": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          386575,
+          435338
+        ],
+        "output": [
+          14928,
+          15959
+        ],
+        "minutes": [
+          1.4,
+          1.63
+        ],
+        "subagents": [
+          0,
+          0
+        ],
+        "cost": [
+          0.395041,
+          0.407516
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          1101115,
+          1432973
+        ],
+        "output": [
+          33174,
+          35017
+        ],
+        "minutes": [
+          3.56,
+          3.84
+        ],
+        "subagents": [
+          3,
+          4
+        ],
+        "cost": [
+          0.829105,
+          0.853802
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "session": "20261202-050902-teach",
+  "job": "teach",
+  "topic": "agent-architecture",
+  "configs": [
+    "c1-skills",
+    "final"
+  ],
+  "created_at": "2026-12-02T05:09:02Z",
+  "minutes": 60,
+  "quick": false,
+  "teach_only": true,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261202-045221-agent-architecture-m60-r1",
+        "20261201-233243-agent-architecture-m60-r1"
+      ],
+      "item": "teach"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261202-045649-agent-architecture-m60-r2",
+        "20261201-234006-agent-architecture-m60-r2"
+      ],
+      "item": "teach"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "left",
+      "reason": "The left lesson gives the motivation before each idea and its example of a thin summary against a good one is the clearest part of either lesson, though both stay strong all the way through.",
+      "could_tell": true,
+      "picked_at": "2026-12-02T05:09:42Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "right",
+      "reason": "The right lesson's table shows how many tokens each way of trimming saves on the same task, which makes the choices concrete, while the left one explains the same tools without numbers.",
+      "could_tell": true,
+      "picked_at": "2026-12-02T05:09:42Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-02T05:13:27Z",
+    "wins": {
+      "c1-skills": 1,
+      "final": 1
+    },
+    "ties": 0,
+    "non_tie": 2,
+    "p_value": 1.0,
+    "could_tell": {
+      "yes": 2,
+      "pairs": 2,
+      "share": 1.0
+    },
+    "reasons": {
+      "c1-skills": [
+        {
+          "pair_id": "001",
+          "item": "teach",
+          "reason": "The left lesson gives the motivation before each idea and its example of a thin summary against a good one is the clearest part of either lesson, though both stay strong all the way through."
+        }
+      ],
+      "final": [
+        {
+          "pair_id": "002",
+          "item": "teach",
+          "reason": "The right lesson's table shows how many tokens each way of trimming saves on the same task, which makes the choices concrete, while the left one explains the same tools without numbers."
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c1-skills": {
+        "teach_facts_correct": [
+          1.0,
+          1.0
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.62,
+          0.574
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      },
+      "final": {
+        "teach_facts_correct": [
+          1.0,
+          1.0
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.539,
+          0.647
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c1-skills": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          866920,
+          765974
+        ],
+        "output": [
+          41098,
+          34318
+        ],
+        "minutes": [
+          4.38,
+          3.33
+        ],
+        "subagents": [
+          1,
+          0
+        ],
+        "cost": [
+          0.780685,
+          0.69846
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          1638934,
+          2351242
+        ],
+        "output": [
+          68897,
+          83483
+        ],
+        "minutes": [
+          7.32,
+          9.8
+        ],
+        "subagents": [
+          5,
+          5
+        ],
+        "cost": [
+          1.412358,
+          2.176551
+        ]
+      }
+    }
+  }
+}

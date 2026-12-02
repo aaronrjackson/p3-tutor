@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "What mainly separates an agent from a workflow?",
+      "options": [
+        {"id": "a", "text": "An agent has many tools, while a workflow is limited to one tool"},
+        {"id": "b", "text": "In an agent the model picks each next step; workflow code fixes them"},
+        {"id": "c", "text": "A workflow calls the model once per request, but an agent calls it twice"},
+        {"id": "d", "text": "An agent usually runs more steps than a workflow does on a task"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your code always searches the manuals, then asks the model to write an answer from the results. Who owns the control flow?",
+      "options": [
+        {"id": "a", "text": "The model, because it chooses what the final answer says"},
+        {"id": "b", "text": "The model, because it reads the search results before it answers"},
+        {"id": "c", "text": "The code, because the order of steps is fixed in advance"},
+        {"id": "d", "text": "Neither, because the search tool and the model run on their own"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which makerspace request most needs an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Finding why a student's print failed, when the cause is unknown"},
+        {"id": "b", "text": "Sending every student a reminder the day before their booking"},
+        {"id": "c", "text": "Answering opening hours from one fixed page, though students word it oddly"},
+        {"id": "d", "text": "Checking a booking against the calendar, then confirming it, whatever the room"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Each model call costs the same. A workflow makes 2 calls per request. An agent averages 5 calls on the same requests. For 1,000 requests, how many more calls does the agent make?",
+      "unit": "calls"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one sentence: what trait of a task makes a fixed workflow a better choice than an agent?"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Booking always follows the same steps: check calendar, book, confirm. Manual questions vary widely. With a small budget, which design is best?",
+      "options": [
+        {"id": "a", "text": "An agent for booking, since the model can skip needless steps"},
+        {"id": "b", "text": "A workflow for booking and a workflow for manuals, plus a retry loop"},
+        {"id": "c", "text": "An agent for booking and a fixed workflow for manual questions"},
+        {"id": "d", "text": "A fixed workflow for booking and an agent for manual questions"}
+      ]
+    }
+  ]
+}

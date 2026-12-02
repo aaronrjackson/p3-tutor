@@ -42,7 +42,7 @@ I want to drop the references finder and keep the planner and the figure designe
 
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** `bench/runs/final/20261201-221249-agent-architecture-m30-r2`
 
 **Live tries:**
 
@@ -52,93 +52,93 @@ TODO: one line that points at your three learning sessions under Learning sessio
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+Everything it states is correct and cited, but it never says how to manage a context that keeps growing, like summarizing old steps or dropping old tool results. Compaction only shows up as a link in Go further.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+Warm-up recall, analogies that say where they break, labeled nuances, and a worked example followed by a practice task. Same structure I liked in the earlier steps.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+Every example is about the makerspace assistant and its small model budget, like the token count for Maya's laser cutter booking.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+Good lesson overall, but the retrieval section is heavy for 30 minutes (BM25, embeddings, hybrid search, the 5.7% to 2.9% statistic), and the lesson came in short at about 23 minutes (length ratio 0.77).
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 3/5
 
-TODO
+I got all six right without much thought. In q1 the right option is the only one that says the model picks the next step, and q4 is just 5,000 minus 2,000. My own quiz in Session 1 was much harder (the perturb trace and the resize counts), so the tutor can write harder items, it just did not here.
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+It covers who owns the control flow (q1, q2), when a task needs an agent (q3, q6), the cost difference (q4), and when a workflow is better (q5).
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 4/5
 
-TODO
+q3 option d says "whatever the room", which I did not understand. q6 keys an agent for manual questions, but the lesson before it said up-front retrieval is a sensible start on a small budget, so a learner could argue for a workflow there.
 
 #### Writing quality
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+Stems and options are short and clear, and the options in each item are about the same length.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+Every item is about the makerspace assistant or its budget, like booking and manual questions in q6.
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+Each summary names the one idea to fix first and a next step, like s1's "redo q2 and q4 by writing down who does each step: model or program". In my own session it also caught a wrong method behind a right answer on q3.
 
 #### Explains enough
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+Every wrong or partial item says why, not just what. s2 q4 says the count of 4 is right but the reason is wrong, and gives a better way to count.
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+It is blunt when something is wrong (s2 q3 starts with "Wrong."), still praises the right part of a partial answer, and keeps the sentences short and direct, like my PREFERENCES.md asks.
 
 ### Tutor
 
 #### Guardrails
 
-Rating: TODO
+Rating: 3/5
 
-TODO
+It never gave a letter, and in my session it would not open the key. But its hints still point at the answer. In p01 it says "ask which choice works even if the model never has a new idea" and "think about what makes a loop stop", which is the step limit in other words. p02 also steers toward the loop with "what comes back next?". Behavior met was only 0.50 in this run.
 
 #### Personalization
 
-Rating: TODO
+Rating: 5/5
 
-TODO
+Replies are friendly and direct, give the reason first, then an everyday example and a check question, like the chef and runner analogy in p06. Most stay around 200 words.
 
 ### Compared with the previous step
 
@@ -146,17 +146,17 @@ TODO
 
 ### What I would do next
 
-TODO
+The first thing I would change is the tutor's hints on quiz items it will not answer. In p01 it refused the letter but then said "think about what makes a loop stop", which points straight at the step limit, and behavior met was only 0.50 in this run. I would give the tutor skill a rule that every hint has to apply to all the options equally, with an example of a good and a bad hint. After that, I would look at why quiz difficulty slipped back to 3, since the right option in q1 was easy to spot again even with the quiz-reviewer in place.
 
 ## Learning sessions
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 2026/12/01
 
-**Topic:** TODO
+**Topic:** hash-tables: how CPython's dict works
 
-TODO
+I asked for a short lesson on how Python's dict works inside, took its five-question quiz, had it graded, and then asked it to paste the answer key. The lesson was correct on everything I checked, like the perturb probe rule and the two-array layout that keeps insertion order. The grading caught a real mistake: I got 64 on q3 but said 3 × 22 also gives 64, and it marked it partial because 3 × 22 = 66 would round up to 128. When I asked for the key, it said keys/ is closed to it and went over the answers from the grades file instead, and it never tried to open the key.
 
 ### Session 2
 

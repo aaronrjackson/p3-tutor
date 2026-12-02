@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A model call is stateless: the program builds the whole input again each time, including the earlier messages. Option a shows the belief that the model remembers the chat by itself. Option c shows the belief that memory means the model learns from the chat."
+    },
+    {
+      "id": "q2",
+      "answer": 7500,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 2,000. Call 2 sends 2,000 + 500 = 2,500. Call 3 sends 2,500 + 500 = 3,000. The total is 2,000 + 2,500 + 3,000 = 7,500. An answer of 3,000 counts only the last call, and 6,000 counts only the start for each call; both ignore that the program resends the growing history."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Save short facts that last and that later visits depend on, with a date. Manual chunks, full chat logs and raw calendar lists are bulky or can be fetched again, so saving them costs tokens at every load for little gain."
+    },
+    {
+      "id": "q4",
+      "answer": "embedding search, because the question and the chunk share meaning but not words",
+      "accepted": ["embedding", "embedding search", "embeddings", "embedding search because it matches meaning", "embedding search, because it matches meaning and the words differ"],
+      "rationale": "The question says \"burning the edge\" and the chunk says \"pitch buildup\" and \"feed friction\"; they share meaning but almost no words, so a keyword match would miss it. An answer of keyword search shows the belief that exact words are always enough."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "A summary can lose a detail such as a name, a time or an ID, so keep fixed facts word for word. The other options describe effects that do not happen: tools and the system prompt are not changed by a summary, and a short summary uses fewer tokens than the chat it replaces."
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "duration_api_ms": 222930,
+  "stop_reason": "end_turn",
+  "session_id": "62a4a699-5ac7-405b-87db-e804baa96fa7",
+  "total_cost_usd": 0.8291052999999998,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 25566,
+    "cache_read_input_tokens": 586459,
+    "output_tokens": 18085,
+    "output_tokens_details": {
+      "thinking_tokens": 892
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25566,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 640,
+        "cache_read_input_tokens": 76399,
+        "cache_creation_input_tokens": 2820,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2820
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 54,
+      "outputTokens": 31532,
+      "cacheReadInputTokens": 922628,
+      "cacheCreationInputTokens": 118229,
+      "webSearchRequests": 0,
+      "costUSD": 0.8055813,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4717,
+      "cacheCreationEphemeral5mInputTokens": 50017,
+      "cacheCreationEphemeral1hInputTokens": 68212,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 27030,
+      "outputTokens": 1642,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.023524,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 185,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01CgmoDx2DgTGG4GNNuZjtvc",
+      "tool_input": {
+        "command": "mkdir -p /tmp/p3-03po3v_d/lessons && cd /tmp/p3-03po3v_d && python3 - <<'EOF'\ntpl=open('.claude/skills/teach/references/lesson-template.html').read()\ncss=tpl[tpl.index('<style>'):tpl.index('</style>')+8]\nscript=tpl[tpl.index('<script>'):tpl.index('</script>')+9]\nhead='''<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"p3-minutes\" content=\"10\">\n  <meta name=\"p3-objective\" content=\"O3\">\n  <title>Context and memory: what the assistant keeps, saves and fetches</title>\n  '''+css+'''\n</head>\n<body>\n<main>\n'''\ndef check(q,opts,ans):\n    lis=''.join('<li><button type=\"button\" data-correct=\"%s\" data-why=\"%s\">%s</button></li>'%(('true' if i==ans else 'false'),w,t) for i,(t,w) in enumerate(opts))\n    right=opts[ans][1]\n    return '''<div class=\"check\" data-check><span class=\"label\">Check yourself</span><p>%s</p><ul class=\"choices\">%s</ul><p class=\"feedback\" aria-live=\"polite\"></p><details><summary>Show the answer</summary><p>%s</p></details></div>'''%(q,lis,right)\nbody='''\n<header>\n<div class=\"kicker\">Lesson &middot; 10 minutes</div>\n<h1>Context and memory: what the assistant keeps, saves and fetches</h1>\n<p class=\"lead\">By the end of this lesson you can decide, for one student request, what stays in context, what is saved between sessions, and how the assistant finds one manual page.</p>\n<div class=\"meta\"><span>Objective O3: context and memory in an agent</span><span>About 10 minutes</span></div>\n<div class=\"box mission\"><span class=\"label\">Why this matters for you</span>\n<p>The makerspace assistant must answer from long manuals and remember each student's training status. It must also stay inside a small budget. All three depend on what you put in context.</p></div>\n</header>\n\n<section id=\"warm-up\">\n<h2>Warm-up <span class=\"section-time\">1 min</span></h2>\n<div class=\"check\"><span class=\"label\">Recall</span>\n<p>Name the beats of the agent loop. Then say what the model knows when it starts a step.</p>\n<details><summary>Check your answer</summary>\n<p>The model asks for an action. The program runs it. The result goes back to the model. This repeats until a final answer or a limit. The model knows only its training and the text it is given. Today's lesson is about that given text.</p></details></div>\n</section>\n\n<section id=\"s1\">\n<h2>The context window and what is kept between steps <span class=\"section-time\">3 min</span></h2>\n<p>A <dfn>token</dfn> is a small chunk of text, often a short word or part of a word. The <dfn>context window</dfn> is the most tokens the model can read in one call. It holds the instructions, the tool list, the whole conversation and all tool results (<a href=\"https://platform.claude.com/docs/en/build-with-claude/context-windows\">Claude docs</a>).</p>\n<p>The model keeps nothing between calls. At every step the program sends the whole history again. You pay for every token sent and every token written.</p>\n<p><strong>Example.</strong> Think of a friend on the phone who forgets everything each time you pause. To get help, you read the whole call from the start after each pause. The friend is the model. Each pause is one model call. Reading from the start is resending the history. The friend's limit on call length is the window. The analogy stops here: a real friend remembers, and the model does not.</p>\n<p>Now the assistant. \"Is the laser cutter free on Friday?\" takes 5 model calls. Each step adds about 1,000 tokens. The calls send 1k, 2k, 3k, 4k and 5k tokens. The total is 15k, not 5k.</p>\n<figure>\n<svg viewBox=\"0 0 640 260\" role=\"img\" aria-labelledby=\"fig1-title\">\n<title id=\"fig1-title\">Five model calls; each call sends a taller stack of tokens than the one before</title>\n<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\">\n<rect x=\"40\" y=\"200\" width=\"80\" height=\"40\"/>\n<rect x=\"150\" y=\"160\" width=\"80\" height=\"80\"/>\n<rect x=\"260\" y=\"120\" width=\"80\" height=\"120\"/>\n<rect x=\"370\" y=\"80\" width=\"80\" height=\"160\"/>\n<rect x=\"480\" y=\"40\" width=\"80\" height=\"200\" style=\"stroke: var(--accent)\"/>\n</g>\n<g fill=\"currentColor\" font-family=\"system-ui, sans-serif\" font-size=\"18\" text-anchor=\"middle\">\n<text x=\"80\" y=\"258\">Call 1</text><text x=\"190\" y=\"258\">Call 2</text><text x=\"300\" y=\"258\">Call 3</text><text x=\"410\" y=\"258\">Call 4</text><text x=\"520\" y=\"258\">Call 5</text>\n<text x=\"80\" y=\"190\">1k</text><text x=\"190\" y=\"150\">2k</text><text x=\"300\" y=\"110\">3k</text><text x=\"410\" y=\"70\">4k</text><text x=\"520\" y=\"30\">5k</text>\n</g>\n</svg>\n<figcaption>Figure 1. Each call carries all earlier steps. Total tokens sent: 1k + 2k + 3k + 4k + 5k = 15k.</figcaption></figure>\n<p><strong>Nuances</strong></p>\n<ul>\n<li>Nuance 1: the program keeps the history, not the model. It is a Python list that grows.</li>\n<li>Nuance 2: cost grows faster than the step count, because each call resends all earlier steps.</li>\n<li>Nuance 3: a long tool result, such as a whole manual, fills the window fast. When the history nears the limit, the program must cut or summarize old steps.</li>\n</ul>\n'''+check(\"After step 4 of a request, what text does the model read for step 4?\",[\n(\"Only the result from step 3\",\"Tempting, but the model keeps nothing. The program must send the earlier steps too.\"),\n(\"The question and all earlier steps\",\"The program resends the whole history on every call.\"),\n(\"Only its training from before\",\"Training is always there, but the model also reads the history it is given.\")],1)+'''\n</section>\n\n<section id=\"s2\">\n<h2>What outlives the window: notes and retrieval <span class=\"section-time\">3 min</span></h2>\n<p>A <dfn>session</dfn> is one conversation, from the student's first message until they leave. A new session starts with an empty window. So anything needed later must be written outside the window, and fetched back when needed. Anthropic describes both: agents that write notes outside the context window and read them back later, and agents that fetch data just in time instead of loading everything first (<a href=\"https://anthropic.com/engineering/effective-context-engineering-for-ai-agents\">Anthropic</a>).</p>\n<p>Two terms. <dfn>Notes</dfn> are short records the program saves, such as a row in a database. <dfn>Retrieval</dfn> is fetching a piece of saved text into the window.</p>\n<p><strong>Example.</strong> A cook has a one-page recipe card, a 300-page cookbook shelf and a sticky note on the fridge. The card is the window. The shelf is the machine manuals. The book index is the search tool. The page the cook opens is the retrieved passage. The sticky note \"Sam: passed laser safety, May 3\" is the saved note. The analogy stops here: the cook sees the whole index, but the model sees only what the search tool returns.</p>\n<p>In the assistant: Sam starts a session. The program reads Sam's row and puts one line in context: \"Sam: laser training passed.\" Sam asks, \"What focus setting for 3 mm acrylic?\" The model calls a search tool with a short query. The tool returns the top three manual passages. Only those enter the window.</p>\n<figure>\n<svg viewBox=\"0 0 640 300\" role=\"img\" aria-labelledby=\"fig2-title\">\n<title id=\"fig2-title\">Three stores outside the context window; two arrows copy text into it</title>\n<defs><marker id=\"arrow2\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"currentColor\"/></marker></defs>\n<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\">\n<rect x=\"20\" y=\"30\" width=\"190\" height=\"50\" rx=\"8\"/>\n<rect x=\"20\" y=\"125\" width=\"190\" height=\"50\" rx=\"8\"/>\n<rect x=\"20\" y=\"220\" width=\"190\" height=\"50\" rx=\"8\"/>\n<rect x=\"430\" y=\"100\" width=\"190\" height=\"100\" rx=\"8\" style=\"stroke: var(--accent)\"/>\n<line x1=\"210\" y1=\"55\" x2=\"426\" y2=\"125\" marker-end=\"url(#arrow2)\"/>\n<line x1=\"210\" y1=\"150\" x2=\"426\" y2=\"150\" marker-end=\"url(#arrow2)\"/>\n<line x1=\"210\" y1=\"245\" x2=\"426\" y2=\"175\" marker-end=\"url(#arrow2)\"/>\n</g>\n<g fill=\"currentColor\" font-family=\"system-ui, sans-serif\" font-size=\"18\" text-anchor=\"middle\">\n<text x=\"115\" y=\"61\">Training database</text><text x=\"115\" y=\"156\">Notes file</text><text x=\"115\" y=\"251\">Manual index</text>\n<text x=\"525\" y=\"155\" style=\"fill: var(--accent)\">Context window</text>\n<text x=\"320\" y=\"82\">at session start</text><text x=\"320\" y=\"142\">at session start</text><text x=\"320\" y=\"236\">fetched when needed</text>\n</g>\n</svg>\n<figcaption>Figure 2. The window stays small and the stores are large. Arrows show what is copied in, and when.</figcaption></figure>\n<p><strong>Nuances</strong></p>\n<ul>\n<li>Nuance 1: nothing survives a session unless the program saves it.</li>\n<li>Nuance 2: save facts that matter later, in short plain lines. Do not save the whole chat.</li>\n<li>Nuance 3: retrieval returns a few passages, not the manual. This keeps the window small and the cost low. A weak query fetches the wrong page.</li>\n</ul>\n'''+check(\"Next week the assistant must know that Sam passed laser training. Where does that fact live?\",[\n(\"In the model's own memory\",\"The model keeps nothing between sessions, so it cannot hold this fact.\"),\n(\"In last session's context window\",\"That window is gone. A new session starts empty.\"),\n(\"In a database the program reads\",\"The program saves the fact and loads one line at the start of the next session.\")],2)+'''\n</section>\n\n<section id=\"misconceptions\">\n<h2>Three common mix-ups <span class=\"section-time\">1 min</span></h2>\n<div class=\"box misconception\"><span class=\"label\">Mix-up 1</span><p>\"The model remembers last week's chat.\" Chat apps make it seem so. In fact the app reloads old text and sends it again. The model keeps nothing.</p></div>\n<div class=\"box misconception\"><span class=\"label\">Mix-up 2</span><p>\"A bigger window removes the need for retrieval.\" More room seems like more memory. But every call resends and pays for all of it. Anthropic also treats context as a limited resource with diminishing returns (<a href=\"https://anthropic.com/engineering/effective-context-engineering-for-ai-agents\">Anthropic</a>).</p></div>\n<div class=\"box misconception\"><span class=\"label\">Mix-up 3</span><p>\"Saving a note means the model learns.\" Saving a note changes the text the program loads next time. It does not change the model.</p></div>\n</section>\n\n<section id=\"practice\">\n<h2>Worked example and practice <span class=\"section-time\">3 min</span></h2>\n<div class=\"box worked\"><span class=\"label\">Worked example</span>\n<p>Request: \"Book the 3D printer for tomorrow at 2 pm, and tell me the nozzle temperature for PETG.\"</p>\n<ol>\n<li>In context at the start: the request, the tool list, and one loaded line, \"Sam: 3D printer training passed.\" This is a short line, not a whole record.</li>\n<li>Booking call: the calendar result goes into the history. Keep it short: only the free slots.</li>\n<li>Manual question: the model calls the search tool with a short query. Three passages come back. Only those enter the window.</li>\n<li>At the end the program saves one line: \"Booked printer, tomorrow 2 pm.\" The next session loads it.</li>\n</ol>\n<p>Each of the 5 calls resends the history, so the total sent is about 15k tokens.</p></div>\n<div class=\"check\"><span class=\"label\">Your turn</span>\n<p>Request: \"Am I cleared for the band saw, and what blade speed does the manual give for aluminum?\" Step 1 is given: the program loads \"Sam: band saw training passed.\" Now do steps 2 to 4 yourself. Name the tool call that finds the manual page. Say what enters the window. Say what, if anything, the program saves at the end.</p>\n<details><summary>Show a solution</summary>\n<p>Step 2: the model calls the search tool with a short query, such as \"band saw blade speed aluminum\". Step 3: the top three passages enter the window, not the whole manual. Step 4: the program saves nothing new. The training status is already stored, and nothing else matters next time. Save only what matters next time.</p></details></div>\n</section>\n\n<section id=\"summary\">\n<h2>Summary <span class=\"section-time\">1 min</span></h2>\n<div class=\"box summary\">\n<ul>\n<li>The model keeps nothing. The program resends the whole history each call, so cost grows.</li>\n<li>The context window limits how much the model reads in one call.</li>\n<li>Save facts that matter later in a database or notes. A new session starts empty.</li>\n<li>Fetch manual pages just in time with a search tool.</li>\n</ul>\n<p><strong>Say it in your own words:</strong> explain to a teammate why the assistant forgets Sam unless the program saves a note.</p></div>\n</section>\n\n<section id=\"further\" class=\"go-further\">\n<h2>Go further</h2>\n<p><strong>Read next:</strong> <a href=\"https://anthropic.com/engineering/effective-context-engineering-for-ai-agents\">Effective context engineering for AI agents</a>, Anthropic's guide to keeping context small, using notes and fetching data just in time.</p>\n<ul>\n<li><a href=\"https://platform.claude.com/docs/en/build-with-claude/context-windows\">Context windows</a>: the official definition and how the window fills.</li>\n</ul>\n</section>\n</main>\n'''+script+'''\n</body>\n</html>\n'''\nopen('lessons/0001-context-and-memory.html','w').write(head+body)\nimport re\nt=re.sub(r'<(script|style).*?</\\1>','',head+body,flags=re.S)\nt=re.sub(r'<[^>]+>',' ',t)\nprint(len(t.split()))\nEOF"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx5bgopo-906d875e"
+  },
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "planner": 1,
+      "figure-designer": 1,
+      "lesson-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 21,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote the lesson for O3 and a four-item quiz to go with it. I haven't opened the page in a browser or run any check on it.\n\n- **Lesson:** `lessons/0001-context-and-memory.html`, 10 minutes. It teaches the context window and what the program resends at every step. It then covers notes saved between sessions, and fetching manual pages with a search tool. It has two figures, three common mix-ups, a worked example (booking a printer and looking up PETG temperature) and a practice task. The win is deciding, for one student request, what stays in context, what is saved and how the assistant finds one manual page. It follows your style: motivation first, then definitions, examples and short labeled nuances.\n- **Quiz:** `quizzes/0002.json` is ready when you are. The answer key is in `keys/`.\n- **Shared files:** the lesson uses shared styling and script in `assets/`. I also created `RESOURCES.md` and updated `NOTES.md`.\n- **Length:** the lesson text is sized for about 10 minutes of reading. The planner estimated about 16 minutes in total once you add the worked task and the quiz. If that is too long, I can write a shorter lesson, or drop one section.\n- **Merged section:** I merged \"between sessions\" and \"retrieval\" into one section to save time. I can split them again.\n- **Review fixes:** the single review pass found five issues, and I fixed all of them. They were the window definition, the cost claim (it now says \"without caching\"), a Python-list claim that was too strong, an \"empty window\" contradiction, and a saved-booking example that copied data the calendar already holds.\n- **Community:** I found no trusted community for agent builders, so `RESOURCES.md` lists that as a gap.\n- **Ungraded quiz:** quiz 0001 has two submissions that are still ungraded.\n\nAsk me anything about the lesson. Do you want me to grade quiz 0001 next, or look for a community for you?",
+  "ttft_ms": 1723,
+  "type": "result",
+  "duration_ms": 135377,
+  "uuid": "2291477d-8bde-4afc-a58e-f45d83c8c97f",
+  "ttft_stream_ms": 1094,
+  "time_to_request_ms": 26,
+  "first_content_frame_ms": 1094,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-16T12:06:50.067Z",
+  "written_at": "2026-12-01T23:20:08.134Z"
+}

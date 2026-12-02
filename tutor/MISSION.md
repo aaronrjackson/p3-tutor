@@ -1,15 +1,16 @@
-# Mission: Korean
+# Mission: Python internals
 
 ## Why
-The learner wants to speak Korean with friends who are native speakers. They also have a strong interest in Korean culture.
+The learner uses dicts in many classes and projects and wants to stop treating them as magic. Knowing what CPython really does should also help them reason about performance in later projects.
 
 ## Success looks like
-- Compare people and things in a casual chat, such as "I am faster than you".
-- Understand what Korean friends say to them in everyday talk.
+- Explain, without notes, how CPython stores and finds a key in a dict, and why it keeps insertion order.
+- Predict when a dict will resize or use more memory, and why.
+- Use that knowledge to make or explain a performance choice in one of their own projects.
 
 ## Constraints
-- Beginner with no known vocabulary.
-- Prefers short explanations in plain words, with examples from everyday life.
+- Learning out of curiosity, alongside classes and projects, so lessons stay short (about 15 minutes).
+- Has never read CPython source. Lessons trace the source for them instead of assuming they can read C.
 
 ## Out of scope
-- None stated yet.
+- Writing C extensions or changing CPython itself.

@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 13724,
+  "stop_reason": "end_turn",
+  "session_id": "f1600d61-b887-4719-9dc7-3fb94ff9ab3b",
+  "total_cost_usd": 0.1137461,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 23246,
+    "cache_read_input_tokens": 67301,
+    "output_tokens": 1402,
+    "output_tokens_details": {
+      "thinking_tokens": 206
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23246,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 585,
+        "cache_read_input_tokens": 33808,
+        "cache_creation_input_tokens": 445,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 445
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1402,
+      "cacheReadInputTokens": 67301,
+      "cacheCreationInputTokens": 23246,
+      "webSearchRequests": 0,
+      "costUSD": 0.1137461,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 206,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23246,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Keys don't keep the same index, and the array isn't just copied over. That's the one assumption to drop.\n\nRecall that a key's index comes from its hash and the array size. Roughly, `index = hash % size`. When the array grows, the size changes, so the same hash gives a different index.\n\nTake a table of size 8 with key `\"cat\"`, whose hash is 21.\n- Before: 21 % 8 = 5, so it sits at index 5.\n- After growing to 16: 21 % 16 = 5, so it stays at 5.\n- A key with hash 14 goes from 14 % 8 = 6 to 14 % 16 = 14, so it moves.\n\nIf the old array were copied as-is, lookups would compute the new index, look in the wrong slot and miss the key. So the table has to **rehash**. It builds a new, empty, bigger array, then walks the old entries and re-inserts each one at the position the new size gives it. Rehashing also lets collisions reshuffle. Two keys that clashed at size 8 may land apart at size 16.\n\nRehashing doesn't mean calling `__hash__` again. CPython stores each key's full hash next to the key, so on a resize it reuses that stored number and only redoes the cheap \"hash mod new size\" step. (Python also uses a bitmask rather than `%`, but the idea is the same.)\n\nThis is also why one insert occasionally costs O(n), even though inserts are O(1) on average. A resize touches every entry, but it happens rarely enough that the cost spreads out thinly across many inserts.\n\nQuick check: a table of size 8 holds keys with hashes 3 and 11, and they collide. After growing to 16, do they still collide? Tell me your reasoning. If you'd like more on collisions, load factor and resizing, I can write a lesson on it.",
+  "ttft_ms": 1923,
+  "type": "result",
+  "duration_ms": 13916,
+  "uuid": "101e5ae4-7132-4561-9099-fd301a612bcb",
+  "ttft_stream_ms": 1579,
+  "time_to_request_ms": 100,
+  "first_content_frame_ms": 1579,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1402,
+      "cacheReadInputTokens": 67301,
+      "cacheCreationInputTokens": 23246,
+      "webSearchRequests": 0,
+      "costUSD": 0.1137461,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 206,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23246,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-16T12:06:50.067Z",
+  "written_at": "2026-12-01T22:27:19.321Z"
+}

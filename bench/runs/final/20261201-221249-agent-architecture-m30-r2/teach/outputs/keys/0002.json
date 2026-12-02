@@ -1,0 +1,31 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between sessions. Only the program can save a record and load it into the new context. Picking a or d shows the idea that the model remembers or learns from chats; picking b shows the idea that a big window carries over between sessions."
+    },
+    {
+      "id": "q2",
+      "answer": 9000,
+      "tolerance": 0.5,
+      "rationale": "The context is 1,500, 2,000, 2,500 and 3,000 tokens at steps 1 to 4. 1,500 + 2,000 + 2,500 + 3,000 = 9,000. An answer of 3,000 counts only the last step and forgets that every step re-sends the whole context."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "An exact code is a word-match problem. Keyword search finds the chunk that holds \"F-12\". Meaning search can blur exact codes."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Notes go stale. Storing the date lets the program check expiry before it books. Trusting the old note, guessing, or deleting every note does not solve the problem."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "A larger window is still only the context of one session: a new session starts empty. Every token in the window is read again at each step, so more text costs more and can lower recall (context rot)."
+    }
+  ]
+}

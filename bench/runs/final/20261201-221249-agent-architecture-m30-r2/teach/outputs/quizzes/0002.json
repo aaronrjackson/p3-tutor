@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Maya finished 3D printer training on Tuesday. On Friday she opens a new chat with the assistant. What must happen for the assistant to know she is trained?",
+      "options": [
+        {"id": "a", "text": "The model recalls it from Tuesday's chat"},
+        {"id": "b", "text": "The window is big enough to hold Tuesday"},
+        {"id": "c", "text": "The program loads a saved record into context"},
+        {"id": "d", "text": "The model updates itself after every chat"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An assistant run has four steps. At step 1 the program sends 1,500 tokens. Each later step adds 500 new tokens to the context and the program sends the whole context again (no caching). How many tokens does the program send in total over the four steps?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student types the exact code \"F-12\" from the 3D printer screen. The manual chunk that explains F-12 does not describe the problem in the student's words. Which search is most likely to find it?",
+      "options": [
+        {"id": "a", "text": "Keyword search, because it matches exact codes"},
+        {"id": "b", "text": "Meaning search, because it matches exact codes"},
+        {"id": "c", "text": "Neither one, because codes cannot be searched"},
+        {"id": "d", "text": "Reading the whole manual, because search is risky"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A saved note says \"Lee: soldering trained\". Soldering training expires after one year. Which design keeps the assistant from booking an expired student?",
+      "options": [
+        {"id": "a", "text": "Trust the note, because it was true once"},
+        {"id": "b", "text": "Save the date and let the program check it"},
+        {"id": "c", "text": "Ask the model to guess if the note is old"},
+        {"id": "d", "text": "Delete all notes at the start of each week"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate says: \"We will buy a model with a bigger context window, so we do not need saved notes or retrieval.\" Which reply is the most accurate?",
+      "options": [
+        {"id": "a", "text": "Right, a big window carries over to the next session"},
+        {"id": "b", "text": "Right, a big window makes every extra token free"},
+        {"id": "c", "text": "Wrong, a big window stops the model reading text"},
+        {"id": "d", "text": "Wrong, a new session starts empty and more text costs more"}
+      ]
+    }
+  ]
+}

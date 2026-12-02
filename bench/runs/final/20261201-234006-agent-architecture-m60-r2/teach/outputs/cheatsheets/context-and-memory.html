@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root { --bg:#fffdf8; --text:#1f1d1a; --muted:#6b665e; --rule:#e4dfd4; --accent:#9a4517; --code-bg:#f3efe6;
+            --serif: Charter, "Bitstream Charter", "Iowan Old Style", Cambria, Georgia, serif;
+            --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --muted:#a49e93; --rule:#36332e; --accent:#eaa77a; --code-bg:#23211e; } }
+    * { box-sizing: border-box; }
+    html { font-size: 17px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.7rem; margin: 0 0 0.25rem; }
+    h2 { font-size: 1.1rem; margin: 1.75rem 0 0.4rem; color: var(--accent); font-family: var(--sans); }
+    .sub { color: var(--muted); font-family: var(--sans); font-size: 0.85rem; margin: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
+    code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85em; background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 4px; }
+    a { color: var(--accent); }
+    @media print { :root { --bg:#fff; --text:#000; --muted:#444; --rule:#ccc; --accent:#000; --code-bg:#f2f2f2; } html { font-size: 11pt; } a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p class="sub">Objective O3 &middot; from <a href="../lessons/0001-context-and-memory.html">Lesson 1</a></p>
+
+  <h2>Words</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Token</td><td>A small piece of text. Providers count and charge in tokens.</td></tr>
+    <tr><td>Context window</td><td>All the text the model can use in one call, input and output together, up to a fixed limit.</td></tr>
+    <tr><td>Stateless</td><td>The model stores nothing between calls. The program resends the history.</td></tr>
+    <tr><td>Context rot</td><td>Recall gets worse as the window fills.</td></tr>
+    <tr><td>Compaction</td><td>Summarize a long chat, then start a new window with the summary.</td></tr>
+    <tr><td>Memory</td><td>Information saved outside the window that the program loads into a later window.</td></tr>
+    <tr><td>Chunk / retrieval</td><td>A piece of a manual / finding the best chunks and adding only those to the window.</td></tr>
+  </table>
+
+  <h2>Cost rule</h2>
+  <p>Each call sends the whole history. With a start of S tokens and N new tokens per step, call k sends S + N&times;k. Total over K calls: S&times;K + N&times;(1 + 2 + &hellip; + K). Cost grows about with the square of the steps.</p>
+
+  <h2>Three ways to keep the window small</h2>
+  <table>
+    <tr><th>Tool</th><th>What you do</th></tr>
+    <tr><td>Shrink at the source</td><td>The tool returns only what is needed: one machine, one day.</td></tr>
+    <tr><td>Clear after use</td><td>Replace a used result with one line. Trim only what a tool can fetch again.</td></tr>
+    <tr><td>Compact</td><td>Summarize old chat. Keep fixed facts (names, IDs, times) word for word.</td></tr>
+  </table>
+
+  <h2>What goes where</h2>
+  <table>
+    <tr><th>Item</th><th>Where</th></tr>
+    <tr><td>System prompt, tool definitions</td><td>Window, every call. Keep short and unchanged.</td></tr>
+    <tr><td>Facts that last (training status, with date)</td><td>Storage. Load one student's record by tool. Read rule-facts from the real record.</td></tr>
+    <tr><td>Long manuals</td><td>Index of chunks. Put only the top few chunks in the window.</td></tr>
+    <tr><td>Bulky results a tool can return again</td><td>Window for a short time, then clear.</td></tr>
+  </table>
+
+  <h2>Choosing a search</h2>
+  <table>
+    <tr><th>Query looks like</th><th>Try first</th></tr>
+    <tr><td>Exact code or part name ("E-47")</td><td>Keyword search (BM25)</td></tr>
+    <tr><td>Described in other words ("cut will not go through")</td><td>Embedding search</td></tr>
+    <tr><td>Unsure</td><td>Both, merged. Start with keyword; add embeddings if questions miss.</td></tr>
+  </table>
+  <p>Add a short line to each chunk that says which machine and section it is from.</p>
+
+  <h2>Sources</h2>
+  <p><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic: Effective context engineering for AI agents</a> &middot;
+     <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude docs: Context windows</a> &middot;
+     <a href="https://www.anthropic.com/engineering/contextual-retrieval">Anthropic: Contextual Retrieval</a></p>
+</main>
+</body>
+</html>

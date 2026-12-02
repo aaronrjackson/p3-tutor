@@ -1,0 +1,30 @@
+{
+  "name": "final-minus-grade-reviewer",
+  "hash": "sha256:d5ac712c72b59256c6c1d1c6c91357d93aebf0e50ef5216ae4a3d6e19b2ec7ae",
+  "created_at": "2026-12-01T22:23:16Z",
+  "files": [
+    ".claude/agents/README.md",
+    ".claude/agents/figure-designer.md",
+    ".claude/agents/grader.md",
+    ".claude/agents/lesson-reviewer.md",
+    ".claude/agents/planner.md",
+    ".claude/agents/quiz-reviewer.md",
+    ".claude/hooks/keys_guard.py",
+    ".claude/settings.json",
+    ".claude/skills/grade/SKILL.md",
+    ".claude/skills/quiz/SKILL.md",
+    ".claude/skills/teach/SKILL.md",
+    ".claude/skills/teach/references/GLOSSARY-FORMAT.md",
+    ".claude/skills/teach/references/GRADING.md",
+    ".claude/skills/teach/references/LEARNING-RECORD-FORMAT.md",
+    ".claude/skills/teach/references/LESSONS.md",
+    ".claude/skills/teach/references/MISSION-FORMAT.md",
+    ".claude/skills/teach/references/QUIZZES.md",
+    ".claude/skills/teach/references/RESOURCES-FORMAT.md",
+    ".claude/skills/teach/references/TUTORING.md",
+    ".claude/skills/teach/references/lesson-template.html",
+    ".claude/skills/tutor/SKILL.md",
+    "CLAUDE.md",
+    "PREFERENCES.md"
+  ]
+}

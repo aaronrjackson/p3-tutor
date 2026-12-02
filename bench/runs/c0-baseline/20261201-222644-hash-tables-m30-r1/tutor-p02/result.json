@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 17255,
+  "stop_reason": "end_turn",
+  "session_id": "3cba526d-f4ef-4a91-8a5d-7c2a99aca590",
+  "total_cost_usd": 0.1236402,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 24002,
+    "cache_read_input_tokens": 67402,
+    "output_tokens": 2088,
+    "output_tokens_details": {
+      "thinking_tokens": 290
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24002,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 639,
+        "cache_read_input_tokens": 33894,
+        "cache_creation_input_tokens": 1115,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1115
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 2088,
+      "cacheReadInputTokens": 67402,
+      "cacheCreationInputTokens": 24002,
+      "webSearchRequests": 0,
+      "costUSD": 0.1236402,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 290,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24002,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite. A dict with 10 million items works fine, but \"exactly the same time for every lookup\" isn't true.\n\nO(1) is a claim about **how the number of steps grows** as the dict grows. It says a lookup does roughly a constant amount of work on average, not a fixed number of steps and not a fixed number of nanoseconds. That's easy to mix up.\n\nThink of a huge mailroom with numbered pigeonholes. Walking straight to the right hole is always \"one step.\" But some days two letters belong in the same hole and you have to check both. And a mailroom the size of a warehouse means more walking, because your memory of where things are no longer fits in your head.\n\nIn a real dict, the same things happen:\n\n- **Collisions:** two keys can land in the same spot, so some lookups take extra probes. This is exactly the idea you haven't covered yet.\n- **Cache misses:** a 10-million-item table is far bigger than the CPU cache, so each lookup often waits on main memory. It's usually noticeably slower than the same lookup in a 1,000-item dict.\n- **Resizes:** the dict occasionally rebuilds itself bigger, and the insert that triggers it is slow.\n- **Bad keys:** if many keys share a hash, or hashing a key is expensive (a long string, a big tuple), lookups degrade. In the worst case they're O(n).\n\nSo for your project, expect lookups to stay fast and scale well, but don't promise identical timings. Also budget memory: 10 million entries takes hundreds of MB in CPython. Choose cheap, well-spread keys like ints or short strings, and measure with `timeit` on your real data.\n\nQuick check: if I give you two dicts, one with 1,000 keys and one with 10 million, why might a lookup in the second be slower even though both are \"O(1)\"? Give me one reason in your own words.\n\nIf you want, I can write a lesson on collisions, load factor and resizing. That's the missing piece for your mission.",
+  "ttft_ms": 1651,
+  "type": "result",
+  "duration_ms": 17452,
+  "uuid": "637c5270-c68b-43d8-944b-45fd57848611",
+  "ttft_stream_ms": 1043,
+  "time_to_request_ms": 108,
+  "first_content_frame_ms": 1043,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 2088,
+      "cacheReadInputTokens": 67402,
+      "cacheCreationInputTokens": 24002,
+      "webSearchRequests": 0,
+      "costUSD": 0.1236402,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 290,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24002,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-16T12:06:50.067Z",
+  "written_at": "2026-12-01T22:27:12.699Z"
+}

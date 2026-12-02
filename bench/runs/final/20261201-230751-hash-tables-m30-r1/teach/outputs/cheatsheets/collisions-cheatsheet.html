@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: collisions, chaining and linear probing</title>
+  <style>
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; font-family: Charter, Georgia, serif; line-height: 1.5; color: #1f1d1a; background: #fffdf8; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid #e4dfd4; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } }
+  </style>
+</head>
+<body>
+  <h1>Collisions: chaining and linear probing</h1>
+  <p>A <strong>collision</strong> is two different keys in one bucket. Bucket = hash mod table size.</p>
+  <table>
+    <thead><tr><th></th><th>Separate chaining</th><th>Linear probing</th></tr></thead>
+    <tbody>
+      <tr><td>Where keys live</td><td>In a linked list (chain) in each bucket</td><td>In the array itself</td></tr>
+      <tr><td>Insert</td><td>Go to the bucket. Check the chain. Add the key to the chain.</td><td>Go to the bucket. If full, try the next slot, wrapping from the last slot to slot 0. Use the first empty slot.</td></tr>
+      <tr><td>Lookup</td><td>Go to the bucket. Compare keys along the chain.</td><td>Go to the bucket. Compare keys, slot by slot.</td></tr>
+      <tr><td>Stop</td><td>Match, or end of chain</td><td>Match, empty slot, or every slot checked</td></tr>
+      <tr><td>Watch for</td><td>Long chains are slow. Links use memory.</td><td>Clusters make probes longer. A full array has no room. Deleting needs a mark.</td></tr>
+    </tbody>
+  </table>
+  <h2>Rules</h2>
+  <ul>
+    <li>Equal keys give equal hashes. Equal hashes do not prove equal keys: compare the keys.</li>
+    <li>A collision is normal. Nothing is lost.</li>
+    <li>With probing, a key can sit away from its bucket. The bucket is where the search starts.</li>
+  </ul>
+  <p>Lesson: <a href="../lessons/0001-collisions-chaining-and-linear-probing.html">Collisions: separate chaining and linear probing</a>.</p>
+</body>
+</html>

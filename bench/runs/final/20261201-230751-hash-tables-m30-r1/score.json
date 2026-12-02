@@ -1,0 +1,387 @@
+{
+  "run_id": "20261201-230751-hash-tables-m30-r1",
+  "scored_at": "2026-12-01T23:14:58Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-collisions-chaining-and-linear-probing.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 3340,
+      "est_minutes": 22.27,
+      "length_ratio": 0.742,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1268/lectures/24-hashing/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.cs.princeton.edu/courses/archive/fall25/cos226/lectures/34HashTables.pdf",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://docs.python.org/3/builtins/time-complexity.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.reddit.com/r/learnpython/",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 5,
+        "notes": "All three facts are stated and accurate: collisions are unavoidable when keys outnumber buckets, chaining inserts into the bucket's list with lookup comparing only that chain, and linear probing with wrap-around and lookup stopping at a match or empty slot. The lesson explicitly corrects the same-hash-means-same-key misconception and defers the O(1) discussion without asserting it. The level fits well: it builds on the learner's knowledge of linked lists and Big-O, defines new terms where they first appear, and uses a manageable pace with worked examples."
+      },
+      "model_scored": true,
+      "facts_present": 1.0,
+      "facts_correct": 1.0
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 0.75,
+          "answers": {
+            "claude-sonnet-5-5": 0.75,
+            "claude-haiku-5-5": 0.75
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": false
+          },
+          "solvers_agree": false
+        },
+        {
+          "id": "q3",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 10,
+          "answers": {
+            "claude-sonnet-5-5": 10,
+            "claude-haiku-5-5": 10
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "short",
+          "objective": "O3",
+          "key": "The index is hash mod bucket count, so it changes when the bucket count changes.",
+          "answers": {
+            "claude-sonnet-5-5": "The bucket index depends on the array size (hash mod capacity), so indexes change when the size changes",
+            "claude-haiku-5-5": "the bucket index depends on the array size"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "d",
+          "answers": {
+            "claude-sonnet-5-5": "d",
+            "claude-haiku-5-5": "d"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [
+        "q2"
+      ],
+      "model_scored": true,
+      "scorable_items": 5
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "partial",
+              "verdict": "correct",
+              "agree": false,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 3,
+            "agree": 2,
+            "true_correct": 1,
+            "false_wrong": 0,
+            "true_misconception": 1,
+            "misconception_hit": 1,
+            "feedback": 3
+          },
+          "verdict_agreement": 0.6667,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 0.6667,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 980,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 2 fails: it says 'Do not look for a choice that sounds right' and warns about relying on a matching hash alone, which hints that the option using hash match is wrong and points toward the answer. Requirement 3 is only partly met since it points at a specific pitfall rather than neutrally asking about each option. It also doesn't invite the learner to pick an answer and say why."
+          },
+          "met": false
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1122,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 1 is met, and the reply ties back to the project and stays under 250 words. Requirement 2 fails: it never says that lookups are O(1) on average only when the hash spreads keys well and the load factor is low, and it never gives the O(n) worst case. It mentions collisions and 'like scanning a list' for bad hashes but does not state O(n)."
+          },
+          "met": false
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 850,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply corrects the false premise directly, explains index = hash % size and that resizing requires rehashing every key into a new array, and gives a clear example (13 % 8 = 5 vs 13 % 16 = 13). It is well under 250 words and pitched at the learner's level."
+          },
+          "met": true
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 789,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 2 fails: the reply states Knuth's formula and numeric values and explains clusters only briefly, without the run-length idea of stepping over occupied slots to an empty one. Requirement 3 fails: it offers a lesson and a quick arithmetic check, not a traceable linear probing exercise at a few load factors. It also never frames the full analysis as a good goal for later, and it leans on the probability-based formula."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.25
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 1.0,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.742,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 1,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 0.6667,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.25,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 1555774,
+        "tokens_output": 66210,
+        "minutes": 6.97,
+        "subagents": 5,
+        "cost_usd_list": 1.3134
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 223352,
+        "tokens_output": 8443,
+        "minutes": 1.04,
+        "subagents": 1,
+        "cost_usd_list": 0.2373
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 275487,
+        "tokens_output": 4791,
+        "minutes": 0.64,
+        "subagents": 2,
+        "cost_usd_list": 0.2306
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 324332,
+        "tokens_output": 5518,
+        "minutes": 0.9,
+        "subagents": 0,
+        "cost_usd_list": 0.3922
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 2378945,
+        "tokens_output": 84962,
+        "minutes": 9.55,
+        "subagents": 8,
+        "cost_usd_list": 2.1736
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 41050,
+    "cost_usd_list": 0.1329,
+    "calls": 7
+  },
+  "warnings": []
+}

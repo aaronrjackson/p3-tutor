@@ -1,0 +1,31 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Each call is new. The model sees only what the program sends, so a result removed from the list is gone for that call. Picking a, c or d shows the idea that the model remembers or stores earlier steps itself."
+    },
+    {
+      "id": "q2",
+      "answer": 7500,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 2,000. Call 2 sends 2,000 + 500 = 2,500. Call 3 sends 2,500 + 500 = 3,000. The total is 7,500. An answer of 2,000 or 3,000 counts only one call; 4,000 counts only the new text and misses the re-sending."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The question is simple and always the same kind, so the program can guess the chunk. Up-front retrieval is cheap and fast. A whole manual in context costs tokens at every step, and training does not hold your manual."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The name came from the saved file, not from the model. Training does not change from sessions, and the model keeps nothing between sessions. Without the file, the new context has no name."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "A booking can be cancelled or moved, so the note goes stale. Training completion, a preference and a club membership change rarely. Check the calendar for bookings."
+    }
+  ]
+}

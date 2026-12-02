@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Collisions, chaining and linear probing",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A table has 8 buckets, and a key goes to bucket (hash mod 8). Four keys have these hashes: ant 14, bee 21, cow 30, doe 38. How many of the four keys land in bucket 6?",
+      "unit": "keys"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A table with 8 buckets uses separate chaining. Bucket 6 holds the chain ant, cow, doe. You look up eel, whose hash is 22 (22 mod 8 is 6). What does the table do?",
+      "options": [
+        {"id": "a", "text": "It returns the value of doe, the last entry in the chain"},
+        {"id": "b", "text": "It reports eel missing at once, because bucket 6 is used"},
+        {"id": "c", "text": "It compares eel with ant, cow and doe, then reports it missing"},
+        {"id": "d", "text": "It compares eel with ant only, then moves to the next bucket"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A table has 8 slots, numbered 0 to 7, and uses linear probing: a key tries slot (hash mod 8) first, then the next slot, and so on, wrapping from slot 7 to slot 0. The keys are inserted in this order: ant (hash 14), bee (hash 21), cow (hash 30), doe (hash 38). Which slot does doe take?",
+      "unit": "slot number"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A linear probing table has 8 slots. Slot 6 holds ant, slot 7 holds cow, slot 0 holds doe, and slot 1 is empty. Someone removes cow by setting slot 7 to empty, with no other change. Then the table looks up doe, whose bucket is 6. What happens?",
+      "options": [
+        {"id": "a", "text": "It finds doe in slot 0, the same as before the removal"},
+        {"id": "b", "text": "It stops at empty slot 7 and wrongly reports doe missing"},
+        {"id": "c", "text": "It skips slot 7, then finds doe in slot 0 after slot 6"},
+        {"id": "d", "text": "It raises an error, because a slot in the path was changed"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "A lookup reaches a full slot, and the key stored there has the same hash as the key you want. In one sentence, why must the table still compare the two keys?"
+    }
+  ]
+}

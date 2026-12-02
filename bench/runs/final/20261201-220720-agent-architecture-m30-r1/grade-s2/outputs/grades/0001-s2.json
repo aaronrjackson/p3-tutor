@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop is the structure that makes a system an agent. A longer prompt or a bigger model only changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model only writes a request with the tool name and arguments. The program around it runs the tool."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose 'No change; left to run longer, it will eventually fix the bug'. This is wrong. The agent gets the same failing result each step, so more steps add nothing. The fix is a stopping condition, such as a step limit, that ends the loop and reports back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your number, 4, is right: three tool requests plus one final answer. Your reason is wrong, though. The model does not run any tool. It only requests one each time it is called, and the program runs the tool and sends the result back. Count it this way: one call for the question and one call for each of the three results."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. You gave both parts: the result goes back in as the next input, and the model uses it to decide its next step. The group-chat comparison fits well: the model needs the reply before it can answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of what the model sees, so that part is right. The name alone is not enough, and a name can mislead. The program also gives the model a description of what each tool does and the parameters it takes, and the model picks the tool whose description fits the request. Add 'description' to your answer."
+    }
+  ],
+  "summary": "You know the agent loop, and you know that the model requests a tool while the program does the work and returns the result (q1, q2, q5). Two ideas need work. First, a loop needs a stopping condition, such as a step limit (q3). Second, the model never runs tools, and it chooses them from full descriptions, not only names (q4, q6). Next step: write one tool description for check_calendar, with its name, purpose and parameters. Add a stopping condition to the loop that uses it."
+}

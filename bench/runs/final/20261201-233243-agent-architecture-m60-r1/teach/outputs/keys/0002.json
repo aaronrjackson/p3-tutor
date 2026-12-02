@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between calls and a window ends with its session, so a fact reaches a new session only if the program saved it as a note and loaded it into the first call."
+    },
+    {
+      "id": "q2",
+      "answer": 4350,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 1,050 tokens. Call 2 adds the first result: 1,450. Call 3 adds the second result: 1,850. The total is 1,050 + 1,450 + 1,850 = 4,350. An answer of 1,850 counts only the last call; 3,150 forgets that every call resends the history."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Chunks that are too small lose the neighbouring sentence that gives the meaning, here the metal. Larger chunks would keep it together."
+    },
+    {
+      "id": "q4",
+      "answer": "More tokens in the context reduce the model's accuracy and recall (context rot), so old or unrelated text adds noise even when it fits.",
+      "accepted": [
+        "context rot",
+        "the model recalls less accurately as the context grows",
+        "old unrelated text adds noise and weakens the model's recall",
+        "more text in the window lowers accuracy and recall"
+      ],
+      "rationale": "Context rot: as the token count grows, the model's ability to recall and use information from the context goes down, even when everything fits in the window."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Compaction costs one extra model call. With about 3,000 tokens and 2 calls, it saves almost nothing in later calls, so it does not pay off. It also does not replace notes, which carry facts between sessions."
+    }
+  ]
+}

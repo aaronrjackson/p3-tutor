@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="15">
+  <meta name="p3-objective" content="O1">
+  <title>How a CPython dict really works</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 15 minutes</div>
+    <h1>How a CPython dict really works</h1>
+    <p class="lead">By the end of this lesson you can place each key of a tiny dict by hand, draw its two arrays, and say which insert makes it resize.</p>
+    <div class="meta">
+      <span>Objective O1: explain what CPython's dict does under the hood</span>
+      <span>About 15 minutes</span>
+      <span>Builds on the hash table basics you already know</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Dicts are everywhere in Python: global names, many object attributes and <code>**kwargs</code>. When you know the real layout, you can explain why a dict is fast, why it keeps order, and when it suddenly uses more memory.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">Where a key goes</a></li>
+      <li><a href="#s2">Two arrays, and when the dict grows</a></li>
+      <li><a href="#mix-ups">Common mix-ups</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">1 min</span></h2>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>1. Two keys are equal. What must be true of their hashes?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Their hashes must be equal. If they differ, a lookup starts at the wrong slot and misses the equal key.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>2. Two keys pick the same bucket. Where does chaining put the second key? Where does linear probing put it?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Chaining adds it to a list in the same bucket. Linear probing puts it in the next free slot. CPython does neither exactly, as you will see next.</p>
+      </details>
+    </div>
+    <p>The plan for today has four parts: the first slot, the probe, the two arrays, and the resize.</p>
+  </section>
+
+  <section id="s1">
+    <h2>Where a key goes <span class="section-time">5 min</span></h2>
+    <p><strong>Why it matters:</strong> every lookup follows the same path as the insert. If you can trace the insert, you can trace the lookup.</p>
+    <p>CPython uses <dfn>open addressing</dfn>: every key sits in one slot of the table itself, and no list hangs off a slot. The source says why: "the link overhead for chaining would be substantial" (<a href="https://svn.python.org/projects/stackless/tags/python-2.44/Objects/dictobject.c">dictobject.c from the Python 2.4 era</a>).</p>
+    <p>The table always has a size that is a power of 2, such as 8 or 16. The <dfn>mask</dfn> is the size minus 1. For size 8, the mask is 7, which is <code>111</code> in binary. The first slot is <code>hash &amp; mask</code>, which keeps only the low bits of the hash (<a href="https://raw.githubusercontent.com/python/cpython/main/Objects/dictobject.c">dictobject.c</a>).</p>
+    <p>When that slot is taken, CPython does not step to the next slot. It uses a variable called <dfn>perturb</dfn>, which starts as the full hash. Each step does two things (<a href="https://raw.githubusercontent.com/python/cpython/main/Objects/dictobject.c">dictobject.c</a>). Here <code>i</code> is the current slot, <code>x &gt;&gt; 5</code> shifts the bits of x right by 5 places, and <code>a &amp; b</code> keeps only the bits set in both.</p>
+    <pre><code>perturb &gt;&gt;= 5
+i = (5*i + perturb + 1) &amp; mask</code></pre>
+    <p>The shift feeds the high bits of the hash into the path, a few bits at a time. So two keys that share their low bits can still take different paths.</p>
+
+    <h3>Example: a parking lot with 8 spots</h3>
+    <p>Think of a lot with 8 spots, numbered 0 to 7. Each car has a plate number. The parts match like this:</p>
+    <ul>
+      <li>The spot number is the slot.</li>
+      <li>The plate number is the hash.</li>
+      <li>"Plate number mod 8" is <code>hash &amp; mask</code>.</li>
+      <li>The rule that names the next spot to try is the probe.</li>
+    </ul>
+    <p>A car with plate 11 tries spot 3, because 11 mod 8 is 3. The analogy stops here: a real driver picks a free spot by sight, but CPython follows a fixed formula.</p>
+    <p>Now the real trace. In CPython, a small int hashes to itself, so <code>hash(11)</code> is 11.</p>
+    <ol>
+      <li>Insert 3. The first slot is 3 &amp; 7 = 3. It is free, so 3 goes in slot 3.</li>
+      <li>Insert 11. The first slot is 11 &amp; 7 = 3. It is taken. Then perturb = 11 &gt;&gt; 5 = 0, and i = (5&times;3 + 0 + 1) &amp; 7 = 0. Key 11 goes in slot 0.</li>
+      <li>Insert 19. It tries slot 3 (taken), then slot 0 (taken), then (5&times;0 + 0 + 1) &amp; 7 = 1. Key 19 goes in slot 1.</li>
+    </ol>
+
+    <figure>
+      <svg viewBox="0 0 640 275" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">Eight slots. Key 3 is in slot 3. Key 11 starts at slot 3 and jumps to slot 0. Key 19 goes from slot 3 to slot 0 to slot 1.</title>
+        <defs>
+          <marker id="fig1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+          <marker id="fig1-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" style="fill: var(--accent)"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="110" width="70" height="70" rx="4"/>
+          <rect x="95" y="110" width="70" height="70" rx="4"/>
+          <rect x="170" y="110" width="70" height="70" rx="4"/>
+          <rect x="245" y="110" width="70" height="70" rx="4"/>
+          <rect x="320" y="110" width="70" height="70" rx="4"/>
+          <rect x="395" y="110" width="70" height="70" rx="4"/>
+          <rect x="470" y="110" width="70" height="70" rx="4"/>
+          <rect x="545" y="110" width="70" height="70" rx="4"/>
+          <path d="M280,106 C280,30 55,30 55,104" marker-end="url(#fig1-arrow-accent)" style="stroke: var(--accent)"/>
+          <path d="M270,184 C270,252 45,252 45,186" marker-end="url(#fig1-arrow)"/>
+          <path d="M80,184 C85,212 115,212 120,186" marker-end="url(#fig1-arrow)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="55" y="136">slot 0</text><text x="130" y="136">slot 1</text><text x="205" y="136">slot 2</text><text x="280" y="136">slot 3</text>
+          <text x="355" y="136">slot 4</text><text x="430" y="136">slot 5</text><text x="505" y="136">slot 6</text><text x="580" y="136">slot 7</text>
+          <text x="55" y="164" font-weight="700">11</text><text x="130" y="164" font-weight="700">19</text><text x="280" y="164" font-weight="700">3</text>
+          <text x="167" y="38" style="fill: var(--accent)">key 11: slot 3 taken, jumps to 0</text>
+          <text x="160" y="268">key 19: slot 3 taken, then 0 taken</text>
+          <text x="135" y="206" text-anchor="start">then 1: free</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. A collision never makes a list. The key moves to another slot in the same table.</figcaption>
+    </figure>
+
+    <p><strong>Nuance 1: a free slot is always found.</strong> After a few shifts, perturb becomes 0. Then the rule is just 5&times;i + 1, which visits every slot once. The table always keeps a free slot, so the search ends (<a href="https://raw.githubusercontent.com/python/cpython/main/Objects/dictobject.c">dictobject.c</a>). Example: hash 100 starts at slot 4. Perturb is 100 &gt;&gt; 5 = 3, so the next slot is (20 + 3 + 1) &amp; 7 = 0. Here the high bits change the path at once.</p>
+    <p><strong>Nuance 2: a run of consecutive ints does not collide with itself.</strong> The keys 0 to 7 go to slots 0 to 7. The source calls this "better-than-random behavior in common cases" (<a href="https://raw.githubusercontent.com/python/cpython/main/Objects/dictobject.c">dictobject.c</a>). After a collision, plain linear probing fills the next slot, which is the slot the next consecutive key needs. The 5i + 1 rule jumps away instead.</p>
+    <p><strong>Nuance 3: string hashes change on each run.</strong> The hashes of <code>str</code> and <code>bytes</code> are "salted" with a random value per process (<a href="https://docs.python.org/3/reference/datamodel.html">Python data model</a>). The reason is an attack. If an attacker can predict hashes, they can send many keys that collide, and building the dict then costs O(n&sup2;). The salt is on by default since Python 3.3, and you can fix it with <code>PYTHONHASHSEED</code> (<a href="https://docs.python.org/3/using/cmdline.html">command line docs</a>). Since 3.4, the string hash is SipHash (<a href="https://peps.python.org/pep-0456/">PEP 456</a>). Ints are not salted, so this lesson traces ints.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A dict has 8 slots. Slots 3, 0 and 1 hold keys. You insert the int 27, and 27 &amp; 7 = 3. Which slot does 27 go in?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Slot 4 is the next slot after 3. That is linear probing, which CPython does not use.">Slot 4, the next one</button></li>
+        <li><button type="button" data-correct="false" data-why="Slot 3 is taken, and a slot holds only one key. That idea comes from chaining.">Slot 3, in a list</button></li>
+        <li><button type="button" data-correct="true" data-why="Perturb is 27 >> 5 = 0. The path is 3, then (15 + 1) & 7 = 0, then 1, then (5 + 1) & 7 = 6. Slot 6 is free.">Slot 6, by the formula</button></li>
+        <li><button type="button" data-correct="false" data-why="Slot 2 is the previous slot. CPython never steps back by one.">Slot 2, the previous one</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Slot 6. Perturb is 0, so the path is 3, 0, 1, 6. Slots 3, 0 and 1 are taken, and slot 6 is free.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>Two arrays, and when the dict grows <span class="section-time">5 min</span></h2>
+    <p><strong>Why it matters:</strong> this layout explains both insertion order and the moment a dict jumps in size.</p>
+    <p>Since Python 3.6, CPython splits the table into two arrays (<a href="https://raw.githubusercontent.com/python/cpython/main/Objects/dictobject.c">dictobject.c</a>):</p>
+    <ul>
+      <li>The <dfn>indices</dfn> array is the real hash table. Each slot holds a small number: -1 for empty, -2 for a deleted key, or the position of an entry. For a table of 128 slots or fewer, each slot takes only 1 byte.</li>
+      <li>The <dfn>entries</dfn> array is dense. In the general case, each entry holds a hash, a key and a value. A dict with only str keys skips the hash, because each str stores its own. New entries go only at the end.</li>
+    </ul>
+    <p>To insert, CPython appends the entry, then writes its position into the slot that the probe finds. To loop over a dict, it walks the entries array from the start. So the order is insertion order. Raymond Hettinger proposed this layout to save memory (<a href="https://mail.python.org/pipermail/python-dev/2012-December/123028.html">python-dev, 2012</a>). Since 3.7, the language guarantees the order (<a href="https://docs.python.org/3/library/stdtypes.html">Built-in Types</a>).</p>
+    <p>The entries array has a limit. The source calls it <dfn>usable</dfn>, and it is two thirds of the table size, rounded down: <code>usable = (2 * size) // 3</code>. A table of 8 slots has 5 usable entries. When an insert finds no usable entry left, CPython builds a new table. The new size is the smallest power of 2 that is at least 3 times the number of keys (<a href="https://raw.githubusercontent.com/python/cpython/main/Objects/dictobject.c">dictobject.c</a>).</p>
+
+    <h3>Example: a hotel with 8 doors and a guest book</h3>
+    <ul>
+      <li>A door is a slot in the indices array.</li>
+      <li>The card on a door holds a line number in the guest book. That number is the entry position.</li>
+      <li>The guest book is the entries array. A new guest writes on the next empty line.</li>
+    </ul>
+    <p>The analogy stops at the limit. A real guest book has no rule that says "stop at line 5", but CPython's entries array does.</p>
+    <p>Now the real thing. Insert 8, 16, 3, 24 and 11 into an 8-slot dict. The indices become <code>[0, 1, -1, 2, -1, -1, 3, 4]</code>. The entries are 8, 16, 3, 24, 11, in that order. The sixth insert finds no usable entry, so the table grows: 3 &times; 5 = 15, and the next power of 2 is 16.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 335" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">The indices array of 8 slots on top, holding 0, 1, -1, 2, -1, -1, 3, 4. The entries array below holds keys 8, 16, 3, 24 and 11 at positions 0 to 4. Arrows link each slot to its entry.</title>
+        <defs>
+          <marker id="fig2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="36" width="70" height="70" rx="4"/>
+          <rect x="95" y="36" width="70" height="70" rx="4"/>
+          <rect x="170" y="36" width="70" height="70" rx="4"/>
+          <rect x="245" y="36" width="70" height="70" rx="4"/>
+          <rect x="320" y="36" width="70" height="70" rx="4"/>
+          <rect x="395" y="36" width="70" height="70" rx="4"/>
+          <rect x="470" y="36" width="70" height="70" rx="4"/>
+          <rect x="545" y="36" width="70" height="70" rx="4"/>
+          <rect x="20" y="220" width="110" height="70" rx="4" style="stroke: var(--accent)"/>
+          <rect x="140" y="220" width="110" height="70" rx="4" style="stroke: var(--accent)"/>
+          <rect x="260" y="220" width="110" height="70" rx="4" style="stroke: var(--accent)"/>
+          <rect x="380" y="220" width="110" height="70" rx="4" style="stroke: var(--accent)"/>
+          <rect x="500" y="220" width="110" height="70" rx="4" style="stroke: var(--accent)"/>
+          <line x1="55" y1="108" x2="73" y2="216" marker-end="url(#fig2-arrow)"/>
+          <line x1="130" y1="108" x2="194" y2="216" marker-end="url(#fig2-arrow)"/>
+          <line x1="280" y1="108" x2="314" y2="216" marker-end="url(#fig2-arrow)"/>
+          <line x1="505" y1="108" x2="437" y2="216" marker-end="url(#fig2-arrow)"/>
+          <line x1="580" y1="108" x2="557" y2="216" marker-end="url(#fig2-arrow)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="20" y="24" text-anchor="start">indices array (8 slots)</text>
+          <text x="55" y="60">slot 0</text><text x="130" y="60">slot 1</text><text x="205" y="60">slot 2</text><text x="280" y="60">slot 3</text>
+          <text x="355" y="60">slot 4</text><text x="430" y="60">slot 5</text><text x="505" y="60">slot 6</text><text x="580" y="60">slot 7</text>
+          <text x="55" y="92" font-weight="700">0</text><text x="130" y="92" font-weight="700">1</text><text x="205" y="92" font-weight="700">-1</text><text x="280" y="92" font-weight="700">2</text>
+          <text x="355" y="92" font-weight="700">-1</text><text x="430" y="92" font-weight="700">-1</text><text x="505" y="92" font-weight="700">3</text><text x="580" y="92" font-weight="700">4</text>
+          <text x="75" y="248">entry 0</text><text x="195" y="248">entry 1</text><text x="315" y="248">entry 2</text>
+          <text x="435" y="248">entry 3</text><text x="555" y="248">entry 4</text>
+          <text x="75" y="276" font-weight="700">key 8</text><text x="195" y="276" font-weight="700">key 16</text><text x="315" y="276" font-weight="700">key 3</text>
+          <text x="435" y="276" font-weight="700">key 24</text><text x="555" y="276" font-weight="700">key 11</text>
+          <text x="20" y="316" text-anchor="start" style="fill: var(--accent)">entries array (insertion order)</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. The slot order and the entry order differ. A loop over the dict follows the entries row.</figcaption>
+    </figure>
+
+    <p><strong>Nuance 1: a delete leaves a marker.</strong> CPython writes -2 in the slot and blanks the entry. It cannot write -1, because a later lookup would stop there and miss keys further along the path (<a href="https://raw.githubusercontent.com/python/cpython/main/Objects/dictobject.c">dictobject.c</a>). Example: delete 16 from the dict above. Slot 1 becomes -2, and a lookup for 24 still goes 0, 1, 6 and finds it.</p>
+    <p><strong>Nuance 2: a delete does not free room.</strong> The blanked entry is not used again, and a delete never resizes. The next insert can resize at once. The rebuild drops the markers and blanks, so the new size depends on the keys left, and it can be larger, the same or smaller.</p>
+    <p><strong>Nuance 3: the sizes follow from two rules.</strong> The smallest table has 8 slots and 5 usable entries (<a href="https://raw.githubusercontent.com/python/cpython/main/Objects/dictobject.c">dictobject.c</a>). With no deletes, the sixth key grows it to 16. A 16-slot table has 10 usable entries, so the eleventh key grows it to the smallest power of 2 at least 30, which is 32.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A dict has a 16-slot table and holds 10 keys, with no deletes. What happens when you insert an eleventh new key?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="A rebuild at 16 slots would leave the table full again. With 10 keys, the rule gives at least 30 slots.">It rebuilds at 16 slots</button></li>
+        <li><button type="button" data-correct="true" data-why="Usable is (2 x 16) // 3 = 10, and all 10 are used. So it resizes to the smallest power of 2 at least 3 x 10 = 30, which is 32.">It resizes to 32 slots</button></li>
+        <li><button type="button" data-correct="false" data-why="There are no deleted slots, because the dict had no deletes. Also, a delete never frees an entry.">It reuses a deleted slot</button></li>
+        <li><button type="button" data-correct="false" data-why="Probing finds a slot, but the entries array has no room left. The usable count is checked first.">It probes for a free slot</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>It resizes to 32 slots. Usable is 10, so the eleventh key needs a rebuild, and 3 &times; 10 = 30 rounds up to 32.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="mix-ups">
+    <h2>Common mix-ups <span class="section-time">1.5 min</span></h2>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"A dict is buckets with lists."</strong> This is tempting because chaining is the textbook picture. But in the 8-slot trace above, key 11 moved to slot 0. No list grew anywhere.</p>
+    </div>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"Iteration follows the slots, or the hashes."</strong> This is tempting because the slots look like a sorted row. Insert 5, then 2, into an 8-slot dict. The slots are 5 and 2, but the entries are 5 then 2, so a loop gives 5, 2.</p>
+    </div>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"A delete frees room."</strong> This is tempting because the dict has fewer keys. But an 8-slot dict that used its 5 entries stays full after a delete, and the next insert resizes.</p>
+    </div>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"Salted hashes change dict order between runs."</strong> The salt changes which slot a string lands in. A dict loops over its entries, so its order stays the insertion order. A set has no entries array, so its order can change (<a href="https://docs.python.org/3/reference/datamodel.html">Python data model</a>).</p>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">3 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>Insert the ints 8, 16, 3, 24 and 11 into an empty 8-slot dict (mask 7). Each of these has perturb 0 after the first shift, so the rule is i = (5i + 1) &amp; 7.</p>
+      <ol>
+        <li>Insert 8. 8 &amp; 7 = 0, which is free. Slot 0 gets entry 0.</li>
+        <li>Insert 16. 16 &amp; 7 = 0, which is taken. Next is (0 + 1) &amp; 7 = 1, which is free. Slot 1 gets entry 1.</li>
+        <li>Insert 3. 3 &amp; 7 = 3, which is free. Slot 3 gets entry 2.</li>
+        <li>Insert 24. It tries 0 and 1, which are taken, then (5 + 1) &amp; 7 = 6. Slot 6 gets entry 3.</li>
+        <li>Insert 11. It tries 3, 0, 1 and 6, which are taken, then (30 + 1) &amp; 7 = 7. Slot 7 gets entry 4.</li>
+        <li>Now all 5 usable entries are used. The sixth insert resizes to 16 slots.</li>
+      </ol>
+    </div>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>Insert the ints 2, 10, 18, 7 and 15 into an empty 8-slot dict. Then draw the indices and the entries.</p>
+      <ol>
+        <li>Insert 2. 2 &amp; 7 = 2, which is free. Slot 2 gets entry 0.</li>
+        <li>Insert 10. 10 &amp; 7 = 2, which is taken. Perturb is 0. Find the next slot.</li>
+        <li>Insert 18, 7 and 15 on your own.</li>
+        <li>Then delete 10 and insert 1. Does the dict resize? If yes, to what size?</li>
+      </ol>
+      <details>
+        <summary>Show a solution</summary>
+        <p>10 goes 2, then 3. 18 goes 2, 3, then (15 + 1) &amp; 7 = 0. 7 goes to slot 7. 15 goes 7, then (35 + 1) &amp; 7 = 4.</p>
+        <p>Indices: <code>[2, -1, 0, 1, 4, -1, -1, 3]</code>. Entries: 2, 10, 18, 7, 15.</p>
+        <p>Yes, it resizes. The delete did not free an entry, so usable is still 0. Now 4 keys remain, and 3 &times; 4 = 12, so the new size is 16.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">1 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>The first slot is <code>hash &amp; mask</code>. On a collision, the perturb rule picks the next slot and uses every bit of the hash.</li>
+        <li>The indices array points into an entries array that only grows at the end. That gives insertion order.</li>
+        <li>A resize comes when the usable entries run out. A delete leaves a marker and never resizes.</li>
+        <li>The hashes of <code>str</code> and <code>bytes</code> are salted per process to stop collision attacks. Ints are not salted.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> why can a dict keep insertion order and still find a key in O(1) on average?</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://raw.githubusercontent.com/python/cpython/main/Objects/dictobject.c">CPython's Objects/dictobject.c</a>. Read only the comments at the top. They explain every rule in this lesson, in the words of the people who wrote it.</p>
+    <ul>
+      <li><a href="https://mail.python.org/pipermail/python-dev/2012-December/123028.html">Raymond Hettinger, "More compact dictionaries with faster iteration"</a>: the proposal for the two arrays, with memory figures.</li>
+      <li><a href="https://raw.githubusercontent.com/python/cpython/main/Objects/dictnotes.txt">CPython's dictnotes.txt</a>: how real programs use dicts, and which settings can be tuned.</li>
+      <li><a href="https://docs.python.org/3/library/stdtypes.html">Python docs, Built-in Types</a>: what the language promises about order.</li>
+      <li><a href="https://peps.python.org/pep-0456/">PEP 456</a>: why string hashing moved to SipHash.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> <a href="https://discuss.python.org/">Python Discourse</a>, the official forum. Post your own trace of a small dict and ask where it differs from real CPython.</p>
+  </section>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

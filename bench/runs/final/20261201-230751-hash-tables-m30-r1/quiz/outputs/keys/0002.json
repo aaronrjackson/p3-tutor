@@ -1,0 +1,46 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 0.75,
+      "tolerance": 0.005,
+      "rationale": "Load factor = keys / buckets = 6 / 8 = 0.75. An answer of 1.33 divides buckets by keys."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "A high load factor means buckets hold more keys, so each lookup compares against more keys. Resizing lowers the load factor and restores short buckets.",
+      "distractors": {"a": "M2", "c": "M3", "d": "M4"}
+    },
+    {
+      "id": "q3",
+      "answer": 10,
+      "tolerance": 0,
+      "rationale": "The bucket index is hash mod bucket count, so a new count can move any key. Every one of the 10 keys gets a new index, not only the ones that collided."
+    },
+    {
+      "id": "q4",
+      "answer": "The index is hash mod bucket count, so it changes when the bucket count changes.",
+      "accepted": [
+        "the index depends on the number of buckets",
+        "the bucket index depends on the bucket count",
+        "hash mod bucket count changes with the new size",
+        "the modulus changes"
+      ],
+      "rationale": "The bucket index comes from the hash and the bucket count, so a new count gives a different index for most keys. Every key must be placed again."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "With a low load factor and an even hash, each bucket holds a few keys, so a lookup does a few comparisons: O(1) on average. A matching hash alone does not prove a matching key.",
+      "distractors": {"a": "M1", "b": "M2", "c": "M5"}
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "With only two hash values, the n keys split into two buckets of about n/2 keys each, and a lookup compares keys in turn: O(n). Two buckets do not change the order of growth.",
+      "distractors": {"a": "M1", "b": "M5", "d": "M5"}
+    }
+  ]
+}

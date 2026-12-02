@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop is the key: the model picks an action, the program runs it, and the result comes back. A longer prompt or a bigger model changes one call, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked 'the calendar entries, read by opening the booking system'. The model cannot open anything. It only writes text. Here the text is a request that names check_calendar with the laser cutter and tomorrow's date. The program around the model runs the tool and sends the result back."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The agent repeats the same failing step, so more room or more steps do not help. A step limit stops the loop and hands the problem to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, because you think the model runs the 3 tools itself. It does not. The program runs the tools. Each model call ends with one tool request or the final answer: 3 tool requests plus 1 final answer is 4 calls. Reread the part of the agent-loop lesson on who does what in each step."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right: the program sends the result back to the model. You did not say why. The model needs the result in its next input, so it can choose the next step or write the final answer. Next time, add the reason to the action."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first part is right: the model gets tool descriptions with names and purposes, and picks the one that fits. The second part is wrong. The model does not remember earlier sessions on its own. Memory is not automatic; the program must store it and give it back to the model. We cover this in the next topic, context and memory."
+    }
+  ],
+  "summary": "You know the loop shape (q1), the step limit (q3), and that the model picks tools from descriptions (q6). Fix one idea first: the model only writes text. The program runs the tools and sends the results back. This caused your errors in q2 and q4. The model also has no automatic memory (q6); we cover this next. Next step: reread the agent-loop lesson, then redo q2 and q4 by writing down who does each step: model or program."
+}

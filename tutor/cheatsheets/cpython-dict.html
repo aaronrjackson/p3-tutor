@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: CPython dict internals</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4; --accent: #9a4517; --code-bg: #f3efe6;
+            --serif: Charter, "Bitstream Charter", "Iowan Old Style", Cambria, Georgia, serif;
+            --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            --mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a; --code-bg: #23211e; }
+    }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    h2 { font-family: var(--sans); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 1.5rem 0 0.4rem; }
+    p.sub { color: var(--muted); font-family: var(--sans); font-size: 0.9rem; margin: 0 0 1rem; }
+    a { color: var(--accent); }
+    code, pre { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 0.75rem 1rem; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    th { font-family: var(--sans); font-size: 0.78rem; text-transform: uppercase; color: var(--muted); }
+    ul { padding-left: 1.2rem; margin: 0.3rem 0; }
+    @media print { :root { --bg: #fff; --text: #000; --accent: #000; --code-bg: #f2f2f2; } main { padding: 0; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>CPython dict internals</h1>
+  <p class="sub">From <a href="../lessons/0001-how-cpython-dict-works.html">Lesson 1</a>. Source: <a href="https://raw.githubusercontent.com/python/cpython/main/Objects/dictobject.c">Objects/dictobject.c</a>.</p>
+
+  <h2>Find a slot</h2>
+  <pre><code>mask = size - 1          # size is a power of 2, at least 8
+i = hash &amp; mask          # first slot
+perturb = hash
+while slot i is taken:
+    perturb &gt;&gt;= 5
+    i = (5*i + perturb + 1) &amp; mask</code></pre>
+  <ul>
+    <li>Open addressing. One key per slot. No lists.</li>
+    <li>When perturb reaches 0, <code>5*i + 1</code> visits every slot.</li>
+    <li>Small ints hash to themselves.</li>
+  </ul>
+
+  <h2>Two arrays (since 3.6, order guaranteed since 3.7)</h2>
+  <table>
+    <tr><th>Array</th><th>Holds</th></tr>
+    <tr><td>indices</td><td>One small int per slot: <code>-1</code> empty, <code>-2</code> deleted, or an entry position. 1 byte per slot up to 128 slots.</td></tr>
+    <tr><td>entries</td><td>Hash, key, value. Append only. A loop walks this array, so order is insertion order.</td></tr>
+  </table>
+
+  <h2>Resize</h2>
+  <table>
+    <tr><th>Rule</th><th>Value</th></tr>
+    <tr><td>usable entries</td><td><code>(2 * size) // 3</code></td></tr>
+    <tr><td>resize when</td><td>an insert finds no usable entry left</td></tr>
+    <tr><td>new size</td><td>smallest power of 2 at least <code>3 * used</code>, at least 8</td></tr>
+    <tr><td>growth with no deletes</td><td>8 to 16 on key 6, 16 to 32 on key 11, 32 to 64 on key 22</td></tr>
+    <tr><td>delete</td><td>writes <code>-2</code>, frees no entry, never resizes</td></tr>
+  </table>
+
+  <h2>Hash randomization</h2>
+  <ul>
+    <li><code>str</code> and <code>bytes</code> hashes are salted per process, on by default since 3.3. Ints are not.</li>
+    <li>Purpose: stop hash flooding, where crafted colliding keys make building a dict O(n&sup2;).</li>
+    <li>Fix the seed with <code>PYTHONHASHSEED</code> (<a href="https://docs.python.org/3/using/cmdline.html">docs</a>). SipHash since 3.4 (<a href="https://peps.python.org/pep-0456/">PEP 456</a>).</li>
+  </ul>
+</main>
+</body>
+</html>

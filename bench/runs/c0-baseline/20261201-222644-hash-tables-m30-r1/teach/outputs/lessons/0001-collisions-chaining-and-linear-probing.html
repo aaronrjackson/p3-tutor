@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Collisions: separate chaining and linear probing</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing { font-family: var(--sans); }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) { html { font-size: 17px; } h1 { font-size: 1.75rem; } main { padding-top: 2rem; } }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Collisions: separate chaining and linear probing</h1>
+    <p class="lead">By the end of this lesson you can explain what a collision is, and trace an insert and a lookup by hand with both separate chaining and open addressing with linear probing.</p>
+    <div class="meta">
+      <span>Objective O2: collisions and the two main ways to handle them</span>
+      <span>About 30 minutes</span>
+      <span>Builds on how a hash table picks a bucket (quiz 0001)</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>You use dicts and sets in every class, and you want to stop treating them as magic. A collision is the one thing that makes a hash table more than a simple array lookup, and it is also the reason a dict can get slow. Once you can trace these two methods by hand, you can explain what a dict does when two keys want the same spot.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#collision">A collision, from a concrete example</a></li>
+      <li><a href="#chaining">Separate chaining</a></li>
+      <li><a href="#probing">Open addressing with linear probing</a></li>
+      <li><a href="#compare">Side by side, and why lookups slow down</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Before we add anything new, pull up what you already know. Answer in your head or on paper, then check.</p>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>A table has 8 buckets and picks a bucket with <code>hash % 8</code>. In your own words: what does the table do with a key to find its bucket, and what does it do once it has arrived at the bucket?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>It computes the key's hash, takes the remainder to get a bucket number, and jumps straight to that bucket. The first half you have already shown you know. The second half is today's topic: what happens at the bucket when something is already there.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="collision">
+    <h2>A collision, from a concrete example <span class="section-time">4 min</span></h2>
+    <p>Picture a coat check with 7 numbered hooks. A rule decides which hook each person gets: take the number of letters in the person's name, plus some other number tied to them, and use the remainder after dividing by 7. The rule is fast, because nobody walks along the hooks to look. But nothing stops two people from getting the same hook number. The second person arrives, and the hook is already taken.</p>
+    <p>That is a collision. A <dfn>collision</dfn> happens when two different keys are sent to the same bucket. Collisions are not a bug and not rare. If you have 7 buckets and 8 keys, at least two keys must share a bucket, by simple counting. Even with fewer keys than buckets, collisions are common: a hash function is only trying to spread keys out, and it cannot know in advance which keys you will give it.</p>
+    <p>Here is the small table we will use for the whole lesson. It has 7 buckets, numbered 0 to 6, and the bucket is <code>hash % 7</code>. To keep the arithmetic simple, I have invented the hash numbers rather than computing them from real strings.</p>
+
+    <table>
+      <thead><tr><th>Key</th><th>Hash</th><th>hash % 7</th><th>Collides with</th></tr></thead>
+      <tbody>
+        <tr><td><code>"ann"</code></td><td>10</td><td>3</td><td>nobody yet</td></tr>
+        <tr><td><code>"bo"</code></td><td>17</td><td>3</td><td>ann</td></tr>
+        <tr><td><code>"cy"</code></td><td>5</td><td>5</td><td>nobody yet</td></tr>
+        <tr><td><code>"di"</code></td><td>24</td><td>3</td><td>ann and bo</td></tr>
+        <tr><td><code>"ed"</code></td><td>12</td><td>5</td><td>cy</td></tr>
+      </tbody>
+    </table>
+
+    <p>We insert the keys in the order in the table. <code>"ann"</code> goes to bucket 3 with no trouble. Then <code>"bo"</code> also wants bucket 3. The two hashes are different (10 and 17), but the two remainders are the same. The table is allowed to shrink a big hash down to a small bucket number, and that shrinking is exactly where different hashes can land together.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"If two keys end up in the same bucket, they must have the same hash, so they must be the same key."</strong> This is tempting because you learned that equal keys give equal hashes, and it is easy to read that rule backwards. It does not run backwards. Here <code>"ann"</code> (hash 10) and <code>"bo"</code> (hash 17) share bucket 3 with different hashes. And even two keys with the <em>same</em> full hash can be different keys: a hash is a smaller number standing in for a bigger thing, so different things can share it. So whenever a table reaches a bucket, it must compare the actual keys, not only the hashes or the bucket number.</p>
+    </div>
+
+    <p>Every method for handling collisions answers one question: <em>where does the second key go, and how will a later lookup find it?</em> There are two main answers, and each has a cost. The Stanford CS106B notes on hashing present both families, calling the first one chaining and the second one probing (<a href="https://web.stanford.edu/class/cs106b/lectures/24-hashing/">Stanford CS106B, hashing</a>).</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A table has 10 buckets. Two different keys both go to bucket 4. Which statement must be true?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Same bucket does not mean same hash. Hashes 14 and 24 both give bucket 4 in a 10-bucket table.">Their hashes are equal, so the keys are equal</button></li>
+        <li><button type="button" data-correct="false" data-why="A table never refuses a key because of a collision. It needs a rule to find the key a different place.">The table must reject the second key outright</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: the keys are different by the setup of the question, so the table needs some rule to keep both and find each again.">The table needs a rule to keep both keys</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option. The question says the keys are different, so equal keys is ruled out, and a table that dropped a key would lose data. A collision handling rule is how it keeps both.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="chaining">
+    <h2>Separate chaining <span class="section-time">7 min</span></h2>
+    <p>The first answer is the one most people think of first: let a bucket hold more than one key. In <dfn>separate chaining</dfn>, each bucket holds a small list (often a linked list) of every entry that landed there. The list is the <dfn>chain</dfn>. The table is an array of chains, and most chains are short or empty (<a href="https://www.cs.princeton.edu/courses/archive/spring26/cos226/lectures/34HashTables.pdf">Princeton COS 226, hash tables</a>).</p>
+
+    <h3>Insert with chaining</h3>
+    <ol>
+      <li>Compute the bucket: <code>hash % 7</code>.</li>
+      <li>Walk the chain in that bucket. If a key in it equals the new key, replace its value and stop (a dict does not store the same key twice).</li>
+      <li>Otherwise add a new entry to the chain. To keep the pictures tidy we add at the end; some implementations add at the front, which also works.</li>
+    </ol>
+
+    <h3>Lookup with chaining</h3>
+    <ol>
+      <li>Compute the bucket the same way.</li>
+      <li>Walk the chain, comparing the key you want with each stored key.</li>
+      <li>If one is equal, return its value. If you reach the end of the chain, the key is not in the table.</li>
+    </ol>
+
+    <p>Now trace our five keys. The numbers in brackets are the chain contents after each insert.</p>
+    <ul>
+      <li>Insert <code>"ann"</code> (hash 10): bucket 3 is empty, so bucket 3 is [ann].</li>
+      <li>Insert <code>"bo"</code> (hash 17): bucket 3 holds ann, and bo is a different key, so we append: [ann, bo].</li>
+      <li>Insert <code>"cy"</code> (hash 5): bucket 5 is empty: [cy].</li>
+      <li>Insert <code>"di"</code> (hash 24): bucket 3, no match with ann or bo, append: [ann, bo, di].</li>
+      <li>Insert <code>"ed"</code> (hash 12): bucket 5, no match with cy, append: [cy, ed].</li>
+    </ul>
+
+    <figure>
+      <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">A 7-bucket table using separate chaining. Bucket 3 holds a chain of ann, bo, di. Bucket 5 holds a chain of cy, ed. Other buckets are empty.</title>
+        <defs>
+          <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="60" y="20" width="60" height="40"/>
+          <rect x="60" y="60" width="60" height="40"/>
+          <rect x="60" y="100" width="60" height="40"/>
+          <rect x="60" y="140" width="60" height="40" style="stroke: var(--accent)"/>
+          <rect x="60" y="180" width="60" height="40"/>
+          <rect x="60" y="220" width="60" height="40" style="stroke: var(--accent)"/>
+          <rect x="60" y="260" width="60" height="40"/>
+          <rect x="190" y="145" width="90" height="30"/>
+          <rect x="330" y="145" width="90" height="30"/>
+          <rect x="470" y="145" width="90" height="30"/>
+          <rect x="190" y="225" width="90" height="30"/>
+          <rect x="330" y="225" width="90" height="30"/>
+          <line x1="120" y1="160" x2="186" y2="160" marker-end="url(#arrow1)"/>
+          <line x1="280" y1="160" x2="326" y2="160" marker-end="url(#arrow1)"/>
+          <line x1="420" y1="160" x2="466" y2="160" marker-end="url(#arrow1)"/>
+          <line x1="120" y1="240" x2="186" y2="240" marker-end="url(#arrow1)"/>
+          <line x1="280" y1="240" x2="326" y2="240" marker-end="url(#arrow1)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="90" y="46">0</text><text x="90" y="86">1</text><text x="90" y="126">2</text>
+          <text x="90" y="166" style="fill: var(--accent)">3</text><text x="90" y="206">4</text>
+          <text x="90" y="246" style="fill: var(--accent)">5</text><text x="90" y="286">6</text>
+          <text x="235" y="166">ann</text><text x="375" y="166">bo</text><text x="515" y="166">di</text>
+          <text x="235" y="246">cy</text><text x="375" y="246">ed</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Separate chaining after the five inserts. Notice that the table never runs out of room: bucket 3 simply grows a longer chain.</figcaption>
+    </figure>
+
+    <h3>Tracing two lookups</h3>
+    <p><strong>Lookup <code>"di"</code> (hash 24).</strong> 24 % 7 is 3, so go to bucket 3. Compare with ann: not equal. Compare with bo: not equal. Compare with di: equal, return its value. That took 3 key comparisons. The hash got us to the right bucket in one step, but the chain cost us two extra comparisons.</p>
+    <p><strong>Lookup a missing key <code>"fay"</code> (hash 3).</strong> 3 % 7 is 3, so go to bucket 3. Compare with ann, bo and di: no match. We are at the end of the chain, so <code>"fay"</code> is not in the table. A miss costs a walk down the whole chain.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>With the table in Figure 1, you look up the key <code>"ed"</code> (hash 12). Which description is correct?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Bucket 3 is the wrong bucket. 12 % 7 is 5, so the lookup never visits bucket 3.">Go to bucket 3, then walk the chain there</button></li>
+        <li><button type="button" data-correct="false" data-why="Matching on hash alone is the mix-up from earlier. The table compares actual keys, and it has to reach the chain's end for a miss.">Go to bucket 5 and return the first entry</button></li>
+        <li><button type="button" data-correct="true" data-why="12 % 7 = 5. Compare with cy (no), then with ed (yes): 2 comparisons.">Go to bucket 5, compare cy, then compare ed</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option: bucket 5, then two comparisons. The first option uses the wrong bucket, and the second returns an entry without checking that it is the key you asked for.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="probing">
+    <h2>Open addressing with linear probing <span class="section-time">8 min</span></h2>
+    <p>The second answer refuses to build lists. In <dfn>open addressing</dfn>, every entry lives directly in the array, one per slot. When a key's own slot is taken, the table looks for another slot in the same array. How it looks is the <dfn>probe sequence</dfn>. The simplest probe sequence is <dfn>linear probing</dfn>: try the next slot, then the next, and so on, wrapping around to slot 0 after the last slot. Stanford's notes describe it just that way: search linearly for the next available space, wrapping to the beginning if needed (<a href="https://web.stanford.edu/class/cs106b/lectures/24-hashing/">Stanford CS106B</a>).</p>
+    <aside class="note">Names vary. Some courses call open addressing "closed hashing" and chaining "open hashing" (<a href="https://cseweb.ucsd.edu/classes/sp15/cse100-ab/lectures/Lec19_ann_DS.pdf">UCSD CSE 100 slides</a>). The words are confusing, so this lesson uses chaining and open addressing.</aside>
+
+    <h3>Insert with linear probing</h3>
+    <ol>
+      <li>Compute the starting slot: <code>hash % 7</code>.</li>
+      <li>If the slot is empty, put the entry there and stop.</li>
+      <li>If the slot holds the same key, replace its value and stop.</li>
+      <li>Otherwise move to the next slot (after slot 6 comes slot 0) and go back to step 2.</li>
+    </ol>
+    <p>This only works while there is at least one empty slot. An open-addressing table can hold at most as many entries as it has slots, and in practice it resizes long before it is full, a point we come back to below.</p>
+
+    <h3>Lookup with linear probing</h3>
+    <ol>
+      <li>Compute the starting slot the same way.</li>
+      <li>If the slot is <strong>empty</strong>, the key is not in the table: stop. If the key had been inserted, the insert would have stopped at or before this empty slot.</li>
+      <li>If the slot holds the key you want, return its value.</li>
+      <li>Otherwise move to the next slot (wrapping) and repeat from step 2.</li>
+    </ol>
+    <p>Step 2 is the part that surprises people. In open addressing an <em>empty slot is the stop sign</em> for a lookup. That is why the table has to keep some slots empty.</p>
+
+    <h3>Tracing the same five keys</h3>
+    <ul>
+      <li>Insert <code>"ann"</code> (hash 10): slot 3 is empty, so ann goes in slot 3.</li>
+      <li>Insert <code>"bo"</code> (hash 17): start at slot 3, which holds ann, a different key. Move to slot 4, empty: bo goes in slot 4.</li>
+      <li>Insert <code>"cy"</code> (hash 5): slot 5 is empty: cy goes in slot 5.</li>
+      <li>Insert <code>"di"</code> (hash 24): start at slot 3 (ann), then 4 (bo), then 5 (cy), then 6, empty: di goes in slot 6. That took 4 probes.</li>
+      <li>Insert <code>"ed"</code> (hash 12): start at slot 5 (cy), then 6 (di), then wrap around to slot 0, empty: ed goes in slot 0.</li>
+    </ul>
+
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">A 7-slot table using linear probing. Slot 0 holds ed, slot 3 ann, slot 4 bo, slot 5 cy, slot 6 di. Slots 1 and 2 are empty. An arrow shows ed wrapping around from slot 5 over slot 6 to slot 0.</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="80" width="80" height="60"/>
+          <rect x="100" y="80" width="80" height="60"/>
+          <rect x="180" y="80" width="80" height="60"/>
+          <rect x="260" y="80" width="80" height="60" style="stroke: var(--accent)"/>
+          <rect x="340" y="80" width="80" height="60"/>
+          <rect x="420" y="80" width="80" height="60" style="stroke: var(--accent)"/>
+          <rect x="500" y="80" width="80" height="60"/>
+          <path d="M460,76 C460,10 60,10 60,76" stroke-dasharray="6 4" style="stroke: var(--warn)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="60" y="170">0</text><text x="140" y="170">1</text><text x="220" y="170">2</text>
+          <text x="300" y="170">3</text><text x="380" y="170">4</text><text x="460" y="170">5</text><text x="540" y="170">6</text>
+          <text x="60" y="116">ed</text><text x="300" y="116">ann</text><text x="380" y="116">bo</text>
+          <text x="460" y="116">cy</text><text x="540" y="116">di</text>
+          <text x="260" y="40" style="fill: var(--warn)">ed: starts at 5, passes 6, lands in 0</text>
+          <text x="140" y="116" fill-opacity="0.45">empty</text><text x="220" y="116" fill-opacity="0.45">empty</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. Linear probing after the same five inserts. Every entry sits in the array itself. ed started at slot 5, and was pushed past the end of the array to slot 0.</figcaption>
+    </figure>
+
+    <h3>Tracing two lookups</h3>
+    <p><strong>Lookup <code>"di"</code> (hash 24).</strong> Start at slot 3: ann, not equal. Slot 4: bo, not equal. Slot 5: cy, not equal. Slot 6: di, equal. Found after 4 probes.</p>
+    <p><strong>Lookup a missing key <code>"fay"</code> (hash 3).</strong> Start at slot 3: ann. Slot 4: bo. Slot 5: cy. Slot 6: di. Wrap to slot 0: ed. Slot 1 is empty, so stop: <code>"fay"</code> is not in the table. Notice how far we went: five occupied slots in a row, all of them in the way. Entries that collided have formed a run, and any key that starts inside the run has to walk to its end. This growth of runs is called <dfn>clustering</dfn>, and it is the price of the simple "just take the next slot" rule.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"A lookup reads one slot, so it always takes the same time."</strong> It is tempting, because the first step really is a direct jump. But the jump only gets you to the <em>starting</em> slot. With either method, the time after the jump depends on how many other keys collided there. A table whose entries are spread out takes about one step. A table where many keys pile into one bucket or one run takes many.</p>
+    </div>
+
+    <aside class="note">Deleting from a linear-probing table is a trap. If you simply empty a slot in the middle of a run, a later lookup for a key stored further along will stop at the new hole and wrongly say "not found". Real tables mark the slot as deleted instead (often called a tombstone) so that lookups keep going. We will not trace deletion today.</aside>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>In the linear-probing table of Figure 2, you look up a key whose hash is 15, so 15 % 7 is 1. What happens?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Slot 1 is empty, so there is nothing to compare. An empty slot means the key was never stored on its probe path.">Compare slot 1, then walk on to slot 2</button></li>
+        <li><button type="button" data-correct="true" data-why="Slot 1 is empty, so the lookup stops straight away. Had the key been inserted, it would have taken slot 1 or an earlier probe position, which is empty.">Slot 1 is empty, so report not found</button></li>
+        <li><button type="button" data-correct="false" data-why="Wrapping happens only when the walk runs off the end. This lookup starts at slot 1 and stops there, so it never gets near slot 6.">Search from slot 6 and wrap around to 0</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The second option. An empty slot ends a lookup in open addressing, and slot 1 is empty.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="compare">
+    <h2>Side by side, and why lookups slow down <span class="section-time">4 min</span></h2>
+    <p>The two methods solve the same problem and give the same answers. They differ in where the extra work and the extra storage go.</p>
+
+    <table>
+      <thead><tr><th></th><th>Separate chaining</th><th>Open addressing, linear probing</th></tr></thead>
+      <tbody>
+        <tr><td>Where entries live</td><td>In a chain hanging off each bucket</td><td>Directly in the array, one per slot</td></tr>
+        <tr><td>On collision</td><td>Add to the bucket's chain</td><td>Probe the next slot, then the next</td></tr>
+        <tr><td>A lookup stops when</td><td>The key matches, or the chain ends</td><td>The key matches, or an empty slot appears</td></tr>
+        <tr><td>Can hold more entries than buckets</td><td>Yes, chains just get longer</td><td>No, at most one per slot</td></tr>
+        <tr><td>What gets slow when crowded</td><td>Long chains</td><td>Long runs of occupied slots</td></tr>
+        <tr><td>Extra memory</td><td>Links for each chain entry</td><td>None, but slots must stay empty</td></tr>
+      </tbody>
+    </table>
+
+    <p>Both methods slow down for one reason: too many keys in too little room. The ratio has a name: the <dfn>load factor</dfn> is the number of entries divided by the number of buckets (or slots). Our table has 5 entries in 7 slots, so its load factor is 5/7, about 0.71. The JMU slides state the consequence for chaining: the average lookup time is proportional to the load factor, so the table should be kept so that it stays a small constant (<a href="https://w3.cs.jmu.edu/spragunr/CS240_F14/lectures/hash/hash_slides.pdf">JMU CS 240, hashing</a>). That is the reason hash tables are described as O(1) <em>on average</em> and not always. A well-spread table does a few comparisons per lookup. A badly spread or overfull table can degrade toward walking through everything, which is O(n), just like searching a plain list.</p>
+
+    <p>The next lesson covers how tables keep the load factor low by resizing, and how CPython's dict in particular chooses its probe order. A heads-up so you are not misled: CPython's dict uses open addressing, but not plain linear probing. Its probe order jumps around, and a source on it is linked below (<a href="https://chalmersgu-data-structure-courses.github.io/OpenDSA/Published/ChalmersGU-DSABook/html/RealLifeHashing.html">OpenDSA, Hash Tables in Real Life</a>). Linear probing is the clearest case to learn the idea on.</p>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">4 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A table has 5 slots and uses linear probing with bucket = <code>hash % 5</code>. Insert keys with hashes 7, 12, 2 and 9, in that order. Then look up a missing key with hash 17.</p>
+      <ol>
+        <li>Hash 7: 7 % 5 = 2. Slot 2 is empty, so it goes in slot 2.</li>
+        <li>Hash 12: 12 % 5 = 2. Slot 2 is taken (by 7, a different key). Slot 3 is empty, so it goes in slot 3.</li>
+        <li>Hash 2: 2 % 5 = 2. Slot 2 is taken, slot 3 is taken, slot 4 is empty, so it goes in slot 4.</li>
+        <li>Hash 9: 9 % 5 = 4. Slot 4 is taken. Moving on from slot 4 wraps to slot 0, which is empty, so it goes in slot 0.</li>
+        <li>The table is now: slot 0 holds 9, slot 1 empty, slot 2 holds 7, slot 3 holds 12, slot 4 holds 2.</li>
+        <li>Look up the missing key with hash 17: 17 % 5 = 2. Probe slots 2, 3, 4 and 0, all occupied by other keys. Slot 1 is empty, so stop: not found, after 5 probes.</li>
+      </ol>
+    </div>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>Now a table with 4 buckets and <code>bucket = hash % 4</code>. First do it with <strong>separate chaining</strong>: insert keys with hashes 6, 10, 3 and 14 in that order, appending to the end of each chain. Write the four chains. Then look up the key with hash 14 and count the key comparisons. Start: 6 % 4 is 2, so bucket 2 holds [6].</p>
+      <p>Then, for the same four keys in the same order, redo it with <strong>linear probing</strong> and write the four slots.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p><strong>Chaining.</strong> Hash 6 goes to bucket 2: [6]. Hash 10: 10 % 4 = 2, append: [6, 10]. Hash 3: 3 % 4 = 3, bucket 3: [3]. Hash 14: 14 % 4 = 2, append: [6, 10, 14]. Chains: bucket 0 empty, bucket 1 empty, bucket 2 [6, 10, 14], bucket 3 [3]. Looking up hash 14: bucket 2, compare with 6, then 10, then 14: 3 comparisons.</p>
+        <p><strong>Linear probing.</strong> Hash 6 takes slot 2. Hash 10 starts at 2 (taken), goes to slot 3. Hash 3 starts at 3 (taken), goes to slot 0 after wrapping. Hash 14 starts at 2 (taken), then 3 (taken), then 0 (taken), then slot 1, empty. Slots: 0 holds 3, 1 holds 14, 2 holds 6, 3 holds 10. The table is now full, so another insert could not be placed. Chaining would still accept one.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">1 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>A collision is two different keys going to the same bucket. It is normal, and the table must compare actual keys, not only hashes.</li>
+        <li>Separate chaining: each bucket holds a chain. Insert appends to the chain, lookup walks it. A miss walks the whole chain.</li>
+        <li>Open addressing with linear probing: entries sit in the array, a collision moves to the next slot with wraparound, and a lookup stops at a match or an empty slot.</li>
+        <li>Both slow down when the load factor is high, because chains or runs get long.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking, explain to an imaginary friend what happens when you put a second key into a bucket that is taken, once for chaining and once for linear probing. Then say why a lookup for a missing key can take longer than one for a present key.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read or watch next:</strong> <a href="https://web.stanford.edu/class/cs106b/lectures/24-hashing/">Stanford CS106B, lecture on hashing</a>, a university lecture that covers both chaining and linear probing with worked examples, and is the best next step for seeing more traces.</p>
+    <ul>
+      <li><a href="https://www.cs.princeton.edu/courses/archive/spring26/cos226/lectures/34HashTables.pdf">Princeton COS 226, hash tables</a>: slides on separate chaining and linear probing, with performance analysis.</li>
+      <li><a href="https://cseweb.ucsd.edu/classes/sp15/cse100-ab/lectures/Lec19_ann_DS.pdf">UCSD CSE 100, lecture 19</a>: the two strategies, and the alternate names for them.</li>
+      <li><a href="https://w3.cs.jmu.edu/spragunr/CS240_F14/lectures/hash/hash_slides.pdf">JMU CS 240, hashing slides</a>: other probe sequences and the load factor.</li>
+      <li><a href="https://chalmersgu-data-structure-courses.github.io/OpenDSA/Published/ChalmersGU-DSABook/html/RealLifeHashing.html">OpenDSA, Hash Tables in Real Life</a>: how Python's dict probes, for the lesson after this one.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> the r/learnpython community on Reddit is a friendly place to ask why a particular dict or set behaves the way it does, or to share your hand traces and get them checked.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

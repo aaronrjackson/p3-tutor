@@ -1,33 +1,28 @@
 # Notes
 
-## The learner
-- Beginner in Korean. Told me to assume no known vocabulary and to explain all new words fully.
-- Stated goal: make sentences such as "I am more beautiful than you" and "he is faster than his brother".
-- Mission written in MISSION.md: speak with native-speaker friends, plus interest in the culture.
-- Friends are the audience, so casual speech (반말) and everyday talk will matter in later lessons.
-- Quiz 0002 (one item, write a sentence) is open. The learner asked for the answer. I declined and coached the steps.
+## What the learner knows
+
+- Hash table basics: a hash picks a bucket, equal keys need equal hashes, separate chaining and linear probing, O(1) average and O(n) worst case lookups. See `learning-records/0001-hash-table-basics-known.md`.
+- Big-O and basic data structures.
+- CPython dict: can trace the perturb probe, explain insertion order from the entries array, and explain that deletes free no usable room (quiz 0001). See `learning-records/0002-cpython-dict-probe-order-and-deletes.md`.
+- Open gap: the resize rule counts the keys present before the insert (3 * used), not used + 1.
+- Has never read CPython source.
 
 ## Objectives
-- O1: comparatives and superlatives (lesson 0001, quiz 0001).
 
-## Misconceptions to watch
-- M1: the adjective changes form for "more" or "most", as in English.
-- M2: 보다 goes before the noun, like English "than".
-- M3: 보다 can combine with 제일 or 가장.
-- M4: the noun with 보다 is the one that has more.
-- M5: 더 and 제일 mean the same.
+- O1: explain how CPython's dict works under the hood: open addressing with the perturb probe sequence, the compact layout that keeps insertion order, when a dict resizes, and why str and bytes hashes are randomized. Lesson `lessons/0001-how-cpython-dict-works.html`, quiz `quizzes/0001.json` (not taken yet), cheat sheet `cheatsheets/cpython-dict.html`.
 
-## Progress
-- Quiz 0001, submission s1: 5 of 5. No misconception from M1 to M5 showed. The quiz tested recognition, not production.
-- Next gap: writing sentences from memory.
-- The learner already knows Hangul (their statement, depth not stated). Do not teach it again.
+## Misconception ids
 
-## Session 2026-11-18 (second request)
-- The learner asked again for a full lesson and 5-question quiz on the same topic and said it is their first time. Lesson 0002 and quiz 0003 treat them as a true beginner, with all vocabulary taught and Hangul first with sound guides.
-- Lesson 0002 adds 덜, 조금 더, 에서 with 반, 의, and the adjectives 작아요, 맛있어요, 비싸요. Quiz 0002 (one item) is still open.
-- Quiz 0003, submission s2: 4 correct, 1 partial (q5). The learner wrote 재일 for 제일 and 빨라 without 요 when polite style was asked. No misconception from M1 to M5 showed. They already tend to write casual sentence endings, which fits the mission, so a source on 반말 would help next.
-- Not yet verified by a source: 반말 (casual endings) and 훨씬. Do not teach them as fact until a source is read.
+- M1: CPython's dict uses separate chaining (a list per bucket).
+- M2: on a collision, CPython probes the next slot (plain linear probing).
+- M3: deleting a key frees its capacity at once, or makes the dict shrink.
+- M4: dict order follows the hash or the slot position, not insertion.
+- M5: hash randomization keeps the hashed data secret, rather than stopping hash-flooding attacks.
 
 ## Working notes
-- Lesson 0001 teaches 저, 너, 그, 형, 남동생, 지수, 사과, 오렌지, 예뻐요, 빨라요, 커요, 보다, 더, 덜, 제일, 가장, 는/은, 이/가, 에서, 우리, 반.
-- Lesson 0001 gave sound guides in English letters. Later lessons can show Hangul first.
+
+- 2026-12-01: asked for a 15-minute lesson on CPython dict internals.
+- 2026-12-01: mission is mostly curiosity: stop treating dicts as magic, with performance in later projects as a bonus. Written to `MISSION.md`. Good next topics: sets (same table, no entries array), key-sharing dicts for instance attributes, memory use of dicts versus `__slots__`.
+- 2026-12-01: read lesson 0001 and took quiz 0001 in the chat: 4 correct, 1 partial (q3).
+- Write all prose in ASD-STE100 style (from `PREFERENCES.md`).

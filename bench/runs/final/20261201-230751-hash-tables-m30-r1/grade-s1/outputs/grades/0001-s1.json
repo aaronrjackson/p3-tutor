@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked 'It reads one fixed slot'. That is wrong. The hash only picks a bucket, and one bucket can hold more than one key, so the table must then compare the key you asked for with the keys in that bucket. Reread the part of the lesson on what happens after the bucket is chosen."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. 29 % 8 = 5, because 29 = 3 * 8 + 5. The remainder is always from 0 to 7, so it always fits the 8 buckets."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The hash picks the bucket, so the same key must give the same hash to reach the same bucket each time. If it did not, a lookup could go to a different bucket than the insert used and miss the key."
+    }
+  ],
+  "summary": "You can find the bucket for a hash, and you know why equal keys must give equal hashes. The idea to fix is what happens after the bucket is chosen: the table still compares keys, because different keys can share a bucket. Next step: write down two different keys that go to bucket 5 with hash % 8, then say how a lookup tells them apart."
+}

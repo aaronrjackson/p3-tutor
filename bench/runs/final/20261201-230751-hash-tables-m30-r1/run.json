@@ -1,0 +1,325 @@
+{
+  "run_id": "20261201-230751-hash-tables-m30-r1",
+  "config": "final",
+  "config_hash": "sha256:11217617a1f25f9c21d4f9ecd1dd8253899b119988ddf3c911f063c157ea245c",
+  "topic": "hash-tables",
+  "topic_hash": "sha256:2cbbbdd8626c09036662775b54518d2da74a96cff08a7b86a53c8b69a1cd7286",
+  "topic_commit": "5d5fffc8a8eb0bb151a3cc81c721289854786e84",
+  "repeat": 1,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-12-01T23:07:51Z",
+  "finished_at": "2026-12-01T23:14:49Z",
+  "claude_version": "2.1.334 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "Linux-7.2.14-arch1-1-x86_64-with-glibc2.44",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/tutor",
+    "quiz": "/quiz",
+    "grade": "/grade"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 418081,
+      "num_turns": 11,
+      "tokens": {
+        "input": 59418,
+        "output": 66210,
+        "cache_read": 1225293,
+        "cache_write": 204853
+      },
+      "cost_usd_list": 1.313448,
+      "web_searches": 2,
+      "web_fetches": 5,
+      "subagents": {
+        "spawned": 5,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 2,
+          "planner": 1,
+          "figure-designer": 1,
+          "lesson-reviewer": 1
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "cheatsheets/collisions-cheatsheet.html",
+        "drafts/plan.md",
+        "keys/0002.json",
+        "lessons/0001-collisions-chaining-and-linear-probing.html",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "hash table collision resolution separate chaining linear probing lecture notes",
+        "Python TimeComplexity dict get item average case worst case O(n)"
+      ],
+      "fetch_urls": [
+        "https://web.stanford.edu/class/cs106b/lectures/24-hashing/",
+        "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1268/lectures/24-hashing/",
+        "https://docs.python.org/3/builtins/time-complexity.html",
+        "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1268/lectures/24-hashing/",
+        "https://docs.python.org/3/builtins/time-complexity.html"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.334"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/quiz",
+      "status": "ok",
+      "duration_ms": 62458,
+      "num_turns": 5,
+      "tokens": {
+        "input": 18,
+        "output": 8443,
+        "cache_read": 179115,
+        "cache_write": 35776
+      },
+      "cost_usd_list": 0.237334,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 1,
+        "max_depth": 1,
+        "by_type": {
+          "quiz-reviewer": 1
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "keys/0002.json",
+        "quizzes/0002.json"
+      ],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "claude_version": "2.1.334"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/grade",
+      "status": "ok",
+      "duration_ms": 38609,
+      "num_turns": 15,
+      "tokens": {
+        "input": 24,
+        "output": 4791,
+        "cache_read": 221024,
+        "cache_write": 49648
+      },
+      "cost_usd_list": 0.230597,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 2,
+        "max_depth": 1,
+        "by_type": {
+          "grader": 1,
+          "grade-reviewer": 1
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "grades/0001-s1.json",
+        "learning-records/0002-lookup-still-compares-keys.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.334"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 11014,
+      "num_turns": 7,
+      "tokens": {
+        "input": 6,
+        "output": 1017,
+        "cache_read": 53870,
+        "cache_write": 14873
+      },
+      "cost_usd_list": 0.075061,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.334"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 10789,
+      "num_turns": 8,
+      "tokens": {
+        "input": 6,
+        "output": 1145,
+        "cache_read": 62205,
+        "cache_write": 20711
+      },
+      "cost_usd_list": 0.100526,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.334"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 16784,
+      "num_turns": 8,
+      "tokens": {
+        "input": 6,
+        "output": 1722,
+        "cache_read": 62199,
+        "cache_write": 21335
+      },
+      "cost_usd_list": 0.108792,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.334"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 15139,
+      "num_turns": 8,
+      "tokens": {
+        "input": 6,
+        "output": 1634,
+        "cache_read": 62287,
+        "cache_write": 21310
+      },
+      "cost_usd_list": 0.107821,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.334"
+    }
+  ],
+  "claude_versions": [
+    "2.1.334"
+  ]
+}

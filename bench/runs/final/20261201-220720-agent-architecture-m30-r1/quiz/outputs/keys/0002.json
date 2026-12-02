@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "d",
+      "rationale": "In an agent the model owns the control flow: it chooses each next step from the results so far, so the number of searches varies. A fixed script (a, b) would search the same way every time.",
+      "distractors": {"a": "M13", "b": "M14", "c": "M15"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The code fixes the order of the steps and the model never chooses them, so this is a workflow. Using a model or a tool does not make a system an agent; who owns the control flow does.",
+      "distractors": {"a": "M10", "c": "M10"}
+    },
+    {
+      "id": "q3",
+      "answer": 300,
+      "tolerance": 0,
+      "rationale": "The agent makes 5 x 100 = 500 calls and the workflow 2 x 100 = 200, so the agent makes 300 more. This is the cost of letting the model choose the steps."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Booking has known steps in a known order, so fixed code is cheaper and more predictable. The other tasks need different steps for different inputs, which is where an agent pays off.",
+      "distractors": {"b": "M16", "c": "M16", "d": "M16"}
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "When the steps are known, there is nothing for a model to choose, so an agent adds cost and error risk with no gain. Capability is not the test; fit to the task is.",
+      "distractors": {"a": "M11", "b": "M17", "d": "M18"}
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "Inside the tool, the code fixes the order of steps, so the code owns the control flow there. The model only chose to start the tool; it does not steer the steps inside it.",
+      "distractors": {"a": "M12", "d": "M12"}
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root { --bg:#fffdf8; --text:#1f1d1a; --muted:#6b665e; --rule:#e4dfd4; --accent:#9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --muted:#a49e93; --rule:#36332e; --accent:#eaa77a; } }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Charter,Georgia,serif; line-height:1.5; }
+    main { max-width:44rem; margin:0 auto; padding:2rem 1.25rem; }
+    h1 { font-size:1.6rem; } h2 { font-size:1.1rem; margin-top:1.75rem; color:var(--accent); }
+    table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+    th, td { text-align:left; vertical-align:top; padding:0.4rem 0.5rem; border-bottom:1px solid var(--rule); }
+    th { font-family:system-ui,sans-serif; font-size:0.75rem; text-transform:uppercase; color:var(--muted); }
+    @media print { :root { --bg:#fff; --text:#000; --accent:#000; } a::after { content:" (" attr(href) ")"; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>. Token numbers are assumed examples.</p>
+
+  <h2>Terms</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Token</td><td>A small piece of text. About 3/4 of an English word.</td></tr>
+    <tr><td>Context window</td><td>All text the model can use in one call, input and output together.</td></tr>
+    <tr><td>History</td><td>Everything the program resends each call: rules, tools, question, earlier requests and results.</td></tr>
+    <tr><td>Context rot</td><td>More tokens in context lowers recall and accuracy.</td></tr>
+    <tr><td>Compaction</td><td>Summarise the history, then start from the summary.</td></tr>
+    <tr><td>Clearing</td><td>Drop old tool results, keep the rest.</td></tr>
+    <tr><td>Notes (memory)</td><td>Facts saved outside the window and loaded back later.</td></tr>
+    <tr><td>Chunk, embedding</td><td>A short piece of a document; a list of numbers for its meaning.</td></tr>
+    <tr><td>Up-front / just-in-time</td><td>Fetch text before the model starts / when the model asks.</td></tr>
+  </table>
+
+  <h2>Cost rule</h2>
+  <p>Input of call <em>n</em> = fixed part + question + all earlier results. Add the inputs of all calls. Example: 2,100 + 3,600 + 5,100 + 6,600 + 8,100 = 25,500 tokens for 5 calls.</p>
+
+  <h2>Three design questions</h2>
+  <table>
+    <tr><th>Question</th><th>Default for the makerspace assistant</th></tr>
+    <tr><td>What stays in context?</td><td>Rules, tools, question, this student's note, recent results. Clear old results.</td></tr>
+    <tr><td>What is saved?</td><td>Bookings and training status, with dates. Not manual text, not answer wording.</td></tr>
+    <tr><td>How is a page found?</td><td>Embedding search over chunks, top three. Common text up front, the rest on demand.</td></tr>
+  </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between calls or sessions. It sees only the context the program sends, and a new session starts empty. Picking a, c or d shows the belief that the model remembers users."
+    },
+    {
+      "id": "q2",
+      "answer": 4000,
+      "tolerance": 0,
+      "rationale": "The result arrives after call 1, so calls 2, 3, 4 and 5 each send it again: 4 x 1,000 = 4,000 tokens. An answer of 5000 counts call 1, which came before the result existed. An answer of 1000 treats it as paid once."
+    },
+    {
+      "id": "q3",
+      "answer": "You pay for the whole manual at every step, and accuracy and recall can fall as the context fills (context rot).",
+      "accepted": [
+        "cost: the whole manual is sent and paid for at every step",
+        "context rot: a full context makes the model recall details less well",
+        "it costs too much because the manual is sent again at every step",
+        "more context is not automatically better because recall drops as it grows"
+      ],
+      "rationale": "Either reason is correct: the whole manual is sent and billed at every step, or a larger context lowers recall accuracy. A bigger window only raises the limit; it does not remove cost or context rot."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Retrieval decides which text enters the context. If it returns the wrong pages, the model answers from them, because it has no other source. Nothing in a simple loop checks the pages automatically, so retrieval must be tested with real questions."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "The model keeps nothing itself. The program must read the note and put it into the context that is sent to the model. Notes are not stored in the model's weights, and a note sent after the final answer comes too late."
+    }
+  ]
+}

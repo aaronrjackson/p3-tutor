@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="10">
+  <meta name="p3-objective" content="O3">
+  <title>Context and memory: what the assistant keeps, saves and fetches</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+
+<header>
+<div class="kicker">Lesson 1 &middot; 10 minutes</div>
+<h1>Context and memory: what the assistant keeps, saves and fetches</h1>
+<p class="lead">By the end of this lesson you can decide, for one student request, what stays in context, what is saved between sessions, and how the assistant finds one manual page.</p>
+<div class="meta"><span>Objective O3: context and memory in an agent</span><span>About 10 minutes</span></div>
+<div class="box mission"><span class="label">Why this matters for you</span>
+<p>The makerspace assistant must answer from long manuals and remember each student's training status. It must also stay inside a small budget. All three depend on what you put in context.</p></div>
+</header>
+
+<section id="warm-up">
+<h2>Warm-up <span class="section-time">1 min</span></h2>
+<div class="check"><span class="label">Recall</span>
+<p>Name the beats of the agent loop. Then say what the model knows when it starts a step.</p>
+<details><summary>Check your answer</summary>
+<p>The model asks for an action. The program runs it. The result goes back to the model. This repeats until a final answer or a limit. The model knows only its training and the text it is given. Today's lesson is about that given text.</p></details></div>
+</section>
+
+<section id="s1">
+<h2>The context window and what is kept between steps <span class="section-time">3 min</span></h2>
+<p>A <dfn>token</dfn> is a small chunk of text, often a short word or part of a word. The <dfn>context window</dfn> is the most tokens the model can hold in one call, the text it reads and the text it writes. It holds the instructions, the tool list, the whole conversation and all tool results (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude docs</a>).</p>
+<p>The model keeps nothing between calls. At every step the program sends the whole history again. You pay for every token sent and every token written.</p>
+<p><strong>Example.</strong> Think of a friend on the phone who forgets everything each time you pause. To get help, you read the whole call from the start after each pause. The friend is the model. Each pause is one model call. Reading from the start is resending the history. The friend's limit on call length is the window. The analogy stops here: a real friend remembers, and the model does not.</p>
+<p>Now the assistant. "Is the laser cutter free on Friday?" takes 5 model calls. Each step adds about 1,000 tokens. The calls send 1k, 2k, 3k, 4k and 5k tokens. The total is 15k, not 5k.</p>
+<figure>
+<svg viewBox="0 0 640 260" role="img" aria-labelledby="fig1-title">
+<title id="fig1-title">Five model calls; each call sends a taller stack of tokens than the one before</title>
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="40" y="200" width="80" height="40"/>
+<rect x="150" y="160" width="80" height="80"/>
+<rect x="260" y="120" width="80" height="120"/>
+<rect x="370" y="80" width="80" height="160"/>
+<rect x="480" y="40" width="80" height="200" style="stroke: var(--accent)"/>
+</g>
+<g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+<text x="80" y="258">Call 1</text><text x="190" y="258">Call 2</text><text x="300" y="258">Call 3</text><text x="410" y="258">Call 4</text><text x="520" y="258">Call 5</text>
+<text x="80" y="190">1k</text><text x="190" y="150">2k</text><text x="300" y="110">3k</text><text x="410" y="70">4k</text><text x="520" y="30">5k</text>
+</g>
+</svg>
+<figcaption>Figure 1. Each call carries all earlier steps. Total tokens sent: 1k + 2k + 3k + 4k + 5k = 15k.</figcaption></figure>
+<p><strong>Nuances</strong></p>
+<ul>
+<li>Nuance 1: the program keeps the history, not the model. It is often a Python list that grows.</li>
+<li>Nuance 2: without caching, cost grows faster than the step count, because each call resends all earlier steps. Some providers charge less for a history that repeats, so check the price list.</li>
+<li>Nuance 3: a long tool result, such as a whole manual, fills the window fast. When the history nears the limit, the program must cut or summarize old steps.</li>
+</ul>
+<div class="check" data-check><span class="label">Check yourself</span>
+<p>After step 4 of a request, what text does the model read for step 4?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="Tempting, but the model keeps nothing. The program must send the earlier steps too.">Only the result from step 3</button></li>
+<li><button type="button" data-correct="true" data-why="The program resends the whole history on every call.">The question and all earlier steps</button></li>
+<li><button type="button" data-correct="false" data-why="Training is always there, but the model also reads the history it is given.">Only its training from before</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>The second option. The program resends the question and all earlier steps on every call. The model keeps nothing between calls.</p></details></div>
+</section>
+
+<section id="s2">
+<h2>What outlives the window: notes and retrieval <span class="section-time">3 min</span></h2>
+<p>A <dfn>session</dfn> is one conversation, from the student's first message until they leave. A new session starts with no earlier chat in the window, only the instructions and tool list. So anything needed later must be written outside the window, and fetched back when needed. Anthropic describes both: agents that write notes outside the context window and read them back later, and agents that fetch data just in time instead of loading everything first (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic</a>).</p>
+<p>Two terms. <dfn>Notes</dfn> are short records the program saves, such as a row in a database. <dfn>Retrieval</dfn> is fetching a piece of saved text into the window.</p>
+<p><strong>Example.</strong> A cook has a one-page recipe card, a 300-page cookbook shelf and a sticky note on the fridge. The card is the window. The shelf is the machine manuals. The book index is the search tool. The page the cook opens is the retrieved passage. The sticky note "Sam: passed laser safety, May 3" is the saved note. The analogy stops here: the cook sees the whole index, but the model sees only what the search tool returns.</p>
+<p>In the assistant: Sam starts a session. The program reads Sam's row and puts one line in context: "Sam: laser training passed." Sam asks, "What focus setting for 3 mm acrylic?" The model calls a search tool with a short query. The tool returns the top three manual passages. Only those enter the window.</p>
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-labelledby="fig2-title">
+<title id="fig2-title">Three stores outside the context window; arrows copy text into it</title>
+<defs><marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="20" y="30" width="190" height="50" rx="8"/>
+<rect x="20" y="125" width="190" height="50" rx="8"/>
+<rect x="20" y="220" width="190" height="50" rx="8"/>
+<rect x="430" y="30" width="190" height="240" rx="8" style="stroke: var(--accent)"/>
+<line x1="210" y1="55" x2="426" y2="55" marker-end="url(#arrow2)"/>
+<line x1="210" y1="150" x2="426" y2="150" marker-end="url(#arrow2)"/>
+<line x1="210" y1="245" x2="426" y2="245" marker-end="url(#arrow2)"/>
+</g>
+<g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+<text x="115" y="61">Training database</text><text x="115" y="156">Notes file</text><text x="115" y="251">Manual index</text>
+<text x="525" y="157" style="fill: var(--accent)">Context window</text>
+<text x="318" y="44">at session start</text><text x="318" y="139">at session start</text><text x="318" y="234">fetched when needed</text>
+</g>
+</svg>
+<figcaption>Figure 2. The window stays small and the stores are large. Arrows show what is copied in, and when.</figcaption></figure>
+<p><strong>Nuances</strong></p>
+<ul>
+<li>Nuance 1: nothing survives a session unless the program saves it.</li>
+<li>Nuance 2: save facts that matter later, in short plain lines. Do not save the whole chat.</li>
+<li>Nuance 3: retrieval returns a few passages, not the manual. This keeps the window small and the cost low. A weak query fetches the wrong page.</li>
+</ul>
+<div class="check" data-check><span class="label">Check yourself</span>
+<p>Next week the assistant must know that Sam passed laser training. Where does that fact live?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="The model keeps nothing between sessions, so it cannot hold this fact.">In the model's own memory</button></li>
+<li><button type="button" data-correct="false" data-why="That window is gone. A new session starts with no earlier chat.">In last session's window</button></li>
+<li><button type="button" data-correct="true" data-why="The program saves the fact and loads one line at the start of the next session.">In a database the program reads</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details><summary>Show the answer</summary><p>The third option. The program saves the fact in a database and loads one line at the start of the next session.</p></details></div>
+</section>
+
+<section id="misconceptions">
+<h2>Three common mix-ups <span class="section-time">1 min</span></h2>
+<div class="box misconception"><span class="label">Mix-up 1</span><p>"The model remembers last week's chat." Chat apps make it seem so. In fact the app reloads old text and sends it again. The model keeps nothing.</p></div>
+<div class="box misconception"><span class="label">Mix-up 2</span><p>"A bigger window removes the need for retrieval." More room seems like more memory. But every call resends all of it, and without caching you pay for all of it. Anthropic also treats context as a limited resource with diminishing returns (<a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic</a>).</p></div>
+<div class="box misconception"><span class="label">Mix-up 3</span><p>"Saving a note means the model learns." Saving a note changes the text the program loads next time. It does not change the model.</p></div>
+</section>
+
+<section id="practice">
+<h2>Worked example and practice <span class="section-time">3 min</span></h2>
+<div class="box worked"><span class="label">Worked example</span>
+<p>Request: "Book the 3D printer for tomorrow at 2 pm, and tell me the nozzle temperature for PETG."</p>
+<ol>
+<li>In context at the start: the request, the tool list, and one loaded line, "Sam: 3D printer training passed." This is a short line, not a whole record.</li>
+<li>Booking call: the calendar result goes into the history. Keep it short: only the free slots.</li>
+<li>Manual question: the model calls the search tool with a short query. Three passages come back. Only those enter the window.</li>
+<li>At the end the program saves nothing new about the booking, because the calendar already holds it. It might save a preference the calendar lacks, such as "Sam prefers afternoon slots."</li>
+</ol>
+<p>Each model call resends the history, so the total tokens sent grow faster than the number of calls.</p></div>
+<div class="check"><span class="label">Your turn</span>
+<p>Request: "Am I cleared for the band saw, and what blade speed does the manual give for aluminum?" Step 1 is given: the program loads "Sam: band saw training passed." Now do steps 2 to 4 yourself. Name the tool call that finds the manual page. Say what enters the window. Say what, if anything, the program saves at the end.</p>
+<details><summary>Show a solution</summary>
+<p>Step 2: the model calls the search tool with a short query, such as "band saw blade speed aluminum". Step 3: the top three passages enter the window, not the whole manual. Step 4: the program saves nothing new. The training status is already stored, and nothing else matters next time. Save only what matters next time.</p></details></div>
+</section>
+
+<section id="summary">
+<h2>Summary <span class="section-time">1 min</span></h2>
+<div class="box summary">
+<ul>
+<li>The model keeps nothing. The program resends the whole history each call, so cost grows.</li>
+<li>The context window limits how much text the model can hold in one call.</li>
+<li>Save facts that matter later in a database or notes. A new session starts with no earlier chat.</li>
+<li>Fetch manual pages just in time with a search tool.</li>
+</ul>
+<p><strong>Say it in your own words:</strong> explain to a teammate why the assistant forgets Sam unless the program saves a note.</p></div>
+</section>
+
+<section id="further" class="go-further">
+<h2>Go further</h2>
+<p><strong>Read next:</strong> <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>, Anthropic's guide to keeping context small, using notes and fetching data just in time.</p>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>: the official definition and how the window fills.</li>
+</ul>
+</section>
+
+</main>
+<script src="../assets/lesson.js"></script>
+</body>
+</html>

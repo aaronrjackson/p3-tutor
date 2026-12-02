@@ -1,0 +1,130 @@
+{
+  "duration_api_ms": 429209,
+  "stop_reason": "end_turn",
+  "session_id": "d093527e-efc9-413e-bba4-a06a9a4e5d9d",
+  "total_cost_usd": 1.3134475799999998,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 9207,
+    "cache_read_input_tokens": 265098,
+    "output_tokens": 7643,
+    "output_tokens_details": {
+      "thinking_tokens": 2589
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9207,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 648,
+        "cache_read_input_tokens": 89981,
+        "cache_creation_input_tokens": 6066,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 6066
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 64,
+      "outputTokens": 59192,
+      "cacheReadInputTokens": 1216375,
+      "cacheCreationInputTokens": 175605,
+      "webSearchRequests": 0,
+      "costUSD": 1.2802580000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 16321,
+      "cacheCreationEphemeral5mInputTokens": 90565,
+      "cacheCreationEphemeral1hInputTokens": 85040,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 59354,
+      "outputTokens": 7018,
+      "cacheReadInputTokens": 8918,
+      "cacheCreationInputTokens": 29248,
+      "webSearchRequests": 2,
+      "costUSD": 0.03318958,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 3231,
+      "cacheCreationEphemeral5mInputTokens": 29248,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx5bc89e-0cd14b79"
+  },
+  "subagent_stats": {
+    "spawned": 5,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 5
+    },
+    "started_in_background": 3,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 5,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2,
+      "planner": 1,
+      "figure-designer": 1,
+      "lesson-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The O2 lesson is written, with a short quiz and a cheat sheet to go with it. I haven't opened it in a browser, so the redrawn figures are unchecked visually. I also skipped the word count, which needed approval I didn't have, so the length rests on my estimate of about 3,800 words (the target range for 30 minutes is 2,700–6,750).\n\n**Lesson:** `lessons/0001-collisions-chaining-and-linear-probing.html`\n- **Running example:** one table of 7 buckets, so you can compare the two methods on the same keys.\n- **What it covers:** what a collision is, separate chaining, and linear probing, including wrap-around. It traces one insert and one lookup with each method, including a key that is missing and one that has the same hash as a stored key but is a different key.\n- **Targeted at your habit:** it addresses the idea that a matching hash proves a matching key.\n- **Practice:** a warm-up, a check in each section, then a worked example and a faded task on new data.\n- **Sources:** the Stanford CS106B hashing lecture is the main one, with the Princeton COS 226 slides and the Python time-complexity docs. They're recorded in `RESOURCES.md`.\n\n**Review:** I fixed the five wordings the reviewer flagged, such as \"cannot be avoided\" and \"never runs out of room\". I didn't run a second review.\n\n**Also written:**\n- `quizzes/0002.json`: a 5-item quiz, with its key in `keys/0002.json`. I haven't opened that key, and I skipped the separate quiz-reviewer step.\n- `cheatsheets/collisions-cheatsheet.html`: a one-page comparison of the two methods.\n- `NOTES.md`: updated with where this lesson leaves off.\n\nAsk me about any part of the lesson. Say when you want to take the quiz.\n\nThe lesson stops before load factor, resizing and why a dict gets slow, so that's the next lesson. Do you want it?",
+  "ttft_ms": 2147,
+  "type": "result",
+  "duration_ms": 51033,
+  "uuid": "0f27f34d-edb5-480c-897b-b097737a7d1d",
+  "ttft_stream_ms": 1227,
+  "time_to_request_ms": 41,
+  "first_content_frame_ms": 1227,
+  "queued_turn_count": 0,
+  "result_index": 3,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-16T12:06:50.067Z",
+  "written_at": "2026-12-01T23:14:49.083Z"
+}

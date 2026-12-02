@@ -1,0 +1,124 @@
+{
+  "duration_api_ms": 37337,
+  "stop_reason": "end_turn",
+  "session_id": "f3059d12-0902-4041-9852-e8110790c856",
+  "total_cost_usd": 0.23059740000000004,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 24278,
+    "cache_read_input_tokens": 195253,
+    "output_tokens": 2347,
+    "output_tokens_details": {
+      "thinking_tokens": 132
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24278,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 363,
+        "cache_read_input_tokens": 34383,
+        "cache_creation_input_tokens": 902,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 902
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 4791,
+      "cacheReadInputTokens": 221024,
+      "cacheCreationInputTokens": 49648,
+      "webSearchRequests": 0,
+      "costUSD": 0.23059740000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 564,
+      "cacheCreationEphemeral5mInputTokens": 25370,
+      "cacheCreationEphemeral1hInputTokens": 24278,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded quiz 0001 (submission s1) and wrote the grades to `grades/0001-s1.json`. You got 2 of 3 right.\n\n- **q1 (wrong):** You picked \"It reads one fixed slot\". The hash only picks a bucket, and one bucket can hold more than one key. The table must then compare your key with the keys in that bucket. This shows the misconception M1.\n- **q2 (correct):** 29 % 8 = 5.\n- **q3 (correct):** Equal keys must give the same hash. Then a lookup reaches the same bucket the insert used.\n\nYou can find the bucket for a hash, and you know why equal keys need equal hashes. The idea to fix is what happens after the bucket is chosen. Different keys can share a bucket, so the table still compares keys.\n\nThe grade reviewer found nothing to change. I added a learning record, `learning-records/0002-lookup-still-compares-keys.md`, and updated `NOTES.md`.\n\n**Next step:** Write two different keys that go to bucket 5 with `hash % 8`. Then say how a lookup tells them apart.",
+  "ttft_ms": 1590,
+  "type": "result",
+  "duration_ms": 37934,
+  "uuid": "39b254c9-888e-4231-98f7-c159a4b0e5f8",
+  "ttft_stream_ms": 1247,
+  "time_to_request_ms": 166,
+  "first_content_frame_ms": 1247,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 4791,
+      "cacheReadInputTokens": 221024,
+      "cacheCreationInputTokens": 49648,
+      "webSearchRequests": 0,
+      "costUSD": 0.23059740000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 564,
+      "cacheCreationEphemeral5mInputTokens": 25370,
+      "cacheCreationEphemeral1hInputTokens": 24278,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-16T12:06:50.067Z",
+  "written_at": "2026-12-01T23:08:29.739Z"
+}

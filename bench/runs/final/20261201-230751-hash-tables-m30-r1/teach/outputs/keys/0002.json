@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 3,
+      "tolerance": 0,
+      "rationale": "14 mod 8 = 6, 21 mod 8 = 5, 30 mod 8 = 6, 38 mod 8 = 6. Three keys (ant, cow, doe) share bucket 6."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "A chain lookup walks the whole chain and compares keys. None matches eel, so it is missing. Returning doe treats a full bucket as a match; reporting missing at once skips the chain; chaining never moves to another bucket."
+    },
+    {
+      "id": "q3",
+      "answer": 0,
+      "tolerance": 0,
+      "rationale": "Ant 14 mod 8 = 6 takes slot 6. Bee 21 mod 8 = 5 takes slot 5. Cow 30 mod 8 = 6 is taken, so slot 7. Doe 38 mod 8 = 6 is taken, slot 7 is taken, so it wraps to slot 0."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "A lookup stops at the first empty slot. Slot 7 is now empty, so the search for doe ends there and misses doe in slot 0. This is why a removed slot needs a mark such as a dirty flag."
+    },
+    {
+      "id": "q5",
+      "answer": "Different keys can have the same hash, so equal hashes do not prove equal keys.",
+      "accepted": [
+        "different keys can have the same hash",
+        "equal hashes do not mean equal keys",
+        "two different keys can share a hash",
+        "a matching hash does not prove a matching key",
+        "same hash does not mean same key"
+      ],
+      "rationale": "Equal keys give equal hashes, but not the other way round. A wrong answer such as 'the hash might have changed' or 'to be safe' without this reason does not show it."
+    }
+  ]
+}

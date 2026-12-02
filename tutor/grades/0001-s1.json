@@ -6,32 +6,32 @@
       "id": "q1",
       "verdict": "correct",
       "misconception": null,
-      "feedback": "Correct. You put the bigger one, 남동생은, first as the topic. You gave 보다 to the weaker side, 저보다. The swapped sentence in option a is the usual trap, and you avoided it."
+      "feedback": "Correct. You followed the perturb probe step by step: slot 6 is taken, slot 7 is taken, then (5*7 + 1) & 7 = 4. Plain linear probing would stop at a different slot, so your trace shows you do not use that model."
     },
     {
       "id": "q2",
       "verdict": "correct",
       "misconception": null,
-      "feedback": "Correct. 제일 picks the top of a group, so the sentence needs no second noun and no 보다. Option a has only 더, so it means just \"faster\"."
+      "feedback": "Correct. Iteration walks the entries array, which only grows at the end. A re-added 'a' is a new entry after 'b', not the old position."
     },
     {
       "id": "q3",
-      "verdict": "correct",
+      "verdict": "partial",
       "misconception": null,
-      "feedback": "Correct. You read 너는 as the topic and 지수보다 as \"than Jisu\". You kept the sides in the right order."
+      "feedback": "Your answer of 64 is right, and you are right that all 21 usable entries are full so the insert must resize. Your reason is off: you used 3 * 22. CPython resizes before it adds the new key, so it uses the 21 keys already in the dict: 3 * 21 = 63, and the next power of 2 is 64. Also, the two counts do not give the same result: 3 * 22 = 66, which rounds up to 128, not 64. So your stated method gives the wrong size, and only the count of 21 gives 64."
     },
     {
       "id": "q4",
       "verdict": "correct",
       "misconception": null,
-      "feedback": "Correct. 보다 attaches straight to the end of the noun, as in 너보다."
+      "feedback": "Correct. Deletes do not give back usable entries, so the insert resizes. With 2 live keys the new size is 8 and the dead entries go away. This is the point that stops the idea that a delete frees room at once."
     },
     {
       "id": "q5",
       "verdict": "correct",
       "misconception": null,
-      "feedback": "Correct. The topic, 지수는, has more. The word with 보다, 저보다, has less. You read the direction right."
+      "feedback": "Correct. The random salt stops an attacker from predicting hashes, so crafted keys cannot all collide. The salt does not hide the data."
     }
   ],
-  "summary": "You scored 5 of 5. You can build and read comparatives with 보다 and 더. You can also choose 제일 for a superlative. This quiz tested recognition. Next, produce sentences yourself. Write three Korean sentences from memory: one with 보다, one with 덜, one with 가장. Then ask me to check them."
+  "summary": "You can trace the perturb probe, you know that dict order follows the entries array, and you know that deletes do not free usable room. One thing to fix: the resize size uses the keys already in the dict, before the new key goes in. For q3 that is 3 * 21 = 63, which gives 64. Your 3 * 22 = 66 would give 128. Reread the resize section of the lesson and write the key count you use before you compute the new size."
 }

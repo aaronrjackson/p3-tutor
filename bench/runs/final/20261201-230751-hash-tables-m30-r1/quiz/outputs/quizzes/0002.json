@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "The cost of hash table operations",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A table has 8 buckets and stores 6 keys. What is its load factor? Give a decimal."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Why does a hash table resize when its load factor gets high?",
+      "options": [
+        {"id": "a", "text": "Resizing lowers the load factor, so hashing needs fewer steps per key"},
+        {"id": "b", "text": "Buckets then hold more keys, so each lookup compares against more keys"},
+        {"id": "c", "text": "A full table has no free buckets, so new keys overwrite old ones"},
+        {"id": "d", "text": "Equal keys start giving different hashes once the table is nearly full"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A table with 10 keys grows from 16 buckets to 32 buckets. For how many keys must the table compute a bucket index again?",
+      "unit": "keys"
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Resizing builds a bigger bucket array. Why can't it copy each key to the same bucket index in the new array?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A table keeps its load factor under a fixed limit, and its hash spreads keys evenly. Why is a lookup O(1) on average?",
+      "options": [
+        {"id": "a", "text": "The hash picks the bucket, and a matching hash proves the key matches"},
+        {"id": "b", "text": "Resizing keeps most buckets empty, so each lookup meets no other keys"},
+        {"id": "c", "text": "Keys sit in sorted order, so a lookup finds its key by halving"},
+        {"id": "d", "text": "Each bucket holds only a few keys, so few comparisons are needed"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A table's hash returns only 0 or 1 for every key. With n stored keys, how long does one lookup take on average?",
+      "options": [
+        {"id": "a", "text": "O(1), because a matching hash proves the key without comparing"},
+        {"id": "b", "text": "O(log n), because the keys in the crowded bucket are kept ordered"},
+        {"id": "c", "text": "O(n), because each bucket holds about n/2 keys, compared in turn"},
+        {"id": "d", "text": "O(n log n), because the crowded bucket must be sorted first"}
+      ]
+    }
+  ]
+}

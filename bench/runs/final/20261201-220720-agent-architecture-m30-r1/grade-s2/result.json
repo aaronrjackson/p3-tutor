@@ -1,0 +1,112 @@
+{
+  "duration_api_ms": 54513,
+  "stop_reason": "end_turn",
+  "session_id": "6ed10e72-3051-44f0-bbc9-1f7086f5c1ef",
+  "total_cost_usd": 0.2825109,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 3570,
+    "cache_read_input_tokens": 105003,
+    "output_tokens": 1569,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3570,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 422,
+        "cache_read_input_tokens": 36151,
+        "cache_creation_input_tokens": 1314,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1314
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 36,
+      "outputTokens": 6509,
+      "cacheReadInputTokens": 298169,
+      "cacheCreationInputTokens": 59138,
+      "webSearchRequests": 0,
+      "costUSD": 0.2825109,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 901,
+      "cacheCreationEphemeral5mInputTokens": 32680,
+      "cacheCreationEphemeral1hInputTokens": 26458,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx58zqzt-901d1ac8"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded `submissions/s2.json` for quiz 0001. You got 3 correct, 2 partial and 1 wrong. The grades are in `grades/0001-s2.json`.\n\n- **q1, q2, q5 (correct):** You know the loop is what makes a system an agent. The model only requests a tool, and the program runs it. The result goes back in as the next input.\n- **q3 (wrong):** You chose \"left to run longer, it will eventually fix the bug\". A stuck agent gets the same failing result each step, so more steps add nothing. The loop needs a stopping condition, such as a step limit.\n- **q4 (partial):** Your number, 4, is right. Your reason is wrong: the model never runs a tool. It only requests one, and the program runs it.\n- **q6 (partial):** The tool name is part of what the model sees, but the model also reads each tool's description and parameters. It picks the tool whose description fits the request.\n\n**Next step:** Write one tool description for `check_calendar`, with its name, purpose and parameters. Then add a stopping condition to the loop that uses it.\n\nI also wrote `learning-records/0003-quiz-0001-spaced-recall.md` and updated `NOTES.md`. In `NOTES.md`, `s1` is still marked as not graded.",
+  "ttft_ms": 1260,
+  "type": "result",
+  "duration_ms": 11596,
+  "uuid": "6e43d62c-26a5-40e1-9aa6-089a9bb5de0b",
+  "ttft_stream_ms": 930,
+  "time_to_request_ms": 13,
+  "first_content_frame_ms": 930,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-16T12:06:50.067Z",
+  "written_at": "2026-12-01T22:08:12.899Z"
+}

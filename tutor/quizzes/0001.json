@@ -1,52 +1,56 @@
 {
   "id": "0001",
   "objective": "O1",
-  "title": "Korean comparatives and superlatives",
+  "title": "How a CPython dict works",
   "items": [
     {
       "id": "q1",
-      "type": "mcq",
+      "type": "numeric",
       "objective": "O1",
-      "stem": "Which Korean sentence means \"My younger brother is bigger than I am\"? Words: 저 = I, 남동생 = younger brother, 커요 = is big, 보다 = than, 더 = more.",
-      "options": [
-        {"id": "a", "text": "저는 남동생보다 더 커요"},
-        {"id": "b", "text": "남동생은 저보다 더 커요"},
-        {"id": "c", "text": "남동생은 보다 저 커요"},
-        {"id": "d", "text": "남동생은 저보다 가장 커요"}
-      ]
+      "stem": "An empty CPython dict has 8 slots (mask 7). You insert the ints 6, 14 and 22, in that order. A small int hashes to itself. In which slot does 22 land? Give the slot number from 0 to 7.",
+      "unit": "slot"
     },
     {
       "id": "q2",
       "type": "mcq",
       "objective": "O1",
-      "stem": "Which Korean sentence means \"My older brother is the fastest\"? Words: 형 = older brother, 빨라요 = is fast, 더 = more, 제일 = the most, 보다 = than.",
+      "stem": "In Python 3.12 you run: d = {}; d['c'] = 1; d['a'] = 2; d['b'] = 3; del d['a']; d['a'] = 4. What does list(d) return?",
       "options": [
-        {"id": "a", "text": "형은 더 빨라요"},
-        {"id": "b", "text": "형보다 제일 빨라요"},
-        {"id": "c", "text": "형은 제일 빨라요"}
+        {"id": "a", "text": "['a', 'b', 'c']"},
+        {"id": "b", "text": "['c', 'a', 'b']"},
+        {"id": "c", "text": "['c', 'b', 'a']"},
+        {"id": "d", "text": "['b', 'c', 'a']"}
       ]
     },
     {
       "id": "q3",
-      "type": "short",
+      "type": "numeric",
       "objective": "O1",
-      "stem": "Translate into English: 너는 지수보다 더 빨라요. Words: 너 = you, 지수 = Jisu (a name), 빨라요 = is fast."
+      "stem": "A CPython dict has a 32-slot table and holds 21 keys. It has had no deletes. You insert one more new key. How many slots does the table have after this insert?",
+      "unit": "slots"
     },
     {
       "id": "q4",
-      "type": "short",
+      "type": "mcq",
       "objective": "O1",
-      "stem": "Fill the blank with one Korean word that means \"than\": 저는 너___ 더 커요."
+      "stem": "A CPython dict has an 8-slot table and holds 5 keys, with no deletes so far. You delete 3 of the keys, then insert 1 new key. What does CPython do on that insert?",
+      "options": [
+        {"id": "a", "text": "It reuses a freed entry slot"},
+        {"id": "b", "text": "It rebuilds at 8 slots again"},
+        {"id": "c", "text": "It grows to a 16-slot table"},
+        {"id": "d", "text": "It shrinks to a 4-slot table"}
+      ]
     },
     {
       "id": "q5",
       "type": "mcq",
       "objective": "O1",
-      "stem": "In the sentence 지수는 저보다 더 예뻐요, who is prettier? Words: 지수 = Jisu, 저 = I (the speaker), 예뻐요 = is pretty, 보다 = than, 더 = more.",
+      "stem": "Why does CPython salt the hashes of str and bytes objects with a random value in each process?",
       "options": [
-        {"id": "a", "text": "Jisu is."},
-        {"id": "b", "text": "I am."},
-        {"id": "c", "text": "Both are."}
+        {"id": "a", "text": "To keep the hashed strings secret from readers"},
+        {"id": "b", "text": "To make dict order change on every run"},
+        {"id": "c", "text": "To spread consecutive ints across the table slots"},
+        {"id": "d", "text": "To stop crafted keys that all collide together"}
       ]
     }
   ]

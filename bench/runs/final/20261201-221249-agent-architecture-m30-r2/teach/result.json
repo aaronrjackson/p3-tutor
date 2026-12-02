@@ -1,0 +1,158 @@
+{
+  "duration_api_ms": 401684,
+  "stop_reason": "end_turn",
+  "session_id": "4683df19-1aa7-4aac-a93a-b519d7d631b3",
+  "total_cost_usd": 1.1795455750000001,
+  "usage": {
+    "input_tokens": 28,
+    "cache_creation_input_tokens": 81928,
+    "cache_read_input_tokens": 788361,
+    "output_tokens": 23920,
+    "output_tokens_details": {
+      "thinking_tokens": 1631
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 81928,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 608,
+        "cache_read_input_tokens": 89548,
+        "cache_creation_input_tokens": 3387,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3387
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 50,
+      "outputTokens": 51057,
+      "cacheReadInputTokens": 923699,
+      "cacheCreationInputTokens": 159995,
+      "webSearchRequests": 0,
+      "costUSD": 1.1259194,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12718,
+      "cacheCreationEphemeral5mInputTokens": 78067,
+      "cacheCreationEphemeral1hInputTokens": 81928,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 55750,
+      "outputTokens": 8766,
+      "cacheReadInputTokens": 14530,
+      "cacheCreationInputTokens": 28183,
+      "webSearchRequests": 4,
+      "costUSD": 0.05362617499999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1918,
+      "cacheCreationEphemeral5mInputTokens": 28183,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 6,
+    "requested": {
+      "background": 0,
+      "foreground": 6,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 6,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 3,
+      "planner": 1,
+      "figure-designer": 1,
+      "lesson-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 35,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The 30-minute lesson on O3 is written: `lessons/0001-context-and-memory.html`. I haven't opened it in a browser or run any check on it.\n\nIt follows your order: motivation, definition, examples, then nuances. It covers four ideas:\n- **Context window:** how it grows at every step, what that costs, and what context rot is.\n- **Steps and sessions:** what the program keeps between steps, and what has to be saved between sessions.\n- **Notes as memory:** a student's training status saved as a JSON record.\n- **Retrieval:** chunks, keyword search, search by meaning and hybrid search, for finding the right page in a long manual.\n\nIt also has five common mix-ups. A worked example with Maya's laser-cutter request uses a three-step method: what goes in context, what is saved as notes, what is retrieved. Then you get a faded task with Sam's vinyl-cutter request. It cites Anthropic's context-engineering article (the primary source), the Claude context-window docs and the Contextual Retrieval post. I added those three to `RESOURCES.md`.\n\nThe lesson reviewer found five problems. I fixed each with a small edit: overbroad cost, \"program writes notes\" and \"model never runs a tool\" claims, and several undefined terms.\n\nTwo things to check:\n- **Figure numbers:** the token split inside Figure 1 is invented. It adds up to the lesson's round step totals of 800, 1,000, 3,500 and 3,700.\n- **Community link:** the only community link is a directory page about r/LLMDevs (thehiveindex.com), not Reddit itself. I never saw a Reddit URL in my searches.\n\nQuiz 0002 (five items) and its key are ready when you are. Ask me anything about the lesson.\n\nI also added a note to `NOTES.md` that the lesson and quiz are written but not yet taken.",
+  "ttft_ms": 1837,
+  "type": "result",
+  "duration_ms": 377725,
+  "uuid": "026b3e1b-c865-4b71-b0ae-4d3e9bdc365b",
+  "ttft_stream_ms": 1534,
+  "time_to_request_ms": 78,
+  "first_content_frame_ms": 1534,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 50,
+      "outputTokens": 51057,
+      "cacheReadInputTokens": 923699,
+      "cacheCreationInputTokens": 159995,
+      "webSearchRequests": 0,
+      "costUSD": 1.1259194,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12718,
+      "cacheCreationEphemeral5mInputTokens": 78067,
+      "cacheCreationEphemeral1hInputTokens": 81928,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 55750,
+      "outputTokens": 8766,
+      "cacheReadInputTokens": 14530,
+      "cacheCreationInputTokens": 28183,
+      "webSearchRequests": 4,
+      "costUSD": 0.05362617499999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1918,
+      "cacheCreationEphemeral5mInputTokens": 28183,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-16T12:06:50.067Z",
+  "written_at": "2026-12-01T22:19:07.409Z"
+}

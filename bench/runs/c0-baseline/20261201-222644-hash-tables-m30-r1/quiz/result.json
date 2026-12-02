@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 36317,
+  "stop_reason": "end_turn",
+  "session_id": "58b6964c-6752-4adc-b03b-749cc79be2f8",
+  "total_cost_usd": 0.17478169999999998,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 28264,
+    "cache_read_input_tokens": 142057,
+    "output_tokens": 4750,
+    "output_tokens_details": {
+      "thinking_tokens": 1344
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28264,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 433,
+        "cache_read_input_tokens": 39020,
+        "cache_creation_input_tokens": 251,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 251
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 4750,
+      "cacheReadInputTokens": 142057,
+      "cacheCreationInputTokens": 28264,
+      "webSearchRequests": 0,
+      "costUSD": 0.17478169999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1344,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28264,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 on O3 is written to `quizzes/0002.json`, with its key in `keys/0002.json`. It has six items:\n\n- q1 asks the learner to compute a load factor.\n- q2 asks what the load factor means.\n- q3 asks why resizing recomputes every key's bucket.\n- q4 asks what a resizing insert costs and why the average insert stays cheap.\n- q5 asks, in one sentence, why a lookup can be O(n) in the worst case.\n- q6 is a stretch item: a table with a low load factor and one crowded bucket.\n\nThere is no O3 lesson yet, so this quiz is ahead of the lessons. It checks the objective's wording directly, and I didn't search for or cite a source. The answers rest on standard hash-table behaviour, so check them before you rely on them.\n\nThe key reuses M1 and M2 where they apply. I added M3 to M8 for new misconceptions, such as treating the load factor as the share of empty buckets, or thinking resizing only adds buckets. These aren't defined anywhere else in the workspace yet. I haven't written `NOTES.md` entries for them.\n\nI answered each item from its stem alone and each had one clear answer. I didn't run any script checks on the JSON.\n\nWould you like an O3 lesson before the learner takes this quiz?",
+  "ttft_ms": 1564,
+  "type": "result",
+  "duration_ms": 36638,
+  "uuid": "7ba9be84-bd59-4b26-9ea5-ac126dff2622",
+  "ttft_stream_ms": 1268,
+  "time_to_request_ms": 157,
+  "first_content_frame_ms": 1269,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 4750,
+      "cacheReadInputTokens": 142057,
+      "cacheCreationInputTokens": 28264,
+      "webSearchRequests": 0,
+      "costUSD": 0.17478169999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1344,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 28264,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-16T12:06:50.067Z",
+  "written_at": "2026-12-01T22:27:22.053Z"
+}

@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Collisions: separate chaining and linear probing</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .nuances { padding-left: 1.2rem; }
+    .nuances li { margin-bottom: 0.5rem; }
+    .go-further li { margin-bottom: 0.6rem; }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Collisions: separate chaining and linear probing</h1>
+    <p class="lead">By the end of this lesson you can draw a small hash table after a list of inserts, trace a lookup with separate chaining and with linear probing, and explain what a collision is.</p>
+    <div class="meta">
+      <span>Objective O2: collisions and the two main ways to handle them</span>
+      <span>About 30 minutes</span>
+      <span>Builds on: how a hash table picks a bucket (quiz 0001)</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>You use dicts and sets in every class, and you want to stop treating them as magic. A dict can only be fast if it has a plan for two keys that want the same bucket. This lesson shows that plan, step by step.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">A collision is two keys, one bucket</a></li>
+      <li><a href="#s2">Separate chaining keeps a list in each bucket</a></li>
+      <li><a href="#s3">Linear probing inserts into the next free slot</a></li>
+      <li><a href="#s4">A probing lookup follows the same path</a></li>
+      <li><a href="#mix-ups">Three common mix-ups</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">3 min</span></h2>
+    <p>First, recall what you already know. Pick an answer, then read the feedback.</p>
+    <div class="check" data-check>
+      <span class="label">Recall</span>
+      <p>In a hash table, what does the hash of a key tell the table?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The table stores the value in a bucket. The hash does not hold the value.">Which value belongs with the key</button></li>
+        <li><button type="button" data-correct="true" data-why="The hash, reduced to the table size, gives an index in the array. That index is the bucket.">Which bucket to look in first</button></li>
+        <li><button type="button" data-correct="false" data-why="The table does not need the key's type to find a bucket. It only needs a number.">Which type the key has</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The second option. The hash picks the bucket, an index in the array.</p>
+      </details>
+    </div>
+    <div class="check" data-check>
+      <span class="label">Recall</span>
+      <p>Why must you never change a dict key after you store it?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="A changed key can give a new hash. The table then looks in a different bucket and does not find the entry.">The hash can change, so the table looks elsewhere</button></li>
+        <li><button type="button" data-correct="false" data-why="The table does not lock the value. The problem is in the lookup path, not in the value.">The table locks the value and refuses all reads</button></li>
+        <li><button type="button" data-correct="false" data-why="Python does not delete entries when a key changes. The entry stays, but the table cannot find it.">The table deletes the entry when the key changes</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The first option. Equal keys must give the same hash. A changed key breaks this, and the lookup goes to the wrong bucket.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>A collision is two keys, one bucket <span class="section-time">5 min</span></h2>
+    <p>Why do tables need a plan for sharing? A table has a fixed number of buckets. A program can have many more keys than buckets. So some keys must share a bucket.</p>
+    <p>Picture a coat-check room with 7 hooks, numbered 0 to 6. You give the attendant a ticket number. The attendant divides it by 7, keeps the remainder, and walks to that hook. Ticket 12 goes to hook 5, because 12 mod 7 is 5.</p>
+    <p>A <dfn>collision</dfn> happens when two different keys pick the same bucket. Stanford's CS106B lecture puts it this way: "When multiple keys map to the same position in a hash table, we call that a 'collision.'" (<a href="https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1268/lectures/24-hashing/">Stanford CS106B, Hashing</a>). The Princeton slides say that collisions are unavoidable (<a href="https://www.cs.princeton.edu/courses/archive/fall25/cos226/lectures/34HashTables.pdf">Princeton COS 226, Hash Tables</a>).</p>
+    <p>The <dfn>table size</dfn> is the number of buckets. In this lesson, the table size is 7, and the bucket of a key is its hash mod 7. Here are the keys we use. The hash values are given, so you do not need to compute any hash.</p>
+    <table>
+      <thead><tr><th>Key</th><th>Hash</th><th>Hash mod 7 (bucket)</th></tr></thead>
+      <tbody>
+        <tr><td>pear</td><td>12</td><td>5</td></tr>
+        <tr><td>kiwi</td><td>8</td><td>1</td></tr>
+        <tr><td>fig</td><td>19</td><td>5</td></tr>
+        <tr><td>plum</td><td>33</td><td>5</td></tr>
+        <tr><td>lime</td><td>15</td><td>1</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Example 1.</strong> Pear has hash 12. Fig has hash 19. The hashes are different. But 12 mod 7 is 5, and 19 mod 7 is 5. Pear and fig collide in bucket 5.</p>
+    <p><strong>Example 2.</strong> Plum has hash 33. 33 mod 7 is 5. Now pear, fig and plum all want bucket 5. Kiwi and lime both want bucket 1, because 8 mod 7 and 15 mod 7 are both 1.</p>
+    <figure>
+      <svg viewBox="0 0 640 270" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">A row of seven numbered buckets. Three keys, pear, fig and plum, have arrows to bucket 5. Each arrow is labeled mod 7.</title>
+        <defs>
+          <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="40" y="190" width="80" height="50"/>
+          <rect x="120" y="190" width="80" height="50"/>
+          <rect x="200" y="190" width="80" height="50"/>
+          <rect x="280" y="190" width="80" height="50"/>
+          <rect x="360" y="190" width="80" height="50"/>
+          <rect x="440" y="190" width="80" height="50" style="stroke: var(--warn); stroke-width: 3"/>
+          <rect x="520" y="190" width="80" height="50"/>
+          <line x1="320" y1="62" x2="462" y2="186" marker-end="url(#arrow1)"/>
+          <line x1="480" y1="62" x2="480" y2="186" marker-end="url(#arrow1)"/>
+          <line x1="600" y1="62" x2="498" y2="186" marker-end="url(#arrow1)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="310" y="40">pear 12</text>
+          <text x="480" y="40">fig 19</text>
+          <text x="595" y="40">plum 33</text>
+          <g stroke="var(--bg)" stroke-width="6" paint-order="stroke">
+            <text x="391" y="130">mod 7</text>
+            <text x="480" y="130">mod 7</text>
+            <text x="549" y="130">mod 7</text>
+          </g>
+          <text x="80" y="221">0</text>
+          <text x="160" y="221">1</text>
+          <text x="240" y="221">2</text>
+          <text x="320" y="221">3</text>
+          <text x="400" y="221">4</text>
+          <text x="480" y="221" style="fill: var(--warn)">5</text>
+          <text x="560" y="221">6</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Three different hashes, one bucket. Each hash mod 7 is 5, so all three keys collide in bucket 5.</figcaption>
+    </figure>
+    <aside class="note">The coat-check picture maps like this. Hook = bucket. Ticket number = hash. Attendant = hash function (the rule that turns a key into a number, its hash) plus the mod step. Two coats on one hook = a collision. The picture stops working here: the attendant can see whose coat is whose. A table cannot see. It must compare keys.</aside>
+    <p><strong>Nuances</strong></p>
+    <ul class="nuances">
+      <li><strong>Nuance 1:</strong> A collision needs the same bucket, not the same hash. Pear (12) and fig (19) have different hashes and still collide.</li>
+      <li><strong>Nuance 2:</strong> Collisions cannot be avoided when there are more keys than buckets. Put 8 coats on 7 hooks, and at least two coats share a hook. Even with fewer keys than buckets, collisions can happen by chance.</li>
+      <li><strong>Nuance 3:</strong> A collision is normal. It is not an error. The table has a plan for it. There are two main plans, and you learn both now.</li>
+    </ul>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A table has 7 buckets. Key A has hash 10, key B has hash 17, and key C has hash 22. Which pair collides?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="10 mod 7 is 3, and 22 mod 7 is 1. Different buckets, so no collision.">Keys A and C</button></li>
+        <li><button type="button" data-correct="true" data-why="10 mod 7 is 3, and 17 mod 7 is 3. Same bucket, different hashes: a collision.">Keys A and B</button></li>
+        <li><button type="button" data-correct="false" data-why="17 mod 7 is 3, and 22 mod 7 is 1. Different buckets, so no collision.">Keys B and C</button></li>
+        <li><button type="button" data-correct="false" data-why="The hashes are all different, but different hashes can still give the same bucket. A and B collide.">No pair collides</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Keys A and B. Both land in bucket 3. Always reduce the hash first, then compare buckets.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>Separate chaining keeps a list in each bucket <span class="section-time">6 min</span></h2>
+    <p>One hook can hold many coats if it is a rail instead of a single peg. A table can do the same. In <dfn>separate chaining</dfn>, each bucket holds a linked list. A key that collides joins the list in its bucket. That list is called a <dfn>chain</dfn>. You already know linked lists, so you know how a chain works.</p>
+    <p>The Princeton slides describe separate chaining as an array of linked lists. The Stanford lecture says new elements typically go at the head of the list. To make the trace easy to read, this lesson adds new keys at the end of the chain. Both choices work.</p>
+    <h3>Insert, with chaining</h3>
+    <p>To insert a key: find its bucket, then check the chain for that key, then add it to the chain. (The check stops a duplicate key from being stored twice.) We insert in this order: pear, kiwi, fig, plum, lime.</p>
+    <ol>
+      <li>Insert pear. Bucket 5 is empty. Start a chain: pear.</li>
+      <li>Insert kiwi. Bucket 1 is empty. Start a chain: kiwi.</li>
+      <li>Insert fig. Bucket 5 has pear. Fig is not there. Add fig after pear: pear, fig.</li>
+      <li>Insert plum. Bucket 5 has pear, fig. Add plum: pear, fig, plum.</li>
+      <li>Insert lime. Bucket 1 has kiwi. Add lime: kiwi, lime.</li>
+    </ol>
+    <figure>
+      <svg viewBox="0 0 640 310" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">A table of seven buckets with chains. Bucket 1 holds kiwi then lime. Bucket 5 holds pear, fig, then plum. Other buckets are empty.</title>
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="10" width="50" height="34"/>
+          <rect x="20" y="50" width="50" height="34"/>
+          <rect x="20" y="90" width="50" height="34"/>
+          <rect x="20" y="130" width="50" height="34"/>
+          <rect x="20" y="170" width="50" height="34"/>
+          <rect x="20" y="210" width="50" height="34"/>
+          <rect x="20" y="250" width="50" height="34"/>
+          <rect x="110" y="50" width="90" height="34" style="stroke: var(--accent)"/>
+          <rect x="240" y="50" width="90" height="34" style="stroke: var(--accent)"/>
+          <rect x="110" y="210" width="90" height="34" style="stroke: var(--accent)"/>
+          <rect x="240" y="210" width="90" height="34" style="stroke: var(--accent)"/>
+          <rect x="370" y="210" width="90" height="34" style="stroke: var(--accent)"/>
+          <line x1="70" y1="67" x2="106" y2="67" marker-end="url(#arrow2)"/>
+          <line x1="200" y1="67" x2="236" y2="67" marker-end="url(#arrow2)"/>
+          <line x1="70" y1="227" x2="106" y2="227" marker-end="url(#arrow2)"/>
+          <line x1="200" y1="227" x2="236" y2="227" marker-end="url(#arrow2)"/>
+          <line x1="330" y1="227" x2="366" y2="227" marker-end="url(#arrow2)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="45" y="33">0</text>
+          <text x="45" y="73">1</text>
+          <text x="45" y="113">2</text>
+          <text x="45" y="153">3</text>
+          <text x="45" y="193">4</text>
+          <text x="45" y="233">5</text>
+          <text x="45" y="273">6</text>
+          <text x="155" y="73">kiwi</text>
+          <text x="285" y="73">lime</text>
+          <text x="155" y="233">pear</text>
+          <text x="285" y="233">fig</text>
+          <text x="415" y="233">plum</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. The table after five inserts with separate chaining. Read each chain left to right, in insert order. Buckets 0, 2, 3, 4 and 6 stay empty.</figcaption>
+    </figure>
+    <h3>Lookup, with chaining</h3>
+    <p>A lookup follows the same path as an insert. Find the bucket. Walk the chain. At each entry, compare the stored key with the key you want.</p>
+    <p><strong>Lookup plum.</strong> Hash 33, bucket 5. Chain: pear (not plum), fig (not plum), plum (match). Found, after 3 comparisons.</p>
+    <p><strong>Lookup date.</strong> Date has hash 4. Bucket 4 is empty, so the chain has no entries. Date is not in the table. The lookup is done after zero comparisons.</p>
+    <aside class="note">The hanger rail maps like this. Rail = chain. Coat = entry. Walking along the rail = following the list. The picture stops working here: you check a coat by sight, but a chain entry is checked by comparing keys.</aside>
+    <p><strong>Nuances</strong></p>
+    <ul class="nuances">
+      <li><strong>Nuance 1:</strong> A lookup does two jobs. First it hashes to find the bucket. Then it compares keys along the chain. The first job takes one step. The second job takes as many steps as the chain is long.</li>
+      <li><strong>Nuance 2:</strong> A long chain is slow, and a short chain is fast. If all keys land in one bucket, the table behaves like one long linked list. The next lesson gives the numbers.</li>
+      <li><strong>Nuance 3:</strong> The table has no fixed limit on keys, because chains can grow. Memory is the only limit, and each entry also stores a link to the next one.</li>
+    </ul>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A table has 5 buckets and uses chaining. New keys go at the end of the chain. You insert cat (hash 6), dog (hash 11), owl (hash 3) and bat (hash 16), in that order. What does bucket 1 hold, from first to last?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="This is the reverse order. New keys go at the end, so cat comes first.">bat, dog, cat</button></li>
+        <li><button type="button" data-correct="false" data-why="Owl has hash 3, and 3 mod 5 is 3. Owl is in bucket 3, not in bucket 1.">cat, dog, owl</button></li>
+        <li><button type="button" data-correct="true" data-why="6, 11 and 16 all give 1 mod 5. They join bucket 1 in insert order: cat, dog, bat.">cat, dog, bat</button></li>
+        <li><button type="button" data-correct="false" data-why="Dog goes to bucket 1 first, then bat. The order is cat, dog, bat. This order puts dog before cat.">dog, cat, bat</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>cat, dog, bat. All three hashes (6, 11, 16) leave remainder 1 when divided by 5, so they share bucket 1. Owl is alone in bucket 3.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>Linear probing inserts into the next free slot <span class="section-time">6 min</span></h2>
+    <p>You may not want a list in every bucket. Here is a second plan. Keep every key in the array itself. If your hook is taken, try the next hook.</p>
+    <p>This plan is called <dfn>open addressing</dfn>: all keys live in the array, and a key can end up outside its own bucket. A <dfn>probe</dfn> is one look at one slot. <dfn>Linear probing</dfn> is the open addressing rule that checks the next slot, then the next, one step at a time. In this plan, a <dfn>slot</dfn> is one place in the array. It holds one key or nothing.</p>
+    <p>The Stanford lecture says: on a collision, "we simply search linearly for the next available space in the hash table." It adds: "If necessary, we wrap back around to the beginning of the array," by taking the index mod the table size (<a href="https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1268/lectures/24-hashing/">Stanford CS106B, Hashing</a>).</p>
+    <h3>Insert, with linear probing</h3>
+    <p>To insert a key: go to its bucket. If the slot is empty, put the key there. If not, try the next slot. Wrap from slot 6 to slot 0. Stop at the first empty slot. Same keys, same order: pear, kiwi, fig, plum, lime.</p>
+    <ol>
+      <li>Insert pear. Bucket 5. Slot 5 is empty. Pear goes to slot 5.</li>
+      <li>Insert kiwi. Bucket 1. Slot 1 is empty. Kiwi goes to slot 1.</li>
+      <li>Insert fig. Bucket 5. Slot 5 has pear, so try slot 6. It is empty. Fig goes to slot 6.</li>
+      <li>Insert plum. Bucket 5. Slot 5 has pear. Slot 6 has fig. Wrap to slot 0. It is empty. Plum goes to slot 0.</li>
+      <li>Insert lime. Bucket 1. Slot 1 has kiwi, so try slot 2. It is empty. Lime goes to slot 2.</li>
+    </ol>
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">An array of seven slots after five inserts with linear probing: slot 0 plum, 1 kiwi, 2 lime, 3 and 4 empty, 5 pear, 6 fig. Arrows show fig moving from 5 to 6, lime from 1 to 2, and plum from 5 to 6 to 0 by wrapping.</title>
+        <defs>
+          <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="40" y="80" width="80" height="60"/>
+          <rect x="120" y="80" width="80" height="60"/>
+          <rect x="200" y="80" width="80" height="60"/>
+          <rect x="280" y="80" width="80" height="60"/>
+          <rect x="360" y="80" width="80" height="60"/>
+          <rect x="440" y="80" width="80" height="60"/>
+          <rect x="520" y="80" width="80" height="60"/>
+          <path d="M480,76 Q520,16 556,76" marker-end="url(#arrow3)" style="stroke: var(--accent)"/>
+          <path d="M160,76 Q200,16 236,76" marker-end="url(#arrow3)" style="stroke: var(--accent)"/>
+          <path d="M480,144 Q280,230 84,144" marker-end="url(#arrow3)" style="stroke: var(--warn)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="80" y="102" style="fill: var(--muted)">0</text>
+          <text x="160" y="102" style="fill: var(--muted)">1</text>
+          <text x="240" y="102" style="fill: var(--muted)">2</text>
+          <text x="320" y="102" style="fill: var(--muted)">3</text>
+          <text x="400" y="102" style="fill: var(--muted)">4</text>
+          <text x="480" y="102" style="fill: var(--muted)">5</text>
+          <text x="560" y="102" style="fill: var(--muted)">6</text>
+          <text x="80" y="128">plum</text>
+          <text x="160" y="128">kiwi</text>
+          <text x="240" y="128">lime</text>
+          <text x="320" y="128" style="fill: var(--muted)">empty</text>
+          <text x="400" y="128" style="fill: var(--muted)">empty</text>
+          <text x="480" y="128">pear</text>
+          <text x="560" y="128">fig</text>
+          <g stroke="var(--bg)" stroke-width="6" paint-order="stroke">
+            <text x="518" y="52" style="fill: var(--accent)">fig: 5, 6</text>
+            <text x="198" y="52" style="fill: var(--accent)">lime: 1, 2</text>
+            <text x="282" y="193" style="fill: var(--warn)">plum: 5, 6, 0</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Figure 3. The final table with linear probing. Plum is the key to watch: its bucket is 5, but it ends in slot 0, after the probe wraps past the end of the array.</figcaption>
+    </figure>
+    <aside class="note">The hooks map like this. Next hook = next slot. Walking past full hooks = probing. The picture stops working here: a person sees a free hook at once. A table must check each slot, one probe at a time. Note also: Python's own dict uses a different probe order, so this lesson does not show how Python works inside.</aside>
+    <p><strong>Nuances</strong></p>
+    <ul class="nuances">
+      <li><strong>Nuance 1:</strong> Wrap-around uses mod. The slot after slot 6 is (6 + 1) mod 7, which is slot 0.</li>
+      <li><strong>Nuance 2:</strong> A key can live far from its bucket. Plum has bucket 5 and sits in slot 0. The bucket the hash picks is the starting point of the search, not a promise.</li>
+      <li><strong>Nuance 3:</strong> A full array has no free slot for the next insert, so a probe never finds a place. A lookup for a missing key in a full array stops after it has checked every slot. Stanford's notes say that keeping the table 25% to 50% full helps. The next lesson explains how a table stays that empty.</li>
+    </ul>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A table has 6 slots, numbered 0 to 5, and uses linear probing. Slots 4, 5 and 0 are full. Slot 1 is empty. A new key has bucket 4. Where does it go?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Slot 0 is full. The probe passes it and keeps going.">Slot 0</button></li>
+        <li><button type="button" data-correct="false" data-why="The array has slots 0 to 5 only. After slot 5, the probe wraps to slot 0.">Slot 6</button></li>
+        <li><button type="button" data-correct="true" data-why="The probe tries 4 (full), 5 (full), 0 (full), then 1. Slot 1 is empty, so the key goes there.">Slot 1</button></li>
+        <li><button type="button" data-correct="false" data-why="The probe does not jump back to the middle. It goes one slot at a time: 4, 5, 0, 1.">Slot 3</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Slot 1. The probe path is 4, 5, 0, 1. Slot 1 is the first empty slot on that path.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>A probing lookup follows the same path <span class="section-time">5 min</span></h2>
+    <p>How can a table be sure that a key is missing? With linear probing, it repeats the insert path. At each slot it has two questions. Is the slot empty? If not, is the key here the key I want?</p>
+    <p>Stanford's lecture lists when the search stops: when "we find the key we're looking for," when it has looked at every slot, or when "we find an empty space in the table" (<a href="https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1268/lectures/24-hashing/">Stanford CS106B, Hashing</a>). An empty slot ends the search because an insert would have used that slot. If the key had been inserted, and no key was deleted, it would be before the empty slot on its path.</p>
+    <h3>Lookups on the final table</h3>
+    <p>The table is: 0 plum, 1 kiwi, 2 lime, 3 empty, 4 empty, 5 pear, 6 fig.</p>
+    <p><strong>Lookup plum.</strong> Bucket 5. Slot 5 has pear: not plum. Slot 6 has fig: not plum. Slot 0 has plum: match. Found, after 3 probes.</p>
+    <p><strong>Lookup date.</strong> Hash 4, bucket 4. Slot 4 is empty. Stop. Date is not in the table. One probe.</p>
+    <p><strong>Lookup grape.</strong> Grape has hash 33. This is the same hash as plum, so the bucket is 5. Slot 5 has pear: no. Slot 6 has fig: no. Slot 0 has plum. Plum's hash is 33, and grape's hash is 33, but the keys are different. No match, so keep probing. Slot 1 has kiwi: no. Slot 2 has lime: no. Slot 3 is empty. Stop. Grape is not in the table. Six probes.</p>
+    <figure>
+      <svg viewBox="0 0 640 490" role="img" aria-labelledby="fig4-title">
+        <title id="fig4-title">The final probing table drawn three times, once for each lookup. Plum is found in slot 0 after probing 5, 6, 0. Date stops at empty slot 4. Grape probes 5, 6, 0, 1, 2 without a match and stops at empty slot 3.</title>
+        <g font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <!-- lookup plum -->
+          <g transform="translate(0,0)">
+            <text x="40" y="20" text-anchor="start" font-weight="600" fill="currentColor">lookup plum: bucket 5, found</text>
+            <g fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5">
+              <rect x="40" y="30" width="80" height="56"/><rect x="120" y="30" width="80" height="56"/><rect x="200" y="30" width="80" height="56"/><rect x="280" y="30" width="80" height="56"/><rect x="360" y="30" width="80" height="56"/><rect x="440" y="30" width="80" height="56"/><rect x="520" y="30" width="80" height="56"/>
+            </g>
+            <g fill="none" stroke="currentColor" stroke-width="3">
+              <rect x="440" y="30" width="80" height="56"/><rect x="520" y="30" width="80" height="56"/><rect x="40" y="30" width="80" height="56" style="stroke: var(--ok)"/>
+            </g>
+            <g fill="var(--muted)"><text x="80" y="52">0</text><text x="160" y="52">1</text><text x="240" y="52">2</text><text x="320" y="52">3</text><text x="400" y="52">4</text><text x="480" y="52">5</text><text x="560" y="52">6</text><text x="320" y="76">empty</text><text x="400" y="76">empty</text></g>
+            <g fill="currentColor"><text x="80" y="76">plum</text><text x="160" y="76">kiwi</text><text x="240" y="76">lime</text><text x="480" y="76">pear</text><text x="560" y="76">fig</text></g>
+            <g fill="currentColor"><text x="480" y="112">1 no</text><text x="560" y="112">2 no</text><text x="80" y="112" style="fill: var(--ok)">3 found</text></g>
+          </g>
+          <!-- lookup date -->
+          <g transform="translate(0,160)">
+            <text x="40" y="20" text-anchor="start" font-weight="600" fill="currentColor">lookup date: bucket 4, not found</text>
+            <g fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5">
+              <rect x="40" y="30" width="80" height="56"/><rect x="120" y="30" width="80" height="56"/><rect x="200" y="30" width="80" height="56"/><rect x="280" y="30" width="80" height="56"/><rect x="360" y="30" width="80" height="56"/><rect x="440" y="30" width="80" height="56"/><rect x="520" y="30" width="80" height="56"/>
+            </g>
+            <g fill="none" stroke-width="3">
+              <rect x="360" y="30" width="80" height="56" style="stroke: var(--warn)"/>
+            </g>
+            <g fill="var(--muted)"><text x="80" y="52">0</text><text x="160" y="52">1</text><text x="240" y="52">2</text><text x="320" y="52">3</text><text x="400" y="52">4</text><text x="480" y="52">5</text><text x="560" y="52">6</text><text x="320" y="76">empty</text><text x="400" y="76">empty</text></g>
+            <g fill="currentColor"><text x="80" y="76">plum</text><text x="160" y="76">kiwi</text><text x="240" y="76">lime</text><text x="480" y="76">pear</text><text x="560" y="76">fig</text></g>
+            <g><text x="400" y="112" style="fill: var(--warn)">1 stop</text></g>
+          </g>
+          <!-- lookup grape -->
+          <g transform="translate(0,320)">
+            <text x="40" y="20" text-anchor="start" font-weight="600" fill="currentColor">lookup grape: bucket 5, not found</text>
+            <g fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5">
+              <rect x="40" y="30" width="80" height="56"/><rect x="120" y="30" width="80" height="56"/><rect x="200" y="30" width="80" height="56"/><rect x="280" y="30" width="80" height="56"/><rect x="360" y="30" width="80" height="56"/><rect x="440" y="30" width="80" height="56"/><rect x="520" y="30" width="80" height="56"/>
+            </g>
+            <g fill="none" stroke="currentColor" stroke-width="3">
+              <rect x="440" y="30" width="80" height="56"/><rect x="520" y="30" width="80" height="56"/><rect x="40" y="30" width="80" height="56"/><rect x="120" y="30" width="80" height="56"/><rect x="200" y="30" width="80" height="56"/><rect x="280" y="30" width="80" height="56" style="stroke: var(--warn)"/>
+            </g>
+            <g fill="var(--muted)"><text x="80" y="52">0</text><text x="160" y="52">1</text><text x="240" y="52">2</text><text x="320" y="52">3</text><text x="400" y="52">4</text><text x="480" y="52">5</text><text x="560" y="52">6</text><text x="320" y="76">empty</text><text x="400" y="76">empty</text></g>
+            <g fill="currentColor"><text x="80" y="76">plum</text><text x="160" y="76">kiwi</text><text x="240" y="76">lime</text><text x="480" y="76">pear</text><text x="560" y="76">fig</text></g>
+            <g fill="currentColor">
+              <text x="480" y="112">1 no</text><text x="560" y="112">2 no</text>
+              <text x="80" y="112">3 no</text><text x="80" y="136">keys differ</text>
+              <text x="160" y="112">4 no</text><text x="240" y="112">5 no</text>
+              <text x="320" y="112" style="fill: var(--warn)">6 stop</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Figure 4. Three lookups on the same table. Each one starts in its bucket and stops at a match or at an empty slot. Grape matches plum's hash in slot 0, but the keys differ, so grape keeps probing.</figcaption>
+    </figure>
+    <p><strong>Nuances</strong></p>
+    <ul class="nuances">
+      <li><strong>Nuance 1:</strong> One empty slot ends a search. This also means a table cannot delete a key by simply emptying its slot. If you emptied slot 6, a lookup for plum would stop at slot 6 and miss it. Stanford's notes handle this with a "dirty" flag, a mark on an emptied slot that says "a key was here, keep probing". We leave deletion for a later lesson.</li>
+      <li><strong>Nuance 2:</strong> At each full slot, the table compares keys, not hashes. Grape and plum share hash 33. Only a key comparison tells them apart.</li>
+      <li><strong>Nuance 3:</strong> Filled slots in a row make probes longer. A run of filled slots is a <dfn>cluster</dfn>. Slots 5, 6, 0, 1 and 2 are a cluster of five. Any new key that lands anywhere in it must walk to the end of it.</li>
+    </ul>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A table uses linear probing. You look up key rose, which has hash 9. Rose's bucket holds key tulip, which also has hash 9. What must the table do next?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Equal hashes do not prove equal keys. Returning tulip's value could give the wrong answer.">Return the value stored with tulip</button></li>
+        <li><button type="button" data-correct="false" data-why="A full slot does not mean the key is missing. The key may be in a later slot.">Report that rose is not in the table</button></li>
+        <li><button type="button" data-correct="true" data-why="The hashes match, but the table must compare the keys. They differ, so it probes the next slot.">Compare the keys, then probe the next slot</button></li>
+        <li><button type="button" data-correct="false" data-why="A lookup never changes the table. Only an insert adds a key.">Insert rose into the next empty slot</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Compare the keys, then probe the next slot. A matching hash is not proof of a matching key.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="mix-ups">
+    <h2>Three common mix-ups <span class="section-time">3 min</span></h2>
+    <div class="box misconception">
+      <span class="label">Mix-up 1: a matching hash means a matching key</span>
+      <p>This is tempting. You know that equal keys always give equal hashes. So it seems that equal hashes must mean equal keys. But the rule works in one direction only. Equal keys give equal hashes. Equal hashes do not guarantee equal keys. Grape and plum both have hash 33, and they are different keys. A table always compares the keys themselves.</p>
+    </div>
+    <div class="box misconception">
+      <span class="label">Mix-up 2: a collision means the table is broken or lost data</span>
+      <p>The word sounds like a crash. But look at Figure 2. Three keys collide in bucket 5, two collide in bucket 1, and every key is stored and can be found. A collision is a normal event, and the table has a plan for it.</p>
+    </div>
+    <div class="box misconception">
+      <span class="label">Mix-up 3: with linear probing, a key is always in its own bucket</span>
+      <p>The hash picks the bucket, so this seems natural. But the bucket is only where the search starts. Plum's bucket is 5, and plum is in slot 0 (Figure 3). A lookup must follow the probe path to find it.</p>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">6 min</span></h2>
+    <p>Now a new data set. The table size is 5, so a bucket is the hash mod 5. Insert these keys in this order, with new chain entries going at the end.</p>
+    <table>
+      <thead><tr><th>Key</th><th>Hash</th><th>Bucket</th></tr></thead>
+      <tbody>
+        <tr><td>oak</td><td>10</td><td>0</td></tr>
+        <tr><td>elm</td><td>15</td><td>0</td></tr>
+        <tr><td>ash</td><td>7</td><td>2</td></tr>
+        <tr><td>fir</td><td>12</td><td>2</td></tr>
+        <tr><td>yew</td><td>20</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <div class="box worked">
+      <span class="label">Worked example: the first three inserts, then a lookup of elm</span>
+      <ol>
+        <li><strong>Chaining, insert oak.</strong> Bucket 0 is empty. Chain 0: oak.</li>
+        <li><strong>Chaining, insert elm.</strong> Bucket 0 has oak. Add elm. Chain 0: oak, elm.</li>
+        <li><strong>Chaining, insert ash.</strong> Bucket 2 is empty. Chain 2: ash.</li>
+        <li><strong>Chaining, lookup elm.</strong> Bucket 0. Compare oak: no. Compare elm: yes. Found, with 2 comparisons.</li>
+        <li><strong>Probing, insert oak.</strong> Slot 0 is empty. Oak goes to slot 0.</li>
+        <li><strong>Probing, insert elm.</strong> Slot 0 is full, so try slot 1. It is empty. Elm goes to slot 1.</li>
+        <li><strong>Probing, insert ash.</strong> Slot 2 is empty. Ash goes to slot 2.</li>
+        <li><strong>Probing, lookup elm.</strong> Bucket 0. Slot 0 has oak: no. Slot 1 has elm: yes. Found, with 2 probes.</li>
+      </ol>
+    </div>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>Finish the job. Take fir and yew, in that order, and the table so far from the worked example.</p>
+      <ol>
+        <li>Chaining, insert fir. Bucket 2 has ash. <em>(Given: the chain becomes ash, fir.)</em></li>
+        <li>Chaining, insert yew. Which bucket? What is the chain after the insert?</li>
+        <li>Probing, insert fir. Slot 2 is full. Which slot does fir take?</li>
+        <li>Probing, insert yew. Write the probe path, then the slot yew takes.</li>
+        <li>Look up yew with each method. Count the comparisons for chaining and the probes for probing.</li>
+        <li>In one sentence, say what a collision is.</li>
+      </ol>
+      <details>
+        <summary>Show a solution</summary>
+        <ol>
+          <li>Chaining, fir: bucket 2 is ash, fir.</li>
+          <li>Chaining, yew: hash 20, bucket 0. Chain 0 becomes oak, elm, yew.</li>
+          <li>Probing, fir: slot 2 has ash, so fir goes to slot 3.</li>
+          <li>Probing, yew: bucket 0. Path: 0 (oak), 1 (elm), 2 (ash), 3 (fir), 4 (empty). Yew goes to slot 4.</li>
+          <li>Lookup yew. Chaining: bucket 0, compare oak, elm, yew: 3 comparisons. Probing: slots 0, 1, 2, 3, 4: 5 probes. The final probing table is 0 oak, 1 elm, 2 ash, 3 fir, 4 yew. The table is now full, so a new key would have no free slot. The next lesson explains how tables avoid this.</li>
+          <li>A collision is when two different keys pick the same bucket.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>A collision is two different keys in one bucket. It is normal. It cannot be avoided when there are more keys than buckets, and it often happens by chance when there are fewer.</li>
+        <li>Separate chaining keeps a linked list in each bucket. A colliding key joins the chain.</li>
+        <li>Linear probing keeps all keys in the array. A colliding key takes the next free slot, wrapping from the end to the start.</li>
+        <li>A lookup repeats the insert path and compares keys. It stops at a match, or at an empty slot or chain end.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> Explain to a friend what a collision is, and how a lookup finds a key that moved away from its bucket.</p>
+    </div>
+    <p>The next lesson covers load factor, resizing, and why a dict can get slow. Python's docs already hint at the answer: dict operations are O(1) on average, but "in the worst case, when every key hashes to the same value," each one takes O(n) time (<a href="https://docs.python.org/3/builtins/time-complexity.html">Python docs, time complexity</a>).</p>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1268/lectures/24-hashing/">Stanford CS106B, Hashing lecture</a>. It traces inserts and lookups with both methods, and it also covers deletion and load factor.</p>
+    <ul>
+      <li><a href="https://www.cs.princeton.edu/courses/archive/fall25/cos226/lectures/34HashTables.pdf">Princeton COS 226, Hash Tables slides</a>: formal definitions and analysis.</li>
+      <li><a href="https://docs.python.org/3/builtins/time-complexity.html">Python docs, time complexity of built-in types</a>: the cost of dict and set operations.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> <a href="https://www.reddit.com/r/learnpython/">r/learnpython</a>. Post one of your own traces and ask whether it is right.</p>
+  </section>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

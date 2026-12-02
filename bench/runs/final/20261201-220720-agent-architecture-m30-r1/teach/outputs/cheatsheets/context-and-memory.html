@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; font-family: Charter, Georgia, serif; line-height: 1.5; color: #1f1d1a; background: #fffdf8; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid #e4dfd4; vertical-align: top; }
+    @media (prefers-color-scheme: dark) { body { background: #171614; color: #e9e5dc; } th, td { border-color: #36332e; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory in an agent</h1>
+  <h2>Terms</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Token</td><td>A small piece of text. About three-quarters of a word (rough rule).</td></tr>
+    <tr><td>Context</td><td>All text the model sees in one call.</td></tr>
+    <tr><td>Context window</td><td>The most tokens one call can hold.</td></tr>
+    <tr><td>Session</td><td>One conversation.</td></tr>
+    <tr><td>Memory</td><td>Information saved outside the context and put back into a later one.</td></tr>
+    <tr><td>Retrieval</td><td>Find the few chunks that fit the question. Add only those to context.</td></tr>
+    <tr><td>Compaction</td><td>Summarize a nearly full context. Continue with the summary.</td></tr>
+  </table>
+  <h2>Where information lives</h2>
+  <table>
+    <tr><th>Place</th><th>Lasts</th></tr>
+    <tr><td>Inside the model</td><td>Fixed from training</td></tr>
+    <tr><td>In the context</td><td>One session. Re-sent every step.</td></tr>
+    <tr><td>Saved outside</td><td>Many sessions. Loaded when needed.</td></tr>
+  </table>
+  <h2>Decide</h2>
+  <ul>
+    <li>Easy, repeated questions: up-front retrieval. Hard questions: just-in-time.</li>
+    <li>Save facts that stay true. Check the calendar for facts that change.</li>
+    <li>Compaction: keep decisions and open items. Drop raw tool results.</li>
+    <li>Name the page used in every manual answer.</li>
+  </ul>
+</body>
+</html>

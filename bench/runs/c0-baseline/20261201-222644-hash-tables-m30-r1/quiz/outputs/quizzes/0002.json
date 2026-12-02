@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "The cost of hash table operations",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A hash table has 8 buckets and currently stores 6 entries. The load factor is the number of entries divided by the number of buckets. What is the load factor, as a decimal?",
+      "unit": "entries per bucket"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "What does a hash table's load factor tell you?",
+      "options": [
+        {"id": "a", "text": "The fraction of buckets that are completely empty right now"},
+        {"id": "b", "text": "The largest number of keys found in any single bucket"},
+        {"id": "c", "text": "The average number of entries sitting in each bucket"},
+        {"id": "d", "text": "The number of collisions that have happened so far"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A table picks a bucket with hash % bucket_count. When it grows from 8 to 16 buckets, why must it recompute the bucket of every stored key?",
+      "options": [
+        {"id": "a", "text": "The bucket count is part of the formula, so old positions may be wrong"},
+        {"id": "b", "text": "Each key's hash value changes when the table has more buckets"},
+        {"id": "c", "text": "The old buckets are freed, so every entry must be copied anyway"},
+        {"id": "d", "text": "The new buckets must be filled before any key can be looked up"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A table with 1,000,000 entries hits its load factor limit, and the next insert triggers a resize. How much work does that one insert do, and why does the average insert stay cheap?",
+      "options": [
+        {"id": "a", "text": "O(1), because resizing only adds empty buckets and moves no keys"},
+        {"id": "b", "text": "O(1), because every insert does the same fixed amount of work"},
+        {"id": "c", "text": "O(log n), because the table is searched for a free bucket"},
+        {"id": "d", "text": "O(n), but resizes are rare, so the cost is spread over many inserts"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one sentence: why can a lookup in a hash table with n keys take O(n) time in the worst case?"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A table has 1,000 buckets and 500 keys, so its load factor is 0.5. All 500 keys happen to have the same hash value, and lookups are slow. Which statement is correct?",
+      "options": [
+        {"id": "a", "text": "This cannot happen, because a load factor of 0.5 guarantees short buckets"},
+        {"id": "b", "text": "The load factor is an average, so one crowded bucket can still be slow"},
+        {"id": "c", "text": "Doubling the bucket count will spread these keys out and fix the slowdown"},
+        {"id": "d", "text": "Lookups are still O(1), because the table has twice as many buckets as keys"}
+      ]
+    }
+  ]
+}

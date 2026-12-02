@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 19008,
+  "stop_reason": "end_turn",
+  "session_id": "7d739f87-f687-4893-a16b-ccc8b108cc9b",
+  "total_cost_usd": 0.1370717,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25795,
+    "cache_read_input_tokens": 102357,
+    "output_tokens": 2364,
+    "output_tokens_details": {
+      "thinking_tokens": 128
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25795,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 322,
+        "cache_read_input_tokens": 35222,
+        "cache_creation_input_tokens": 1580,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1580
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2364,
+      "cacheReadInputTokens": 102357,
+      "cacheCreationInputTokens": 25795,
+      "webSearchRequests": 0,
+      "costUSD": 0.1370717,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 128,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25795,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded Sam's submission and wrote `grades/0001-s1.json`. Sam got 2 of 3 right.\n\n- **q1 (wrong, M1):** Sam chose \"reads one fixed slot, same time however full the table is\". The hash only picks the bucket. Two different keys can share a bucket, so the table still compares keys there. That comparison is why a full table can be slower.\n- **q2 (correct):** 29 % 8 = 5.\n- **q3 (correct):** the hash decides the bucket, so it must come out the same every time. Saying outright that a lookup would otherwise miss the stored key would have made it complete.\n\nI also added `learning-records/0002-lookup-still-compares-keys.md` and updated `NOTES.md`.\n\n**Next step:** take 8 buckets and find two different hashes that land in the same bucket. Then say what a lookup of each key has to do. That is the start of collisions, which is the next topic.\n\nWould you like a lesson on collisions next?",
+  "ttft_ms": 2216,
+  "type": "result",
+  "duration_ms": 19278,
+  "uuid": "0cdf3cdd-57b4-4e74-a93b-9b96bd000dbb",
+  "ttft_stream_ms": 1885,
+  "time_to_request_ms": 162,
+  "first_content_frame_ms": 1886,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2364,
+      "cacheReadInputTokens": 102357,
+      "cacheCreationInputTokens": 25795,
+      "webSearchRequests": 0,
+      "costUSD": 0.1370717,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 128,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25795,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-16T12:06:50.067Z",
+  "written_at": "2026-12-01T22:27:04.672Z"
+}

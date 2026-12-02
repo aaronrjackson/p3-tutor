@@ -1,0 +1,111 @@
+{
+  "duration_api_ms": 40776,
+  "stop_reason": "end_turn",
+  "session_id": "27cb8b9d-2071-461f-9a5c-e5b22993b571",
+  "total_cost_usd": 0.20556109999999994,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 2721,
+    "cache_read_input_tokens": 105756,
+    "output_tokens": 1242,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2721,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 442,
+        "cache_read_input_tokens": 36197,
+        "cache_creation_input_tokens": 895,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 895
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 4082,
+      "cacheReadInputTokens": 228446,
+      "cacheCreationInputTokens": 41090,
+      "webSearchRequests": 0,
+      "costUSD": 0.20556109999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 131,
+      "cacheCreationEphemeral5mInputTokens": 15005,
+      "cacheCreationEphemeral1hInputTokens": 26085,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx59mqg8-96ecc5a4"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded s2 and wrote `grades/0001-s2.json`. You got 3 correct, 2 partial and 1 wrong.\n\n| Item | Verdict | Note |\n|---|---|---|\n| q1 | correct | The loop is what makes a system an agent. |\n| q2 | correct | The model only writes the tool request. |\n| q3 | wrong | You chose to let the agent run longer. That does not help: it repeats the same failing edit. It needs a stop rule, such as a step limit. |\n| q4 | partial | Your count of 4 is right. Your reason is wrong: the model runs no tool. It requests one, and the program runs it. |\n| q5 | correct | The result goes back as the next input, and the model uses it to decide what to do next. |\n| q6 | partial | The name is not enough on its own. The model reads each tool's description (name, purpose, parameters). |\n\nI also wrote `learning-records/0003-quiz-0001-retake-gaps.md` and updated `NOTES.md`. They record two open misconceptions: M4, that the model runs the tools, and M6, that a stuck agent should just run longer. They also record the weak point on tool descriptions. s1 is still not graded.\n\n**Next step:** Reread the lesson parts on the program's role and on stopping conditions. Then write, in your own words, who does what in one tool call.",
+  "ttft_ms": 1541,
+  "type": "result",
+  "duration_ms": 10118,
+  "uuid": "706a906a-5773-41d7-9051-74529e00515d",
+  "ttft_stream_ms": 879,
+  "time_to_request_ms": 31,
+  "first_content_frame_ms": 879,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-16T12:06:50.067Z",
+  "written_at": "2026-12-01T22:25:58.910Z"
+}

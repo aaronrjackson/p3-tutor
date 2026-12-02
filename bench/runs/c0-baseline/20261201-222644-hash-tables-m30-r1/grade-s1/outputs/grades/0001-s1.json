@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked 'It reads one fixed slot, so the lookup takes the same time however full the table is'. That is tempting because the hash does take you straight to one bucket. But the hash only picks the bucket: different keys can land in the same bucket, so the table must then compare your key with the keys stored there. A lookup is not a single blind read, and that comparison is why a full table can be slower. Next time, ask 'what if two keys share this bucket?'"
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: 29 % 8 = 5, because 29 = 3 * 8 + 5. The remainder is always between 0 and 7, so it always names a valid bucket in an 8-bucket table."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The hash decides the bucket, so it must come out the same every time. If it didn't, a lookup could go to a different bucket than the insert used and miss the stored key. Spelling out that miss ('the lookup goes to the wrong bucket') would make the answer complete."
+    }
+  ],
+  "summary": "You can compute a bucket index and you understand why equal keys must give equal hashes. The idea to fix is what happens after the hash: it picks a bucket, but the table still compares keys there, because two different keys can share a bucket. Next step: for a table of 8 buckets, find two different hashes that go to the same bucket, and describe what a lookup of each must do. That is the start of collisions."
+}

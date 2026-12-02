@@ -1,0 +1,112 @@
+{
+  "duration_api_ms": 54729,
+  "stop_reason": "end_turn",
+  "session_id": "6b0ede09-dc74-4e1a-b51b-2451856843a0",
+  "total_cost_usd": 0.2629519,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 2164,
+    "cache_read_input_tokens": 74728,
+    "output_tokens": 1519,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2164,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 520,
+        "cache_read_input_tokens": 37825,
+        "cache_creation_input_tokens": 1242,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1242
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 5982,
+      "cacheReadInputTokens": 324339,
+      "cacheCreationInputTokens": 51416,
+      "webSearchRequests": 0,
+      "costUSD": 0.2629519,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 612,
+      "cacheCreationEphemeral5mInputTokens": 23356,
+      "cacheCreationEphemeral1hInputTokens": 28060,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx596yma-3378ed74"
+  },
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 2
+    },
+    "started_in_background": 2,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded s1 for quiz 0001. It has 2 correct, 2 partial and 2 wrong. The grades are in `grades/0001-s1.json`.\n\n| Item | Verdict | Feedback |\n|---|---|---|\n| q1 | correct | You know an agent is a loop. |\n| q2 | wrong (M4) | The model cannot open the booking system. It only writes a request that names `check_calendar` and its arguments. |\n| q3 | correct | A step limit is the right safeguard against a stuck loop. |\n| q4 | wrong (M4) | The answer is 4 model calls: 3 tool requests plus the final answer. The program runs the tools. |\n| q5 | partial | The program sends the result back to the model, which is right. You did not give the reason: the model needs the result in its next input. |\n| q6 | partial (M3) | The model does get tool names and descriptions, which is right. It does not remember earlier sessions on its own. The program has to store memory and give it back. |\n\nFix one idea first: the model only writes text. The program runs the tools and sends the results back. That idea caused your errors in q2 and q4. The model also has no automatic memory (q6), and we cover that next.\n\nThe reviewer found one issue. The summary left out the q6 error, so I added one sentence to it.\n\nI also wrote `learning-records/0003-who-runs-the-tools.md` and updated `NOTES.md`. `s2` is not graded yet.\n\n**Next step:** Reread the agent-loop lesson. Then redo q2 and q4, and for each step write down whether the model or the program does it.",
+  "ttft_ms": 1837,
+  "type": "result",
+  "duration_ms": 10351,
+  "uuid": "1c221690-14cc-4399-95e5-a0223ce78138",
+  "ttft_stream_ms": 1105,
+  "time_to_request_ms": 26,
+  "first_content_frame_ms": 1105,
+  "queued_turn_count": 0,
+  "result_index": 2,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-16T12:06:50.067Z",
+  "written_at": "2026-12-01T22:13:42.589Z"
+}

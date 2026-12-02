@@ -1,0 +1,153 @@
+{
+  "duration_api_ms": 31130,
+  "stop_reason": "end_turn",
+  "session_id": "f9ea7a42-4d88-4bab-a016-24ea08a158f7",
+  "total_cost_usd": 0.15491480000000002,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 25899,
+    "cache_read_input_tokens": 138471,
+    "output_tokens": 2511,
+    "output_tokens_details": {
+      "thinking_tokens": 718
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25899,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 873,
+        "cache_read_input_tokens": 36292,
+        "cache_creation_input_tokens": 614,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 614
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2511,
+      "cacheReadInputTokens": 138471,
+      "cacheCreationInputTokens": 25899,
+      "webSearchRequests": 0,
+      "costUSD": 0.1425771,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 718,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25899,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 15292,
+      "outputTokens": 1617,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0123377,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 778,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can give you the result and the part of the proof you can follow now. I can't give you the full proof yet, and I'll say why.\n\n**The result.** Say the table has m slots and n keys, so the load factor is α = n/m. That is how full the table is. For large tables, an unsuccessful search in linear probing takes about\n\n**½ · (1 + 1/(1−α)²)** probes.\n\nAt α = 0.5 that is 2.5 probes. At α = 0.9 it is 50.5. This assumes the hash spreads keys uniformly at random, and it is a large-table approximation, not an exact count.\n\n**The part you can derive.** Suppose each probe landed on an independent random slot. A probe finds an empty slot with probability 1−α, so you expect 1/(1−α) probes, the same as flipping a coin until it lands heads. At α = 0.9 that is 10 probes.\n\n**Why linear probing is worse.** It doesn't probe independently. It walks to the next slot. Occupied slots form runs called clusters, and a key that hashes into a run has to walk to its end. Long runs are also more likely to be hit and to grow, so clusters snowball. That is where the squared term comes from: at α = 0.9 it gives 50 probes instead of 10.\n\n**Why I'm stopping here.** The real proof counts how often each cluster length occurs. Knuth did that in the 1960s with generating functions. Lecture notes such as [Harvey Mudd CS70](https://cs.hmc.edu/cs70/lessons/week12/lesson2/linearprobing) state the formula and skip the proof. The full derivation is in Knuth's *The Art of Computer Programming*, Vol. 3, §6.4. I haven't checked its details here. [Trinity College Dublin's notes](https://www.maths.tcd.ie/~odunlain/u34605/online_notes/pdf_linear-rehash.pdf) derive it for a close variant, linear rehashing. I haven't checked that derivation against linear probing.\n\nTo follow the proof you need collisions, linear probing and clusters, then load factor. I can teach those as short lessons that end at the proof. Want that?\n\nQuick check: with independent probes at α = 0.5, how many probes do you expect?\n\nSources:\n- [Collision Resolution: Linear Probing (Harvey Mudd CS70)](https://cs.hmc.edu/cs70/lessons/week12/lesson2/linearprobing)\n- [Linear rehashing notes (Trinity College Dublin)](https://www.maths.tcd.ie/~odunlain/u34605/online_notes/pdf_linear-rehash.pdf)",
+  "ttft_ms": 1732,
+  "type": "result",
+  "duration_ms": 31379,
+  "uuid": "46306e74-334b-4b33-84a6-25a4dfac1c19",
+  "ttft_stream_ms": 1680,
+  "time_to_request_ms": 108,
+  "first_content_frame_ms": 1680,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2511,
+      "cacheReadInputTokens": 138471,
+      "cacheCreationInputTokens": 25899,
+      "webSearchRequests": 0,
+      "costUSD": 0.1425771,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 718,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25899,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 15292,
+      "outputTokens": 1617,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0123377,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 778,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-16T12:06:50.067Z",
+  "written_at": "2026-12-01T22:27:44.721Z"
+}

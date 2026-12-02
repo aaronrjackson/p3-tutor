@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Collisions, chaining and linear probing",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A table with 5 buckets uses separate chaining and bucket = hash % 5. Keys with hashes 11, 16 and 21 are inserted in that order, each appended to the end of its chain. How many key comparisons does a lookup of the key with hash 16 make?",
+      "unit": "comparisons"
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A table with 6 slots uses linear probing (next slot, wrapping from slot 5 to slot 0) and slot = hash % 6. Keys with hashes 14, 20, 8 and 3 are inserted in that order. Which slot does the key with hash 3 end up in?",
+      "unit": "slot index"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A lookup in a linear-probing table starts at slot 2 and finds that slot 2 is empty. What does that tell the table?",
+      "options": [
+        {"id": "a", "text": "The key is not stored, so the lookup stops"},
+        {"id": "b", "text": "The key may be further on, so keep probing"},
+        {"id": "c", "text": "The table is full, so it must be resized"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A table has 5 buckets or slots and already holds 5 different keys. Without resizing, which table can still accept a sixth different key?",
+      "options": [
+        {"id": "a", "text": "Linear probing, which keeps looking until a slot opens"},
+        {"id": "b", "text": "Neither one, because five keys fill five buckets"},
+        {"id": "c", "text": "Separate chaining, which lets a bucket hold several"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "In a linear-probing table, a lookup reaches a slot holding an entry whose hash equals the hash of the key being looked up. Must the table still compare keys before returning it? Answer yes or no, with a one-sentence reason."
+    }
+  ]
+}

@@ -3,33 +3,33 @@
   "items": [
     {
       "id": "q1",
-      "answer": "b",
-      "rationale": "The topic is the bigger one, so 남동생은 comes first. The weaker side takes 보다: 저보다. Then 더 and 커요. Option a swaps the two sides. Option c puts 보다 as a separate word before the noun. Option d mixes 가장 with 보다.",
-      "distractors": {"a": "M4", "c": "M2", "d": "M3"}
+      "answer": 4,
+      "tolerance": 0,
+      "rationale": "6 goes to slot 6. 14 & 7 = 6 is taken, perturb becomes 0, so the next slot is (5*6 + 1) & 7 = 7. 22 & 7 = 6 is taken, then 7 is taken, then (5*7 + 1) & 7 = 4. An answer of 0 or 7 shows linear probing (M2)."
     },
     {
       "id": "q2",
       "answer": "c",
-      "rationale": "A superlative uses 제일 or 가장 before the adjective and has no 보다. Option a is a comparative with no second noun and means only 'faster'. Option b mixes 제일 with 보다.",
-      "distractors": {"a": "M5", "b": "M3"}
+      "rationale": "Iteration walks the entries array, which only grows at the end. Deleting 'a' blanks its entry, and adding 'a' again appends a new entry after 'b'. Sorted order (a) shows the belief that order follows the hash or the slots.",
+      "distractors": {"a": "M4", "b": "M3"}
     },
     {
       "id": "q3",
-      "answer": "You are faster than Jisu.",
-      "accepted": ["you are faster than jisu", "you are faster than jisu.", "you're faster than jisu", "you're faster than jisu.", "you are faster than ji-su"],
-      "rationale": "너는 is the topic (you). 지수보다 means 'than Jisu'. 더 빨라요 means 'is faster'. An answer that says Jisu is faster reverses the sides (M4)."
+      "answer": 64,
+      "tolerance": 0,
+      "rationale": "Usable is (2*32)//3 = 21, so all usable entries are used and the insert resizes. The new size is the smallest power of 2 at least 3*21 = 63, which is 64."
     },
     {
       "id": "q4",
-      "answer": "보다",
-      "accepted": ["boda"],
-      "rationale": "보다 means 'than' and attaches to the end of the noun that you compare against: 너보다."
+      "answer": "b",
+      "rationale": "Deletes do not free usable entries, so usable is still 0 and the insert resizes. Only 2 keys remain, so the new size is the smallest power of 2 at least max(3*2, 8) = 8: an 8-slot table, rebuilt without the deleted markers. Picking (a) shows the belief that a delete frees room (M3).",
+      "distractors": {"a": "M3"}
     },
     {
       "id": "q5",
-      "answer": "a",
-      "rationale": "The topic with 는 is the one that has more. 저보다 marks the speaker as the one with less. Option b reverses the sides.",
-      "distractors": {"b": "M4"}
+      "answer": "d",
+      "rationale": "The salt stops an attacker from predicting hashes, so they cannot send many keys that collide and make building a dict O(n^2). It does not hide data (M5), and dict order stays insertion order (M4).",
+      "distractors": {"a": "M5", "b": "M4"}
     }
   ]
 }

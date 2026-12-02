@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 2,
+      "tolerance": 0.1,
+      "rationale": "All three hashes give bucket 1, so the chain is [11, 16, 21]. A lookup of 16 compares with 11 (no), then 16 (yes): 2 comparisons. An answer of 1 shows the belief that a lookup reads one slot (M1); 3 means walking the whole chain."
+    },
+    {
+      "id": "q2",
+      "answer": 5,
+      "tolerance": 0.1,
+      "rationale": "14 % 6 = 2 takes slot 2. 20 % 6 = 2 is taken, so slot 3. 8 % 6 = 2: slots 2 and 3 taken, so slot 4. 3 % 6 = 3: slots 3 and 4 taken, so slot 5."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "An insert would have stopped at the first empty slot on the key's probe path, so an empty slot means the key was never stored. Option b is the misconception that probing must continue past a hole.",
+      "distractors": {"b": "M1"}
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Open addressing holds at most one entry per slot, so a full table has nowhere to put a sixth key. Chaining lets a bucket's chain grow.",
+      "distractors": {"a": "M1"}
+    },
+    {
+      "id": "q5",
+      "answer": "Yes: equal hashes do not guarantee equal keys, so the table must compare the keys themselves.",
+      "accepted": [
+        "yes, different keys can have the same hash",
+        "yes because two different keys can share a hash",
+        "yes, a matching hash does not prove the keys are equal"
+      ],
+      "rationale": "Different keys can share a hash. An answer of no shows M2, treating a matching hash as proof of a matching key.",
+      "distractors": {}
+    }
+  ]
+}

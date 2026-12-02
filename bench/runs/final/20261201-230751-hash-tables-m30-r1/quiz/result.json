@@ -1,0 +1,111 @@
+{
+  "duration_api_ms": 62491,
+  "stop_reason": "end_turn",
+  "session_id": "35fe6c17-94cc-49ac-8ad2-a1d172b6574e",
+  "total_cost_usd": 0.2373335,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 4451,
+    "cache_read_input_tokens": 75343,
+    "output_tokens": 2861,
+    "output_tokens_details": {
+      "thinking_tokens": 694
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4451,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 263,
+        "cache_read_input_tokens": 38443,
+        "cache_creation_input_tokens": 2908,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2908
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 18,
+      "outputTokens": 8443,
+      "cacheReadInputTokens": 179115,
+      "cacheCreationInputTokens": 35776,
+      "webSearchRequests": 0,
+      "costUSD": 0.2373335,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2873,
+      "cacheCreationEphemeral5mInputTokens": 5432,
+      "cacheCreationEphemeral1hInputTokens": 30344,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification",
+    "producer": "session-task",
+    "runId": "0mx5b5sku-ced017d6"
+  },
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 5,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002, \"The cost of hash table operations\", is ready. It has six questions on objective O3, and its key is written.\n\n- **Mix:** two numeric, one short answer and three multiple choice.\n- **Ahead of the lessons:** no lesson covers O3 yet. I wrote the quiz as a check of the objective itself.\n- **Reviewer:** I changed the wrong options in q2, q5 and q6 to make them more plausible. I also reworded the q6 stem into a new case.\n- **Misconception ids:** the workspace had none, so I made up M1 to M5 in the key. M1 is the one you already show: a matching hash proves a matching key. Later grading should reuse these ids.\n\nThe quiz is in `quizzes/0002.json` and the key in `keys/0002.json`.",
+  "ttft_ms": 5678,
+  "type": "result",
+  "duration_ms": 17234,
+  "uuid": "9667737e-6b94-4bec-bad8-f46a4b25f216",
+  "ttft_stream_ms": 1167,
+  "time_to_request_ms": 27,
+  "first_content_frame_ms": 1167,
+  "queued_turn_count": 0,
+  "result_index": 1,
+  "model_usage_since_last_result": {},
+  "credential_expires_at": "2026-12-16T12:06:50.067Z",
+  "written_at": "2026-12-01T23:08:53.525Z"
+}

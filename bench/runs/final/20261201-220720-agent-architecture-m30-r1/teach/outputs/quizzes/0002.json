@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant is at step 4 of a loop. Before the model call, the program removes the step 2 tool result from its message list. The model needs that result to finish the task. What happens?",
+      "options": [
+        {"id": "a", "text": "The model still uses it, because it saw the result in step 2"},
+        {"id": "b", "text": "The model cannot use it, because the call no longer includes it"},
+        {"id": "c", "text": "The model asks the program for it, using its own saved copy"},
+        {"id": "d", "text": "The model rebuilds it from its training, so the result is the same"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A loop makes 3 model calls. The first call sends 2,000 tokens (instructions, tools and question). After each call, the program adds 500 tokens (the model's request and the tool result) to the context. Each later call sends the full context again. How many tokens are sent in total across the 3 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Students almost always ask the vinyl cutter assistant the same kind of question: the maximum material thickness, which is one line in a spec sheet. Which retrieval design is the best fit for these questions?",
+      "options": [
+        {"id": "a", "text": "Put the whole spec sheet and manual in context at every step"},
+        {"id": "b", "text": "Let the model explore the manual with search tools for each question"},
+        {"id": "c", "text": "Search first in the program, then send the best chunk to the model"},
+        {"id": "d", "text": "Let the model answer from training and skip all manual lookups"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant greeted a student by name because a notes file held that name. An admin deletes the notes file. At the student's next session, what does the assistant do?",
+      "options": [
+        {"id": "a", "text": "It does not know the name, because the saved note was the only record"},
+        {"id": "b", "text": "It still knows the name, because the model learned it in training"},
+        {"id": "c", "text": "It still knows the name, because the model keeps its old sessions"},
+        {"id": "d", "text": "It guesses the name from the first word the student types"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which note is the riskiest to keep in a student's memory file and trust in later sessions without checking it?",
+      "options": [
+        {"id": "a", "text": "Completed the drill press safety course on 12 September"},
+        {"id": "b", "text": "Prefers to book machines in the morning"},
+        {"id": "c", "text": "Is a member of the robotics club"},
+        {"id": "d", "text": "Has the 3D printer booked on Thursday at 4 pm"}
+      ]
+    }
+  ]
+}

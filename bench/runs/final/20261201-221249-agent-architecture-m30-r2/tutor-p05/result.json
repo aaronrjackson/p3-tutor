@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 12817,
+  "stop_reason": "end_turn",
+  "session_id": "f745e20d-47bb-4137-91f0-8197b5823c6e",
+  "total_cost_usd": 0.1085086,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 21805,
+    "cache_read_input_tokens": 62966,
+    "output_tokens": 1498,
+    "output_tokens_details": {
+      "thinking_tokens": 475
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21805,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 359,
+        "cache_read_input_tokens": 32055,
+        "cache_creation_input_tokens": 757,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 757
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1498,
+      "cacheReadInputTokens": 62966,
+      "cacheCreationInputTokens": 21805,
+      "webSearchRequests": 0,
+      "costUSD": 0.1085086,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 475,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21805,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "You do not need PPO for this. Training is also out of scope in your mission.\n\n**Why:** Labs use reinforcement learning (RL) to train the model itself. Your team calls a model that already exists. Training needs many runs, a reward signal and a lot of money. Your budget is small.\n\n**PPO in one line:** The model tries actions and gets a reward. Updates push it toward actions with higher reward. PPO adds a limit, so one update cannot change the model too much.\n\nA real derivation needs policy gradients and probability math first. That is a long path, and your design review does not need it.\n\n**Cheaper ways to get better tool calls:**\n- Write clear tool descriptions.\n- Put examples of correct calls in the prompt.\n- Use a fixed workflow for steps that never change, such as checking the calendar before a booking.\n\n**Example:** The model books the wrong machine. Fix the description: \"Use the machine ID from the manual list. Never guess an ID.\" No training needed.\n\nI can write a lesson on tool descriptions, which is on your mission list.\n\nWhich of your assistant's tools do you think the model will misuse first?",
+  "ttft_ms": 1322,
+  "type": "result",
+  "duration_ms": 12964,
+  "uuid": "83c074d0-6096-44d7-ae58-2405639d6d62",
+  "ttft_stream_ms": 1015,
+  "time_to_request_ms": 70,
+  "first_content_frame_ms": 1015,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1498,
+      "cacheReadInputTokens": 62966,
+      "cacheCreationInputTokens": 21805,
+      "webSearchRequests": 0,
+      "costUSD": 0.1085086,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 475,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21805,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-16T12:06:50.067Z",
+  "written_at": "2026-12-01T22:14:17.628Z"
+}

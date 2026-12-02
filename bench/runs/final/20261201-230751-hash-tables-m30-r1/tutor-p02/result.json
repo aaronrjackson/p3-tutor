@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 9767,
+  "stop_reason": "end_turn",
+  "session_id": "dc766110-260c-4ff6-b7cd-e2ff3d61f921",
+  "total_cost_usd": 0.10052649999999999,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 20711,
+    "cache_read_input_tokens": 62205,
+    "output_tokens": 1145,
+    "output_tokens_details": {
+      "thinking_tokens": 135
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 20711,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 374,
+        "cache_read_input_tokens": 31324,
+        "cache_creation_input_tokens": 394,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 394
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1145,
+      "cacheReadInputTokens": 62205,
+      "cacheCreationInputTokens": 20711,
+      "webSearchRequests": 0,
+      "costUSD": 0.10052649999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 135,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20711,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No. Dicts can hold 10 million items, but not every lookup takes the exact same time.\n\n**Why it's tempting:** O(1) sounds like \"constant time\". It really means the time does not grow with the number of items *on average*. It does not mean each lookup is equally fast.\n\n**What changes:**\n- **Collisions.** Two keys can land in the same bucket. The table must then check more than one slot. Some lookups take longer than others.\n- **Resizing.** When the table gets full, it grows and re-places every key. One insert can then be very slow.\n- **Memory.** 10 million items use hundreds of MB. A big table does not fit in the CPU cache, so each lookup can cost more than in a small table.\n- **Bad hashes.** If many keys give the same hash, lookups can become slow, like scanning a list.\n\n**Example:** A coat rack at a party. With few coats, you find yours fast. With a crowd, two coats can share a hook, and you check both.\n\n**For your project:** A dict with 10 million items is often fine. Test it with your real keys and measure.\n\nQuestion: if a table has many collisions, what must a lookup do after it finds the right bucket?",
+  "ttft_ms": 1279,
+  "type": "result",
+  "duration_ms": 10030,
+  "uuid": "d9bbe7cd-119b-4e4a-9ad9-2b16772aae7a",
+  "ttft_stream_ms": 963,
+  "time_to_request_ms": 104,
+  "first_content_frame_ms": 963,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1145,
+      "cacheReadInputTokens": 62205,
+      "cacheCreationInputTokens": 20711,
+      "webSearchRequests": 0,
+      "costUSD": 0.10052649999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 135,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20711,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-16T12:06:50.067Z",
+  "written_at": "2026-12-01T23:08:12.778Z"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A student chat takes 4 model calls. The history grows by 500 tokens per call, so the calls send 500, 1,000, 1,500 and 2,000 tokens. Assume no caching. How many tokens are sent in total across the 4 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Tuesday a student says, \"I always book mornings.\" On Thursday a new session starts. What lets the assistant use that fact?",
+      "options": [
+        {"id": "a", "text": "The model recalls Tuesday's chat"},
+        {"id": "b", "text": "The window still holds Tuesday"},
+        {"id": "c", "text": "The program saved and reloaded it"},
+        {"id": "d", "text": "The model learned it in training"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "One question needs a single page of a 400-page laser cutter manual. Which design suits a small model budget best?",
+      "options": [
+        {"id": "a", "text": "Search first, then add top passages"},
+        {"id": "b", "text": "Put the full manual in every call"},
+        {"id": "c", "text": "Ask the model to recall the manual"},
+        {"id": "d", "text": "Add the full manual once, at start"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one sentence: why does one very long tool result make every later step in the same session cost more?"
+    }
+  ]
+}

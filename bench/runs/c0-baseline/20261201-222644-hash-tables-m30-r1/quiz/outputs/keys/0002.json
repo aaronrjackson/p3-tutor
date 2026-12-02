@@ -1,0 +1,45 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 0.75,
+      "tolerance": 0.005,
+      "rationale": "Load factor = entries / buckets = 6 / 8 = 0.75. An answer of 1.33 has the division upside down."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The load factor is entries divided by buckets, which is the average number of entries per bucket. It says nothing about which buckets are empty or how evenly keys are spread.",
+      "distractors": {"a": "M3", "b": "M4"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The hash value of a key does not change, but its bucket index is hash % bucket_count, so a new bucket count can send a key to a different bucket. Every key must be placed again, which is why resizing rehashes (re-buckets) every key.",
+      "distractors": {"b": "M5", "c": "M5"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "That one insert places all n keys into a bigger array, so it costs O(n). Because the table grows geometrically (for example doubling), resizes are rare and the cost per insert averages out to O(1).",
+      "distractors": {"a": "M5", "b": "M6"}
+    },
+    {
+      "id": "q5",
+      "answer": "If many or all keys collide into one bucket, a lookup must compare against every key in that bucket, which can be all n.",
+      "accepted": [
+        "If all keys land in the same bucket, the lookup has to scan all n of them.",
+        "Because of collisions, all the keys can end up in one bucket and the lookup compares against each one.",
+        "When every key collides in a single bucket, lookup degrades to a linear search."
+      ],
+      "rationale": "A correct answer says that keys can pile into one bucket (collisions) and the lookup must then check them one by one. Answers that only say the table is slow or large, or that the table must be resized, miss the cause."
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "The load factor is an average of 0.5 per bucket, but here one bucket holds all 500 keys, so a lookup compares up to 500. Resizing cannot help because identical hashes land in the same bucket at any size.",
+      "distractors": {"a": "M7", "c": "M8", "d": "M7"}
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows, agents and who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A support bot sometimes searches twice and sometimes never. What decides this?",
+      "options": [
+        {"id": "a", "text": "A script the programmer wrote that sets every search in advance"},
+        {"id": "b", "text": "The user's wording, which triggers a fixed script of steps"},
+        {"id": "c", "text": "The format of the last tool's output, which dictates the next call"},
+        {"id": "d", "text": "The model, which picks each next step from the results so far"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A program always runs three steps: search the manuals, ask the model to draft an answer, then check the answer's format. Is it a workflow or an agent?",
+      "options": [
+        {"id": "a", "text": "An agent, because it calls a model and uses a search tool"},
+        {"id": "b", "text": "A workflow, because the code fixes the order of every step"},
+        {"id": "c", "text": "An agent, because the model's draft varies from run to run"},
+        {"id": "d", "text": "A workflow, because the model never sees the search results"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "An agent averages 5 model calls per request. A fixed workflow always makes 2. Over 100 requests, how many more model calls does the agent make?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which makerspace task is the best fit for a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Booking a slot: check the calendar, confirm, then save the booking"},
+        {"id": "b", "text": "Answering a question that may need manuals, the calendar, or both"},
+        {"id": "c", "text": "Triaging a print request: the right checks differ by machine"},
+        {"id": "d", "text": "Planning a project that may need several machines and training"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate says to use an agent for the booking step because agents are more capable. Which reply is best?",
+      "options": [
+        {"id": "a", "text": "Agents handle every step well, so the extra cost is worth paying"},
+        {"id": "b", "text": "Agents are unreliable with calendars, so a workflow is safer here"},
+        {"id": "c", "text": "Fixed steps need no choosing, so an agent adds cost without gain"},
+        {"id": "d", "text": "Workflows are cheaper, so they suit most parts of the assistant"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A tool the agent calls runs three steps in code, one after another. Inside those steps, who owns the control flow?",
+      "options": [
+        {"id": "a", "text": "The model, because the tool runs only on its request"},
+        {"id": "b", "text": "The tool's code, which decides the order, not the model"},
+        {"id": "c", "text": "The user, because they asked for the booking"},
+        {"id": "d", "text": "The model, because it reads the result of each step"}
+      ]
+    }
+  ]
+}

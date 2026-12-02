@@ -1,0 +1,27 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 5000,
+      "tolerance": 50,
+      "rationale": "Each call resends the whole history: 500 + 1,000 + 1,500 + 2,000 = 5,000 tokens. An answer of 2,000 counts only the last call."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The model keeps nothing between sessions. The program must save the fact and load it into the new session's context."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Retrieval fetches only the few passages needed, so the window stays small. Loading the whole manual, even once, keeps it in the history and resends it on every later call."
+    },
+    {
+      "id": "q4",
+      "answer": "It stays in the history, so it is resent and paid for on every later call",
+      "accepted": ["it stays in the history and is resent with every later call", "the history is resent each call, including the long result", "because the long result is in the context and gets sent again every call", "it is part of the history that is resent every call"],
+      "rationale": "The program resends the whole history on every call, so the long result is sent and billed again each time (without caching)."
+    }
+  ]
+}

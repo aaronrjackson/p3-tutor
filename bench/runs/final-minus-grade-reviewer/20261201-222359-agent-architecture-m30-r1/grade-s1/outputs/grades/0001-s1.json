@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop is what makes a system an agent: the model picks an action, the program runs it, and the result goes back to the model. A longer prompt or a bigger model changes one call, not this structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked option a. That is wrong. The model cannot open the booking system. It only writes text: a request that names check_calendar and gives the machine and date as arguments (option c). The program reads that request and runs the tool."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The agent repeats itself, so more steps or more context add nothing. A step limit is a stopping condition: it ends the loop and hands the problem back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, not 1. You said the model runs the 3 tools itself. It does not. The program runs each tool and calls the model again with the result. Count one call for the question, one for each of the 3 tool results, and the last call writes the answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You are right that the result goes back to the model. But the answer has no reason. Say why: the program adds the result to the model's next input and calls the model again, so the model can use it to choose its next step or write the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Good: the model gets a list of tools, each with a name and a short description, and it picks the one that fits. That is the right idea. The last sentence is wrong. The model does not remember past sessions on its own. Memory is not automatic. The program must store it and give it back to the model. Delete that claim and you have a full answer."
+    }
+  ],
+  "summary": "You know what an agent is, and you know a step limit stops a runaway loop. You also know that the model sees tool descriptions. Fix this next: the model never runs a tool and never remembers on its own. It only writes text. The program runs the tools and keeps any memory. Reread the part of the agent-loop lesson that shows who does each step, then redo q2 and q4 by writing the steps of the laser cutter example as two columns, 'model' and 'program'."
+}

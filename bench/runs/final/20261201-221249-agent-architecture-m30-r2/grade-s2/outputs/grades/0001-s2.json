@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop is what makes it an agent: the model picks an action, the program runs it, and the result comes back. A longer prompt or a bigger model only changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model only writes a request that names the tool and gives the arguments. The program around it runs check_calendar."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Wrong. The agent repeats the same edit and gets the same failure, so more time adds nothing. An agent needs a stopping condition, such as a step limit that ends the loop and reports back to a person. It is tempting to think it will get there eventually, but nothing in the loop makes it change course. Reread the part of the agent-loop lesson on when the loop stops."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right: three tool requests and then the final answer. Your reason is wrong, though. The model does not run any tool. It only asks for one, and the program runs it. A better way to count is one model call for each input: the question and the three tool results."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. You gave both parts: the result goes back in as the next input, and the model uses it to decide its next step. Your group chat example fits well: the model cannot reply to a message it has not received."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of the answer. The model gets more than the name, though: the program gives it a description of each tool, with what the tool does and the parameters it takes. A name alone can mislead, for example a tool called check_calendar could also list bookings. The model picks the tool whose full description fits the request."
+    }
+  ],
+  "summary": "You know the agent loop and what the model outputs when it uses a tool (q1, q2, q5). The one thing to fix first: an agent needs a stopping condition such as a step limit, because the loop does not end by itself when it is stuck (q3). Next step: reread the lesson section on when the loop stops, then say in one sentence why the makerspace assistant needs a step limit."
+}

@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Mia finished CNC router training on Monday. On Thursday she opens a new session with your assistant. The program loads no notes and no saved data. What does the model know about Mia's training?",
+      "options": [
+        {"id": "a", "text": "It knows about it, because the model stored Monday's chat itself"},
+        {"id": "b", "text": "It knows nothing, because the new session starts with an empty context"},
+        {"id": "c", "text": "It knows about it, because the training happened in an earlier session"},
+        {"id": "d", "text": "It knows a little, because the model keeps a summary of each user"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A run makes 5 model calls. A tool returns a 1,000-token result right after call 1, and the program never removes it from the context. Without caching, how many input tokens does this one result add across the whole run?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A teammate says: \"Our model has a huge context window, so we can put the whole 300-page manual in the context and skip retrieval.\" In one sentence, give one reason this is still a poor design."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks about the bandsaw. Your retrieval step returns pages from the lathe manual by mistake. What is the main risk?",
+      "options": [
+        {"id": "a", "text": "The model will notice the mistake and quietly search the right manual"},
+        {"id": "b", "text": "The program will stop the run and report that the pages do not match"},
+        {"id": "c", "text": "The model will answer the bandsaw question from the lathe text"},
+        {"id": "d", "text": "The model will refuse to answer until it has read the whole manual"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Sam's training status is saved in a notes file. A new session starts next week. What must the program do so the assistant can use this note?",
+      "options": [
+        {"id": "a", "text": "Wait until the model asks for it, since the model remembers the file exists"},
+        {"id": "b", "text": "Copy the note into the model's weights so the model learns it"},
+        {"id": "c", "text": "Send the file to the model only after it has given its final answer"},
+        {"id": "d", "text": "Read the note and place it in the context that the model receives"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant answers a student, and the program then sends a new question in the same chat. The model answers the new question using facts from the first answer. How did the model get those facts?",
+      "options": [
+        {"id": "a", "text": "It stored the first answer inside itself and recalled it"},
+        {"id": "b", "text": "The program included the earlier messages in the new input"},
+        {"id": "c", "text": "It learned the facts from the chat and updated its training"},
+        {"id": "d", "text": "The provider keeps a private copy of chats for each model"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent has a fixed start of 2,000 tokens (system prompt and tool definitions). It makes 3 model calls. Call 1 sends the start only. Each later call resends everything sent before it and adds 500 new tokens of tool result. Counting only input, how many tokens are sent across the 3 calls in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which fact should the makerspace assistant save outside the window, to load at the start of a student's next visit?",
+      "options": [
+        {"id": "a", "text": "The student's booked-hours total this term, with the date it was updated"},
+        {"id": "b", "text": "The full text of each manual chunk used in the last chat"},
+        {"id": "c", "text": "Every message of the last chat, kept word for word"},
+        {"id": "d", "text": "The raw list of free slots that the calendar tool returned"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student asks, \"The blade keeps burning the edge of the wood.\" The manual says only \"reduce feed friction and check for pitch buildup.\" In one sentence, which kind of search is more likely to find this chunk, keyword search or embedding search, and why?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A long chat is nearly out of room. The team plans to compact it by having the model write a short summary, then start a new window with that summary. Which risk must the team plan for?",
+      "options": [
+        {"id": "a", "text": "The model forgets how to use its tools after a summary"},
+        {"id": "b", "text": "The summary always costs more tokens than the full chat"},
+        {"id": "c", "text": "The summary may drop a detail that a later step needs"},
+        {"id": "d", "text": "The provider deletes the system prompt when text is summarized"}
+      ]
+    }
+  ]
+}

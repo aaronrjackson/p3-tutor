@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student finishes drill press training and chats with the assistant. On Wednesday the same student opens a new chat, and the assistant knows about the training. What must have happened for this to work?",
+      "options": [
+        {"id": "a", "text": "The model stored the fact in its weights during Monday's chat"},
+        {"id": "b", "text": "Monday's context window stayed open until Wednesday's chat"},
+        {"id": "c", "text": "The program saved a note and loaded it into the new call"},
+        {"id": "d", "text": "The model looked the fact up in its own training data"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "The assistant makes 3 model calls for one request. Call 1 sends 1,000 tokens of rules and tools plus a 50-token question. After call 1, and again after call 2, a tool runs and returns a 400-token result. The program keeps every result in the history. Ignore the model's own output. How many input tokens do the 3 calls send in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant's manual is cut into one-sentence chunks. A student asks how fast to run the bandsaw on aluminium. Retrieval returns the chunk \"Set the speed to 200 metres per minute\", but the sentence that names the metal sits in a different chunk. What is the likeliest cause?",
+      "options": [
+        {"id": "a", "text": "The chunks are too small and lost the sentence naming the metal"},
+        {"id": "b", "text": "The chunks are too large and carried too many other sentences"},
+        {"id": "c", "text": "The context window was too small to hold one saved sentence"},
+        {"id": "d", "text": "The notes store was emptied when the earlier session had ended"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A session with the assistant has run for many steps, and the whole history still fits in the context window. In one sentence, why can its answers still get worse as the history grows?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Most requests to the assistant end after 2 model calls, and the history stays near 3,000 tokens. A teammate proposes adding compaction (a summary call) after every request. What is the best response?",
+      "options": [
+        {"id": "a", "text": "Yes, because compaction removes the need to save notes between sessions"},
+        {"id": "b", "text": "No, because the summary call would cost more than it saves"},
+        {"id": "c", "text": "Yes, because compaction should run after every single tool call"},
+        {"id": "d", "text": "No, because a compacted history can never keep a booking id"}
+      ]
+    }
+  ]
+}

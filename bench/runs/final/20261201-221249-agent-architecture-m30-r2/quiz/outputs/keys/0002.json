@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The difference is who owns the control flow: in an agent the model chooses each next step, in a workflow the code fixes the steps. Tool count, model use and step count do not define the difference."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The code decides the order (search, then write), so the code owns the control flow. The model only does work inside one step. Picking the model because it writes or reads shows a confusion between doing a step and choosing the steps."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "A print failure has an unknown cause, so the needed steps cannot be fixed in advance; the model must choose them. The other three have known, repeatable steps and suit a fixed workflow."
+    },
+    {
+      "id": "q4",
+      "answer": 3000,
+      "tolerance": 0,
+      "rationale": "The agent makes 5 x 1,000 = 5,000 calls and the workflow makes 2 x 1,000 = 2,000 calls, so the agent makes 3,000 more. An answer of 5000 or 2000 gives one side's total, not the difference."
+    },
+    {
+      "id": "q5",
+      "answer": "The steps are known in advance and the same every time.",
+      "accepted": ["steps are known in advance", "the steps are predictable", "predictable steps", "the steps are fixed", "fixed steps", "known steps", "the steps are known beforehand", "the steps do not change", "the same steps every time", "the order of steps is known in advance"],
+      "rationale": "When the steps are known and repeat, code can run them with no model decision between steps, so cost and behaviour are predictable. Answers about 'simple' or 'cheap' tasks alone miss the reason: the steps can be fixed."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "Booking has fixed steps, so a workflow is cheaper and more predictable there. Manual questions vary, so they need a model that chooses steps. Option c swaps the roles; a and b use the wrong tool for one task."
+    }
+  ]
+}
